@@ -25,17 +25,22 @@
      cv: "cv.pdf"
    A "Download CV" link then appears at the top and bottom of the page.
 
+   TO ADD YOUR PHOTO: put it next to this file, for example photo.jpg,
+   then write  photo: "photo.jpg"  It shows beside your intro.
+
    TO ADD NEW WORK: copy one { ... }, block, paste it, change the text.
    id must be unique, lowercase, with dashes instead of spaces.
    type is one of: Tools, Strategy, Research, Operations
    featured: true  puts it in the large section at the top.
    Write "did" as: what you achieved, how it was measured, how you did it.
+   related: [ids] links other work at the bottom of the page.
    Anything left as "" is hidden on the site.
    ===================================================================== */
 const SITE = {
   name: "Linton Basil D'Souza",
-  headline: "I work on strategy, then build the tools that put it to use.",
-  intro: "I'm a management consultant in a CEO's office in Mumbai, with more than five years of strategy work in India and Europe. My work covers account planning, business plans, process maps, internal tools, market research and company-wide rollouts.",
+  headline: "I map how companies work, then build the tools that fix them.",
+  intro: "Engineer turned strategist, based in Mumbai. I'm a management consultant in a CEO's office, with more than five years of strategy work in India and Europe. Off the clock: travel and practising my French.",
+  photo: "",
   available: "Open to consulting projects and full-time roles.",
   linkedin: "https://www.linkedin.com/in/lintondsouza",
   email: "",
@@ -44,7 +49,7 @@ const SITE = {
 
 const WORK = [
   {
-    id: "process-network", title: "Process Network", type: "Tools", featured: true, cover: "network", video: "",
+    id: "process-network", related: ["induction-platform", "hrms-rollout"], title: "Process Network", type: "Tools", featured: true, cover: "network", video: "",
     line: "450+ processes across 19 departments on one interactive map.",
     problem: "A manufacturer's processes lived in a long spreadsheet. You could look up a step, but not see what it depended on or which department it affected next.",
     did: "I mapped more than 450 processes and 12,000 tasks across 19 departments, and classified each by system, module and function. I then built an interactive map with an overview of the company, a detail view for each process and a printable map for every department.",
@@ -58,21 +63,21 @@ const WORK = [
     result: "Rolled out to a first batch of 200 employees.", built: "Google Apps Script, Firebase"
   },
   {
-    id: "client-knowledge-portal", title: "Client Knowledge Portal", type: "Tools", featured: true, cover: "ledger", video: "",
+    id: "client-knowledge-portal", related: ["account-planning", "sales-dashboard", "commercial-intelligence"], title: "Client Knowledge Portal", type: "Tools", featured: true, cover: "ledger", video: "",
     line: "One page per account for 300+ invoiced clients, used by 10+ salespeople.",
     problem: "Sales history, enquiries, contacts and projects for the same client sat in separate files.",
     did: "I built a portal that gives each client one page: its tier, sales history, current and upcoming projects, share-of-wallet gaps and key decision-makers. It also tracks oil and gas projects worldwide. It is the main tool for account planning, which is a continuous process.",
     result: "It covers 300+ invoiced clients, 2,000+ clients who have sent enquiries and 500+ potential new clients. More than 10 salespeople use it as the one place for everything about an account.", built: "Google Apps Script, Google Sheets"
   },
   {
-    id: "hrms-rollout", title: "CRM and HR System Rollout", type: "Operations", featured: true, cover: "rollout", video: "",
+    id: "hrms-rollout", related: ["hr-dashboard"], title: "CRM and HR System Rollout", type: "Operations", featured: true, cover: "rollout", video: "",
     line: "New CRM and HR systems for 450+ employees.",
     problem: "Two related companies needed a CRM, and one HR platform for core HR, attendance, payroll and employee support.",
     did: "I led the vendor evaluation for both systems and negotiated with the vendors. I mapped business needs to existing workflows, then supported setup, rollout and adoption across 450+ employees. For the HR system I was the link between the HR team and the vendor. I set up policies for both companies and designed the helpdesk, with 21 categories, owners and response times.",
     result: "The HR system went live on target, at a lower negotiated cost per user.", built: "Keka HRMS, CRM"
   },
   {
-    id: "account-planning", title: "Strategic Account Planning", type: "Strategy", video: "",
+    id: "account-planning", related: ["operating-plan"], title: "Strategic Account Planning", type: "Strategy", video: "",
     line: "17 priority accounts chosen from 300+, and a $20M plan for 2027 adopted.",
     problem: "",
     did: "I supported 2027 account planning worth about $20M by analysing about $55M of sales over five years across global accounts. I used the Pareto rule to choose which accounts to plan first, then built plans for the rest. I combined this with market research and the global projects we track.",
@@ -100,7 +105,7 @@ const WORK = [
     result: "Deployed at 4 clients. It tracks 40+ projects for each company.", built: "Google Apps Script, Google Sheets"
   },
   {
-    id: "sales-dashboard", title: "Sales & Enquiries Dashboard", type: "Tools", video: "",
+    id: "sales-dashboard", related: ["regional-sales-tracker"], title: "Sales & Enquiries Dashboard", type: "Tools", video: "",
     line: "The enquiry pipeline and sales history in one view.",
     problem: "",
     did: "I built and maintain a dashboard that combines the live enquiry pipeline with historical sales. I later moved it from a single file to a hosted app with restricted access.",
@@ -121,7 +126,7 @@ const WORK = [
     result: "Live, and it saves 25+ hours of work a month.", built: "Google Apps Script, Google Sheets"
   },
   {
-    id: "approvals-tracker", title: "Customer Approvals Tracker", type: "Tools", video: "",
+    id: "approvals-tracker", related: ["latam-certification"], title: "Customer Approvals Tracker", type: "Tools", video: "",
     line: "Customer and EPC contractor approvals, tracked to renewal.",
     problem: "",
     did: "I replaced a basic spreadsheet with a tracker for customer and EPC contractor approvals, certificates and renewal dates. These approvals are needed to win new orders. The tracker stores the documents, controls who can edit, and sends regular alerts to leadership and regional teams.",
@@ -195,6 +200,24 @@ const EDUCATION = [
   { place: "Ramaiah Institute of Technology, Bengaluru", role: "Bachelor of Engineering, Mechanical", dates: "2014 – 2018" },
   { place: "DELF B1, French", role: "Language certificate", dates: "March 2025" }
 ];
+
+/* The career line, oldest first. kind is one of: work, study, alongside, now */
+const JOURNEY = [
+  { year: "2014", name: "Ramaiah Institute", what: "Mechanical engineering", kind: "study" },
+  { year: "2018", name: "Grindwell Norton", what: "Product Engineer", kind: "work" },
+  { year: "2020", name: "EDHEC", what: "Master's in France", kind: "study" },
+  { year: "2021", name: "Infosys Consulting", what: "Consultant Intern", kind: "work" },
+  { year: "2022", name: "Amadeus", what: "Strategy Intern", kind: "work" },
+  { year: "2023", name: "Descartes & Mauss", what: "Strategy Analyst Intern", kind: "work" },
+  { year: "2024", name: "Eendigo", what: "Strategy Analyst", kind: "work" },
+  { year: "2025", name: "DELF B1", what: "French", kind: "alongside" },
+  { year: "2026", name: "Transganization", what: "CEO Office, now", kind: "now" }
+];
+const TOOLKIT = ["Advanced Excel", "PowerPoint", "Think-Cell", "Power BI", "Tableau", "Google Apps Script", "Google Sheets", "Claude Code", "Codex", "Firebase", "Notion", "MS Project", "Monday.com"];
+
+/* Quotes from managers or clients, with their permission. Hidden while empty.
+   { quote: "What they said.", name: "Their name", role: "Their role, company" } */
+const QUOTES = [];
 /* ================= END OF YOUR CONTENT ================= */
 </script>
 
@@ -251,24 +274,61 @@ h2{font-size:clamp(36px,4.6vw,54px)}
 .rows .d,.rows .k{color:var(--soft)}
 .rows .k{text-align:right;font-size:15px}
 .career{padding-top:128px;display:grid;grid-template-columns:4fr 8fr;gap:28px}
-.career ul{list-style:none;margin:0 0 54px;padding:0}
-.career li{padding:15px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:1fr auto;gap:2px 24px}
-.career li strong{font-weight:600}
-.career li span{color:var(--soft)}
-.career li .full-row{grid-column:1/-1}
-.career h3,.ind h3{font-size:28px;margin-bottom:8px}
-.career li ul{grid-column:1/-1;list-style:disc;margin:8px 0 0;padding-left:20px}
-.career li ul li{display:list-item;border:0;padding:3px 0}
+.career-head{grid-column:1/-1;display:flex;justify-content:space-between;align-items:end;gap:12px 40px;flex-wrap:wrap}
+.career-head p{color:var(--soft);font-size:19px}
+.career-list{grid-column:2}
+.line{grid-column:1/-1;list-style:none;margin:20px 0 60px;padding:0;display:grid;grid-template-columns:repeat(9,minmax(0,1fr))}
+.line li{position:relative;padding-right:14px}
+.line li::after{content:"";position:absolute;left:0;right:0;top:37px;height:2px;background:var(--glass)}
+.line li:last-child::after{display:none}
+.line .yr{display:block;font-size:14px;color:var(--soft);line-height:24px}
+.line .stop{display:block;position:relative;z-index:1;width:18px;height:18px;border-radius:50%;margin:5px 0 14px;background:var(--deep)}
+.line .study .stop{background:var(--glass)}
+.line .alongside .stop{background:var(--ground);border:2px solid var(--deep)}
+.line .now .stop{width:24px;height:24px;margin:2px 0 11px;box-shadow:0 0 0 5px var(--panel)}
+.line strong{display:block;font-weight:600;font-size:15px;line-height:1.3}
+.line .what{display:block;color:var(--soft);font-size:14px;line-height:1.4;margin-top:2px}
+.legend{display:flex;gap:6px 20px;flex-wrap:wrap;font-size:14px;color:var(--soft);list-style:none;margin:0;padding:0}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px;vertical-align:-1px;background:var(--deep)}
+.legend .study i{background:var(--glass)}.legend .alongside i{background:var(--ground);border:2px solid var(--deep)}
+.hero.has-photo{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:48px;align-items:end}
+.hero img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;background:var(--panel)}
+.quotes{padding-top:128px}
+.quotes ul{list-style:none;margin:34px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px}
+.quotes blockquote{margin:0;font-family:"Instrument Serif",Georgia,serif;font-size:27px;line-height:1.3}
+.quotes p{color:var(--soft);margin-top:14px;font-size:15px}
+.related{margin-top:60px}
+.related h2{font-size:32px;margin-bottom:12px}
+.related ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.related a{display:flex;justify-content:space-between;gap:20px;padding:14px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.related a:hover .t{text-decoration:underline}
+.related .t{font-family:"Instrument Serif",Georgia,serif;font-size:24px;line-height:1.2}
+.related .d{color:var(--soft);text-align:right}
+.ways{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:34px}
+.way{display:block;background:var(--ground);padding:24px 26px;text-decoration:none}
+.way strong{display:block;font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:30px;line-height:1.15}
+.way span{display:block;color:var(--soft);margin-top:6px}
+.way:hover strong{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+.career-list ul{list-style:none;margin:0 0 54px;padding:0}
+.career-list .pills{margin:0}
+.career-list .pills li{display:block;padding:5px 14px;border:1px solid var(--line);border-radius:999px;font-size:15px}
+.career-list li{padding:15px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:1fr auto;gap:2px 24px}
+.career-list li strong{font-weight:600}
+.career-list li span{color:var(--soft)}
+.career-list li .full-row{grid-column:1/-1}
+.career-list h3,.ind h3{font-size:28px;margin-bottom:8px}
+.career-list li ul{grid-column:1/-1;list-style:disc;margin:8px 0 0;padding-left:20px}
+.career-list li ul li{display:list-item;border:0;padding:3px 0}
 .ind{padding-top:128px;display:grid;grid-template-columns:4fr 8fr;gap:28px}
 .tiles{list-style:none;margin:0 0 54px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
 .tiles li{background:var(--panel);padding:20px;min-height:132px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;border-top:3px solid var(--glass)}
 .tiles strong{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:25px;line-height:1.1}
 .tiles span{color:var(--soft);font-size:14px;line-height:1.4}
-.markets{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
-.markets li{border:1px solid var(--line);border-radius:999px;padding:5px 14px;font-size:15px}
+.markets,.pills{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.markets li,.pills li{border:1px solid var(--line);border-radius:999px;padding:5px 14px;font-size:15px}
 .avail{color:var(--soft);margin-top:10px}
 .contact{margin-top:74px;background:var(--panel);padding:70px 0}
-.contact .wrap{display:flex;justify-content:space-between;align-items:center;gap:28px;flex-wrap:wrap}
+.contact .top-row{display:flex;justify-content:space-between;align-items:end;gap:20px 28px;flex-wrap:wrap}
 .links{display:flex;gap:26px;flex-wrap:wrap}
 .links a{font-weight:500;padding:8px 0}
 .detail{padding-top:44px;padding-bottom:100px}
@@ -289,7 +349,15 @@ h2{font-size:clamp(36px,4.6vw,54px)}
   .piece,.piece:nth-child(n){grid-column:1/-1}.featured{grid-template-columns:minmax(0,1fr);gap:44px}
   .rows a{grid-template-columns:1fr auto;gap:3px 16px}.rows .d{grid-column:1/-1;grid-row:2}
   .all,.career,.ind{padding-top:88px}.career,.ind,.facts div{grid-template-columns:1fr}.top nav{gap:18px}
-  .career li{grid-template-columns:1fr}
+  .career-list li{grid-template-columns:1fr}.career-list{grid-column:1}
+  .hero.has-photo{grid-template-columns:1fr;gap:32px}.hero img{max-width:180px;order:-1}
+  .line{grid-template-columns:1fr;margin:8px 0 40px}
+  .line li{display:grid;grid-template-columns:52px 24px 1fr;column-gap:12px;padding:0 0 20px}
+  .line li::after{left:63px;right:auto;width:2px;height:auto;top:0;bottom:0}
+  .line li:first-child::after{top:12px}.line li:last-child::after{display:block;bottom:auto;height:12px}
+  .line .yr{grid-row:1/3}.line .stop{grid-row:1/3;grid-column:2;margin:3px auto 0}.line .now .stop{margin-top:0}
+  .line strong,.line .what{grid-column:3}
+  .ways{grid-template-columns:1fr}.related .d{display:none}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -302,18 +370,26 @@ h2{font-size:clamp(36px,4.6vw,54px)}
 </header>
 <main id="main" tabindex="-1" style="outline:none">
   <div id="home">
-    <div class="wrap hero" id="top"><h1 id="headline"></h1><p id="intro"></p></div>
+    <div class="wrap hero" id="top"><div><h1 id="headline"></h1><p id="intro"></p></div></div>
     <section class="wrap" id="work" aria-label="Selected work"><div class="featured" id="featured"></div></section>
     <section class="wrap all" id="all" aria-labelledby="allh">
       <div class="all-head"><h2 id="allh">All work</h2><div class="filters" id="filters" role="group" aria-label="Filter work by type"></div></div>
       <ul class="rows" id="rows"></ul>
     </section>
     <section class="wrap ind" id="industries" aria-labelledby="indh"><h2 id="indh">Industries</h2><div><ul class="tiles" id="tiles"></ul><h3>Markets</h3><ul class="markets" id="markets"></ul></div></section>
-    <section class="wrap career" id="career"><h2>Career</h2><div><ul id="jobs"></ul><h3>Education</h3><ul id="edu"></ul></div></section>
+    <section class="wrap career" id="career">
+      <div class="career-head"><h2>Career</h2><ul class="legend" aria-label="Key"><li class="work"><i></i>Work</li><li class="study"><i></i>Study</li><li class="alongside"><i></i>Alongside</li></ul></div>
+      <ol class="line" id="line" aria-label="Career line, oldest first"></ol>
+      <div class="career-list"><ul id="jobs"></ul><h3>Education</h3><ul id="edu"></ul><h3>Toolkit</h3><ul class="pills" id="toolkit"></ul></div>
+    </section>
+    <section class="wrap quotes" id="quotes" aria-labelledby="qh" hidden><h2 id="qh">Kind words</h2><ul id="quoteList"></ul></section>
   </div>
   <article class="wrap detail" id="detail" hidden></article>
 </main>
-<footer class="contact" id="contact"><div class="wrap"><div><h2>Get in touch</h2><p class="avail" id="avail"></p></div><div class="links" id="links"></div></div></footer>
+<footer class="contact" id="contact"><div class="wrap">
+  <div class="top-row"><div><h2>Get in touch</h2><p class="avail" id="avail"></p></div><div class="links" id="links"></div></div>
+  <div class="ways" id="ways"></div>
+</div></footer>
 <noscript><p class="wrap">This site needs JavaScript turned on to show the work.</p></noscript>
 
 <script>
@@ -370,9 +446,20 @@ $("jobs").innerHTML=people(CAREER);$("edu").innerHTML=people(EDUCATION);
 $("tiles").innerHTML=INDUSTRIES.map(x=>`<li><strong>${esc(x.name)}</strong><span>${esc(x.where)}</span></li>`).join("");
 $("markets").innerHTML=MARKETS.map(x=>`<li>${esc(x)}</li>`).join("");
 $("avail").textContent=SITE.available||"";
+if(SITE.photo){const h=document.querySelector(".hero");h.classList.add("has-photo");h.insertAdjacentHTML("beforeend",`<img src="${esc(SITE.photo)}" alt="Photo of ${esc(SITE.name)}">`)}
+const kinds={work:"Work",study:"Study",alongside:"Alongside",now:"Work, now"};
+$("line").innerHTML=JOURNEY.map(j=>`<li class="${esc(j.kind)}"><span class="yr">${esc(j.year)}</span><span class="stop" role="img" aria-label="${esc(kinds[j.kind]||"")}"></span><strong>${esc(j.name)}</strong><span class="what">${esc(j.what)}</span></li>`).join("");
+$("toolkit").innerHTML=TOOLKIT.map(x=>`<li>${esc(x)}</li>`).join("");
+if(QUOTES.length){$("quotes").hidden=false;$("quoteList").innerHTML=QUOTES.map(q=>`<li><blockquote>“${esc(q.quote)}”</blockquote><p>${esc(q.name)}${q.role?", "+esc(q.role):""}</p></li>`).join("")}
+const reach=SITE.email?"mailto:"+SITE.email:SITE.linkedin;
+$("ways").innerHTML=reach?`<a class="way" href="${esc(SITE.email?reach+"?subject="+encodeURIComponent("A project"):reach)}"><strong>Work with me on a project</strong><span>${SITE.email?"Email me":"Message me on LinkedIn"} with the problem in two lines.</span></a><a class="way" href="${esc(SITE.cv||(SITE.email?reach+"?subject="+encodeURIComponent("A role"):reach))}"><strong>Hire me for your team</strong><span>${SITE.cv?"Download my CV.":SITE.email?"Email me about the role.":"Message me on LinkedIn about the role."}</span></a>`:"";
 if(SITE.cv){$("navcv").href=SITE.cv;$("navcv").hidden=false}
 $("links").innerHTML=[SITE.linkedin&&`<a href="${esc(SITE.linkedin)}">Message me on LinkedIn</a>`,SITE.email&&`<a href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a>`,SITE.cv&&`<a href="${esc(SITE.cv)}">Download my CV</a>`].filter(Boolean).join("");
 
+function related(w){
+  const r=WORK.filter(x=>x!==w&&((w.related||[]).includes(x.id)||(x.related||[]).includes(w.id)));
+  return r.length?`<section class="related" aria-labelledby="relh"><h2 id="relh">Related work</h2><ul>${r.map(x=>`<li><a href="${href(x)}"><span class="t">${esc(x.title)}</span><span class="d">${esc(x.line)}</span></a></li>`).join("")}</ul></section>`:"";
+}
 let homeY=null,onHome=true;
 document.addEventListener("click",e=>{if(e.target.closest('a[href^="#/work/"]')&&onHome)homeY=scrollY});
 function route(first){
@@ -382,7 +469,7 @@ function route(first){
   $("home").hidden=!!w;$("detail").hidden=!w;
   if(w){
     onHome=false;const n=WORK[(i+1)%WORK.length];
-    $("detail").innerHTML=`<a class="back" href="#all">Back to all work</a><h1 tabindex="-1">${esc(w.title)}</h1><p class="sum">${esc(w.line)}</p>${player(w)}<dl class="facts">${[["The problem",w.problem],["What I did",w.did],["The result",w.result],["Built with",w.built],["Status",w.status]].filter(x=>x[1]).map(x=>`<div><dt>${x[0]}</dt><dd>${esc(x[1])}</dd></div>`).join("")}</dl><p class="next">Next: <a href="${href(n)}">${esc(n.title)}</a></p>`;
+    $("detail").innerHTML=`<a class="back" href="#all">Back to all work</a><h1 tabindex="-1">${esc(w.title)}</h1><p class="sum">${esc(w.line)}</p>${player(w)}<dl class="facts">${[["The problem",w.problem],["What I did",w.did],["The result",w.result],["Built with",w.built],["Status",w.status]].filter(x=>x[1]).map(x=>`<div><dt>${x[0]}</dt><dd>${esc(x[1])}</dd></div>`).join("")}</dl>${related(w)}<p class="next">Next: <a href="${href(n)}">${esc(n.title)}</a></p>`;
     document.title=w.title+" | "+SITE.name;
     scrollTo({top:0,behavior:"instant"});if(!first)$("detail").querySelector("h1").focus({preventScroll:true});
   }else{
