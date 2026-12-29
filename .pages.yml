@@ -1,0 +1,164 @@
+media:
+  input: uploads
+  output: /uploads
+
+content:
+  - name: site
+    label: About me
+    type: file
+    path: content/site.json
+    fields:
+      - name: name
+        type: string
+        required: true
+      - name: headline
+        type: string
+      - name: intro
+        type: text
+      - name: available
+        label: Open to
+        type: string
+      - name: photo
+        type: image
+        description: Shows beside your intro. Leave empty to hide it.
+      - name: linkedin
+        label: LinkedIn link
+        type: string
+      - name: email
+        type: string
+        description: Leave empty to keep your email off the site.
+      - name: cv
+        label: CV (PDF)
+        type: file
+        description: Leave empty to hide the CV link. Use a version without your phone number.
+      - name: toolkit
+        type: string
+        list: true
+      - name: markets
+        type: string
+        list: true
+
+  - name: work
+    label: Work
+    type: file
+    path: content/work.json
+    list: true
+    fields:
+      - name: id
+        type: string
+        required: true
+        description: Lowercase words joined by dashes, used in the page address. Must be unique.
+      - name: title
+        type: string
+        required: true
+      - name: type
+        type: select
+        options:
+          values: [Tools, Strategy, Research, Operations]
+      - name: featured
+        type: boolean
+        description: Shows the item in the large section at the top. Keep it to four.
+      - name: cover
+        type: select
+        description: The drawing on a featured item.
+        options:
+          values: [network, journey, ledger, rollout]
+      - name: video
+        type: string
+        description: A YouTube or Vimeo link. Use dummy data in videos, never real names.
+      - name: status
+        type: string
+        description: For example "In progress". Leave empty when finished.
+      - name: line
+        label: One-line summary
+        type: string
+      - name: problem
+        label: The problem
+        type: text
+      - name: did
+        label: What I did
+        type: text
+        description: What you achieved, how it was measured, how you did it.
+      - name: result
+        label: The result
+        type: text
+      - name: built
+        label: Built with
+        type: string
+      - name: related
+        label: Related work
+        type: reference
+        list: true
+        options:
+          collection: work
+          value: "{id}"
+          label: "{title}"
+
+  - name: career
+    label: Career
+    type: file
+    path: content/career.json
+    fields:
+      - name: journey
+        label: Career line (oldest first)
+        type: object
+        list: true
+        fields:
+          - name: year
+            type: string
+          - name: name
+            type: string
+          - name: what
+            type: string
+          - name: kind
+            type: select
+            options:
+              values: [work, study, alongside, now]
+      - name: jobs
+        label: Jobs (newest first)
+        type: object
+        list: true
+        fields:
+          - name: place
+            type: string
+          - name: role
+            type: string
+          - name: dates
+            type: string
+          - name: points
+            type: string
+            list: true
+      - name: education
+        type: object
+        list: true
+        fields:
+          - name: place
+            type: string
+          - name: role
+            type: string
+          - name: dates
+            type: string
+
+  - name: industries
+    label: Industries
+    type: file
+    path: content/industries.json
+    list: true
+    fields:
+      - name: name
+        type: string
+      - name: where
+        type: string
+
+  - name: quotes
+    label: Kind words
+    type: file
+    path: content/quotes.json
+    list: true
+    fields:
+      - name: quote
+        type: text
+      - name: name
+        type: string
+      - name: role
+        type: string
