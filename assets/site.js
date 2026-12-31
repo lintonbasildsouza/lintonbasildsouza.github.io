@@ -5,14 +5,40 @@ if(PAGE==="auto"){const p=location.pathname,m=p.match(/^\/work\/([^/]+)\/?$/);
   if(m){PAGE="case";try{CID=decodeURIComponent(m[1])}catch(_){}}else if(/^\/work\/?$/.test(p))PAGE="work";else if(/^\/career\/?$/.test(p))PAGE="career";else PAGE="notfound";
   document.body.dataset.page=PAGE}
 
-let SITE,WORK,INDUSTRIES,MARKETS,CHAPTERS,LIFE,TOOLKIT,QUOTES,CAREER,EDUCATION;
-Promise.all(["site","work","career","industries","quotes"].map(f=>fetch("/content/"+f+".json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw new Error(f);return r.json()})))
-.then(([site,work,career,industries,quotes])=>{
+let THREADS=[],SITE,WORK,INDUSTRIES,MARKETS,CHAPTERS,LIFE,TOOLKIT,QUOTES,CAREER,EDUCATION;
+Promise.all([...["site","work","career","industries","quotes"].map(f=>fetch("/content/"+f+".json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw new Error(f);return r.json()})),fetch("/content/threads.json",{cache:"no-cache"}).then(r=>r.ok?r.json():[]).catch(()=>[])])
+.then(([site,work,career,industries,quotes,threads])=>{THREADS=Array.isArray(threads)?threads:[];
   SITE=site;WORK=work;INDUSTRIES=industries;MARKETS=site.markets||[];TOOLKIT=site.toolkit||[];QUOTES=quotes;
   CHAPTERS=career.chapters||[];LIFE=career.life||[];CAREER=career.jobs||[];EDUCATION=career.education||[];
   start();
 })
 .catch(()=>{document.getElementById("headline").textContent="Sorry, this page didn't load.";document.getElementById("intro").textContent="Please refresh to try again."});
+
+const PLAY='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z" fill="currentColor"/></svg>';
+/* knowledge carried forward */
+const _$=id=>document.getElementById(id);
+const _esc=v=>String(v==null?"":v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const _href=w=>"/work/"+encodeURIComponent(w.id)+"/";
+const _ini=n=>String(n||"").replace(/\(.*?\)/g,"").split(/[\s,]+/).filter(x=>/^[A-Za-z]/.test(x)&&!/^(of|and|the|&)$/i.test(x)).slice(0,2).map(x=>x[0].toUpperCase()).join("");
+const shortPlace=p=>String(p||"").replace(/\s*\(.*?\)\s*/g," ").replace(/,.*$/,"").trim();
+const placeOf=n=>[...CAREER,...EDUCATION].find(j=>j.place===n)||{};
+const plogo=n=>{const j=placeOf(n);return j.logo?`<span class="tl img"><img src="${_esc(j.logo)}" alt=""></span>`:`<span class="tl">${_esc(_ini(shortPlace(n)))}</span>`};
+function threadsDraw(){
+  const order=[...CAREER,...EDUCATION].filter(j=>THREADS.some(t=>(t.learned||[]).some(l=>l.from===j.place))).sort((a,b)=>(a.year||parseInt(String(a.dates).match(/\d{4}/))||0)-(b.year||parseInt(String(b.dates).match(/\d{4}/))||0));
+  _$("cfFrom").innerHTML=`<button type="button" aria-pressed="true" data-f="">All</button>`+order.map(j=>`<button type="button" aria-pressed="false" data-f="${_esc(j.place)}">${plogo(j.place)}${_esc(shortPlace(j.place))}</button>`).join("");
+  const byId=Object.fromEntries(WORK.map(w=>[w.id,w]));
+  _$("threads").innerHTML=THREADS.map((t,i)=>`<li class="thr card" data-from="${_esc((t.learned||[]).map(l=>l.from).join("|"))}">
+    <div class="thf"><span class="thl">Learned at</span><ul>${(t.learned||[]).map(l=>`<li>${plogo(l.from)}<span><b>${_esc(shortPlace(l.from))}</b> <em>${_esc(l.when||"")}</em><small>${_esc(l.what||"")}</small></span></li>`).join("")}</ul></div>
+    <div class="thm"><span class="thn">${String(i+1).padStart(2,"0")}</span><h3>${_esc(t.name)}</h3><p>${_esc(t.carried||"")}</p></div>
+    <div class="tht"><span class="thl">Used in</span><ul>${(t.used||[]).filter(id=>byId[id]).map(id=>`<li><a href="${_href(byId[id])}">${_esc(byId[id].title)}<span class="ar" aria-hidden="true">→</span></a></li>`).join("")}</ul></div></li>`).join("");
+  _$("cfFrom").onclick=e=>{const b=e.target.closest("button");if(!b)return;const f=b.dataset.f;
+    _$("cfFrom").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));
+    _$("threads").classList.toggle("filtered",!!f);
+    _$("threads").querySelectorAll(".thr").forEach(li=>li.classList.toggle("match",!!f&&li.dataset.from.split("|").includes(f)));
+    _$("cfNote").textContent=f?`${_$("threads").querySelectorAll(".thr.match").length} threads started at ${shortPlace(f)}.`:"";};
+}
+const carried=w=>{const ts=THREADS.filter(t=>(t.used||[]).includes(w.id));if(!ts.length)return"";
+  return `<section class="carry"><h2>What I brought to this</h2><p class="sl-intro">Knowledge carried forward from earlier roles.</p><ul>${ts.map(t=>`<li class="card"><h3>${_esc(t.name)}</h3><p>${_esc(t.carried||"")}</p><span class="from">${(t.learned||[]).map(l=>`${plogo(l.from)}<span>${_esc(shortPlace(l.from))} · ${_esc(l.when||"")}</span>`).join("")}</span></li>`).join("")}</ul></section>`};
 function start(){
 const $=id=>document.getElementById(id);
 const esc=s=>String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -54,7 +80,7 @@ function player(w){
 
 const mins=v=>new Promise(r=>{const el=document.createElement("video");el.preload="metadata";el.muted=true;el.onloadedmetadata=()=>{const d=Math.round(el.duration);r(isFinite(d)?Math.floor(d/60)+":"+String(d%60).padStart(2,"0"):"")};el.onerror=()=>r("");el.src=v});
 $("siteName").textContent=SITE.name;
-$("mono").textContent=(SITE.name||"").split(/\s+/).filter(Boolean).map((x,i,a)=>i===0||i===a.length-1?x[0]:"").join("").toUpperCase();
+
 $("headline").textContent=SITE.headline;$("intro").textContent=SITE.intro;
 if(SITE.tagline){$("tagline").textContent=SITE.tagline;$("tagline").hidden=false}
 const reach=SITE.email?"mailto:"+SITE.email:SITE.linkedin;
@@ -69,13 +95,13 @@ const svcs=SITE.services||[];
 if(svcs.length){$("services").hidden=false;$("svcs").innerHTML=svcs.map((x,i)=>`<li><div class="card svc"><span class="n" aria-hidden="true">${String(i+1).padStart(2,"0")}</span><h3>${esc(x.title)}</h3><p>${esc(x.line)}</p>${x.proof?`<span class="proof">${esc(x.proof)}</span>`:""}</div></li>`).join("")}
 const feat=WORK.filter(w=>w.featured);
 $("work").hidden=!feat.length;
-$("featured").innerHTML=feat.map((w,i)=>{const wide=i===0&&feat.length%2===1,pic=wide&&w.poster;const txt=`<span class="kind">${esc(w.type)}</span>${w.stat?`<span class="num">${esc(w.stat)}</span>`:""}<h3>${esc(w.title)}</h3><p>${esc(w.result||w.line)}</p><span class="more">${w.video?"Watch and read the case →":"Read the case →"}</span>`;return `<li${wide?' class="wide"':""}><a class="card case${pic?" has-pic":""}" href="${href(w)}">${pic?`<span class="txt">${txt}</span><span class="pic"><img src="${esc(w.poster)}" alt="" loading="lazy"></span>`:txt}</a></li>`}).join("");
+$("featured").innerHTML=feat.map((w,i)=>{const wide=i===0&&feat.length%2===1,pic=wide&&w.poster;const mini=!wide&&w.poster;const play=w.video?`<span class="pl">${PLAY}</span>`:"";const txt=`<span class="kind">${esc(w.type)}${w.video?`<span class="vtag">${PLAY} Demo</span>`:""}</span>${w.stat?`<span class="num">${esc(w.stat)}</span>`:""}<h3>${esc(w.title)}</h3><p>${esc(w.poster?(w.line||w.result):(w.result||w.line))}</p><span class="more">${w.video?"Watch the demo and read the case →":"Read the case →"}</span>`;return `<li${wide?' class="wide"':""}><a class="card case${pic?" has-pic":""}${mini?" has-mini":""}" href="${href(w)}">${pic?`<span class="txt">${txt}</span><span class="pic"><img src="${esc(w.poster)}" alt="" loading="lazy">${play}</span>`:mini?`<span class="mini"><img src="${esc(w.poster)}" alt="" loading="lazy">${play}</span>${txt}`:txt}</a></li>`}).join("");
 const vids=WORK.filter(w=>w.video&&w.poster&&/\.(mp4|webm|mov)$/i.test(w.video));
 $("demos").hidden=!vids.length;
 if(vids.length){
-  $("theatre").innerHTML=`<div class="stage"><div class="scr" id="scr"><video id="tv" controls playsinline preload="none"></video><button type="button" class="big-play" id="bp" aria-label="Play the film"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5l14 8.5-14 8.5z" fill="#0F1B2D"/></svg></button></div><div class="info"><div><h3 id="tvt"></h3><p id="tvl"></p></div><div class="acts"><a id="tvc" href="#">Read the case</a><a class="ghost" id="tvd" href="#" download>Download</a></div></div></div><ul class="playlist" aria-label="Choose a film"><li class="hd">${vids.length} films</li>${vids.map((w,i)=>`<li><button type="button" class="pl-item" data-i="${i}" aria-current="false"><span class="th"><img src="${esc(w.poster)}" alt=""><em id="len${i}"></em></span><span><span class="nm">${esc(w.title)}</span><span class="ln">${esc(w.line)}</span></span></button></li>`).join("")}</ul>`;
+  $("theatre").innerHTML=`<div class="stage"><div class="scr" id="scr"><video id="tv" controls playsinline preload="none"></video><button type="button" class="big-play" id="bp" aria-label="Play the demo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5l14 8.5-14 8.5z" fill="#0F1B2D"/></svg></button></div><div class="info"><div><h3 id="tvt"></h3><p id="tvl"></p></div><div class="acts"><a id="tvc" href="#">Read the case</a><a class="ghost" id="tvd" href="#" download>Download</a></div></div></div><ul class="playlist" aria-label="Choose a demo"><li class="hd">${vids.length} demos</li>${vids.map((w,i)=>`<li><button type="button" class="pl-item" data-i="${i}" aria-current="false"><span class="th"><img src="${esc(w.poster)}" alt=""><em id="len${i}"></em></span><span><span class="nm">${esc(w.title)}</span><span class="ln">${esc(w.line)}</span></span></button></li>`).join("")}</ul>`;
   const tv=$("tv"),items=[...document.querySelectorAll(".pl-item")];
-  const pick=(i,play)=>{const w=vids[i];items.forEach((b,k)=>b.setAttribute("aria-current",k===i));tv.poster=w.poster;tv.src=w.video;tv.setAttribute("aria-label","Film: "+w.title);$("tvt").textContent=w.title;$("tvl").textContent=w.line;$("tvc").href=href(w);$("tvd").href=w.video;if(play)tv.play().catch(()=>{})};
+  const pick=(i,play)=>{const w=vids[i];items.forEach((b,k)=>b.setAttribute("aria-current",k===i));tv.poster=w.poster;tv.src=w.video;tv.setAttribute("aria-label","Demo: "+w.title);$("tvt").textContent=w.title;$("tvl").textContent=w.line;$("tvc").href=href(w);$("tvd").href=w.video;if(play)tv.play().catch(()=>{})};
   items.forEach((b,i)=>b.addEventListener("click",()=>{pick(i,true);if(matchMedia("(max-width:900px)").matches)tv.scrollIntoView({block:"nearest",behavior:"smooth"})}));
   $("bp").addEventListener("click",()=>tv.play().catch(()=>{}));
   tv.addEventListener("play",()=>$("scr").classList.add("playing"));
@@ -126,12 +152,12 @@ function netList(focus){
   return WORK.filter(w=>!isTool(w)).map(w=>{const l=links(w);return `<li class="card"><a class="t" style="${tc(w)}" href="${href(w)}"><i></i>${esc(w.title)}</a>${l.length?`<div class="to">${l.map(chip).join("")}</div>`:`<p class="none">Stands on its own.</p>`}</li>`}).join("");
 }
 if(WORK.some(w=>links(w).length)){
-  $("connect").hidden=false;netDraw($("net"),null);$("netlist").innerHTML=netList(null);
-  $("netkey").innerHTML=[...new Set(WORK.map(w=>w.type))].map(t=>`<li style="${tc({type:t})}"><i></i>${esc(t)}</li>`).join("");
+  if(THREADS.length){$("connect").hidden=false;threadsDraw()}
+  if($("netkey"))$("netkey").innerHTML=[...new Set(WORK.map(w=>w.type))].map(t=>`<li style="${tc({type:t})}"><i></i>${esc(t)}</li>`).join("");
 }
 
 const types=["All",...new Set(WORK.map(w=>w.type))];
-const PLAY='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z" fill="currentColor"/></svg>';
+
 const ORGS=[...new Set(WORK.map(w=>w.org||"Other work"))];
 const jobOf=o=>CAREER.find(j=>String(j.place||"").toLowerCase().startsWith(String(o).toLowerCase()));
 const row=w=>`<li><a class="card wr" style="${tc(w)}" href="${href(w)}"><span class="th">${w.poster?`<img src="${esc(w.poster)}" alt="" loading="lazy">${w.video?`<span class="pl">${PLAY}</span>`:""}`:(w.stat?`<b class="st${String(w.stat).length>6?" sm":""}">${esc(w.stat)}</b>`:`<b aria-hidden="true">${esc(String(w.type||"·")[0])}</b>`)}</span><span class="wb"><span class="wk"><i></i>${esc(w.type)}${w.where?" · "+esc(w.where):""}</span><strong>${esc(w.title)}</strong><span class="wline">${esc(w.line)}</span></span>${w.stat&&w.poster?`<span class="ws">${esc(w.stat)}</span>`:""}</a></li>`;
@@ -216,7 +242,7 @@ if(PAGE==="case"){
   const i=WORK.findIndex(w=>w.id===CID),w=WORK[i];
   $("home").hidden=true;$("detail").hidden=false;
   if(w){const n=WORK[(i+1)%WORK.length];
-    $("detail").innerHTML=`<a class="back" href="/work/">← All work</a><span class="kind">${esc(w.type)}</span><h1 tabindex="-1">${esc(w.title)}</h1><p class="sum">${esc(w.line)}</p>${w.stat?`<span class="big">${esc(w.stat)}</span>`:""}${player(w)}<dl class="facts card">${[["The problem",w.problem],["What I did",w.did],["The result",w.result],["Built with",w.built],["Where and when",w.when],["Countries",w.where],["Status",w.status]].filter(x=>x[1]).map(x=>`<div><dt>${x[0]}</dt><dd>${esc(x[1])}</dd></div>`).join("")}</dl>${slides(w)}${related(w)}<p class="next">Next: <a href="${href(n)}">${esc(n.title)}</a></p>`;
+    $("detail").innerHTML=`<a class="back" href="/work/">← All work</a><span class="kind">${esc(w.type)}</span><h1 tabindex="-1">${esc(w.title)}</h1><p class="sum">${esc(w.line)}</p>${w.stat?`<span class="big">${esc(w.stat)}</span>`:""}${player(w)}<dl class="facts card">${[["The problem",w.problem],["What I did",w.did],["The result",w.result],["Built with",w.built],["Where and when",w.when],["Countries",w.where],["Status",w.status]].filter(x=>x[1]).map(x=>`<div><dt>${x[0]}</dt><dd>${esc(x[1])}</dd></div>`).join("")}</dl>${slides(w)}${carried(w)}${related(w)}<p class="next">Next: <a href="${href(n)}">${esc(n.title)}</a></p>`;
     if($("dnet")){netDraw($("dnet"),w);$("dlist").innerHTML=netList(w)}
     document.title=w.title+" | "+SITE.name;
   }else PAGE="notfound";

@@ -274,6 +274,36 @@ content:
       - name: where
         type: string
 
+  - name: threads
+    label: How the work connects
+    type: file
+    path: content/threads.json
+    list: true
+    description: What you learned in each role and where you use it now. "From" must match a place name on the Career page exactly; "Used in" takes work ids.
+    fields:
+      - name: name
+        type: string
+        required: true
+      - name: carried
+        label: What I carried forward
+        type: string
+      - name: learned
+        label: Learned at
+        type: object
+        list: true
+        fields:
+          - name: from
+            type: string
+            description: Exactly as the place is written on the Career page.
+          - name: when
+            type: string
+          - name: what
+            type: string
+      - name: used
+        label: Used in (work ids)
+        type: string
+        list: true
+
   - name: quotes
     label: Kind words
     type: file
