@@ -119,7 +119,7 @@ function player(w){
     let src=m&&"https://www.youtube-nocookie.com/embed/"+m[1];
     if(!src&&(m=v.match(/vimeo\.com\/(?:video\/)?(\d+)(?:\/(\w+))?/)))src="https://player.vimeo.com/video/"+m[1]+(m[2]?"?h="+m[2]:"");
     if(src)return `<div class="media"><iframe src="${src}" title="Video: ${t}" allow="fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>`;
-    return `<div class="media"><video controls playsinline preload="metadata" src="${esc(v)}"${w.poster?` poster="${esc(w.poster)}"`:""} aria-label="Video: ${t}"></video></div><a class="dl" href="${esc(v)}" download>Download the video</a>`;
+    return `<div class="media"><video controlslist="nodownload" oncontextmenu="return false" controls playsinline preload="metadata" src="${esc(v)}"${w.poster?` poster="${esc(w.poster)}"`:""} aria-label="Video: ${t}"></video></div>`;
   }
   return w.cover?`<div class="media cover">${cover(w.cover)}</div>`:"";
 }
@@ -150,9 +150,9 @@ $("featured").innerHTML=feat.map((w,i)=>fcard(w,i,feat.length)).join("");
 const vids=WORK.filter(w=>w.video&&w.poster&&/\.(mp4|webm|mov)$/i.test(w.video));
 $("demos").hidden=!vids.length;
 if(vids.length){
-  $("theatre").innerHTML=`<div class="stage"><div class="scr" id="scr"><video id="tv" controls playsinline preload="none"></video><button type="button" class="big-play" id="bp" aria-label="Play the demo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5l14 8.5-14 8.5z" fill="#0F1B2D"/></svg></button></div><div class="info"><div><h3 id="tvt"></h3><p id="tvl"></p></div><div class="acts"><a id="tvc" href="#">Read the case</a><a class="ghost" id="tvd" href="#" download>Download</a></div></div></div><ul class="playlist" aria-label="Choose a demo"><li class="hd">${vids.length} demos</li>${vids.map((w,i)=>`<li><button type="button" class="pl-item" data-i="${i}" aria-current="false"><span class="th"><img src="${esc(w.poster)}" alt=""><em id="len${i}"></em></span><span><span class="nm">${esc(w.title)}</span><span class="ln">${esc(w.line)}</span></span></button></li>`).join("")}</ul>`;
+  $("theatre").innerHTML=`<div class="stage"><div class="scr" id="scr"><video controlslist="nodownload" oncontextmenu="return false" id="tv" controls playsinline preload="none"></video><button type="button" class="big-play" id="bp" aria-label="Play the demo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5l14 8.5-14 8.5z" fill="#0F1B2D"/></svg></button></div><div class="info"><div><h3 id="tvt"></h3><p id="tvl"></p></div><div class="acts"><a id="tvc" href="#">Read the case</a></div></div></div><ul class="playlist" aria-label="Choose a demo"><li class="hd">${vids.length} demos</li>${vids.map((w,i)=>`<li><button type="button" class="pl-item" data-i="${i}" aria-current="false"><span class="th"><img src="${esc(w.poster)}" alt=""><em id="len${i}"></em></span><span><span class="nm">${esc(w.title)}</span><span class="ln">${esc(w.line)}</span></span></button></li>`).join("")}</ul>`;
   const tv=$("tv"),items=[...document.querySelectorAll(".pl-item")];
-  const pick=(i,play)=>{const w=vids[i];items.forEach((b,k)=>b.setAttribute("aria-current",k===i));tv.poster=w.poster;tv.src=w.video;tv.setAttribute("aria-label","Demo: "+w.title);$("tvt").textContent=w.title;$("tvl").textContent=w.line;$("tvc").href=href(w);$("tvd").href=w.video;if(play)tv.play().catch(()=>{})};
+  const pick=(i,play)=>{const w=vids[i];items.forEach((b,k)=>b.setAttribute("aria-current",k===i));tv.poster=w.poster;tv.src=w.video;tv.setAttribute("aria-label","Demo: "+w.title);$("tvt").textContent=w.title;$("tvl").textContent=w.line;$("tvc").href=href(w);if(play)tv.play().catch(()=>{})};
   items.forEach((b,i)=>b.addEventListener("click",()=>{pick(i,true);if(matchMedia("(max-width:900px)").matches)tv.scrollIntoView({block:"nearest",behavior:"smooth"})}));
   $("bp").addEventListener("click",()=>tv.play().catch(()=>{}));
   tv.addEventListener("play",()=>$("scr").classList.add("playing"));
