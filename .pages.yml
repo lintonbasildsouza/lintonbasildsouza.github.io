@@ -13,11 +13,36 @@ content:
         required: true
       - name: headline
         type: string
+      - name: tagline
+        type: string
+        description: The short label above the headline.
       - name: intro
         type: text
       - name: available
         label: Open to
         type: string
+      - name: stats
+        label: Headline numbers
+        type: object
+        list: true
+        description: Shown under the hero. Four work best. Use only real figures.
+        fields:
+          - name: number
+            type: string
+          - name: label
+            type: string
+      - name: services
+        label: How I can help
+        type: object
+        list: true
+        fields:
+          - name: title
+            type: string
+          - name: line
+            type: string
+          - name: proof
+            label: Proof point
+            type: string
       - name: photo
         type: image
         description: Shows beside your intro. Leave empty to hide it.
@@ -57,7 +82,7 @@ content:
           values: [Tools, Strategy, Research, Operations]
       - name: featured
         type: boolean
-        description: Shows the item in the large section at the top. Keep it to four.
+        description: Shows the item as a case study card on the home page. Keep it to four.
       - name: cover
         type: select
         description: The drawing on a featured item.
@@ -66,12 +91,19 @@ content:
       - name: video
         type: string
         description: A YouTube or Vimeo link, or a video file such as /uploads/videos/name.mp4. Use dummy data in videos, never real names.
+      - name: poster
+        type: image
+        description: A still picture shown before the video plays, and on the home page.
       - name: status
         type: string
         description: For example "In progress". Leave empty when finished.
       - name: line
         label: One-line summary
         type: string
+      - name: stat
+        label: Headline number
+        type: string
+        description: One real number for this work, such as 450+ or $20M. Shown large on cards.
       - name: problem
         label: The problem
         type: text

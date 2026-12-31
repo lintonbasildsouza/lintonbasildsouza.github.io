@@ -1,8 +1,44 @@
 {
   "name": "Linton Basil D Souza",
   "headline": "I map how companies work, then build the tools that fix them.",
+  "tagline": "Strategy consultant · Mumbai · India and Europe",
   "intro": "Engineer turned strategist, based in Mumbai. I'm a management consultant in a CEO's office, with more than five years of strategy work in India and Europe. Off the clock: travel and practising my French.",
   "available": "Open to consulting projects and full-time roles.",
+  "stats": [
+    {
+      "number": "$20M",
+      "label": "2027 account plan, adopted"
+    },
+    {
+      "number": "450+",
+      "label": "processes mapped in 19 departments"
+    },
+    {
+      "number": "8–12%",
+      "label": "revenue uplift found for a packaging company"
+    },
+    {
+      "number": "25+ h",
+      "label": "of reporting saved every month"
+    }
+  ],
+  "services": [
+    {
+      "title": "Strategy and planning",
+      "line": "Account plans, operating plans and investment cases, built from your own sales data.",
+      "proof": "17 priority accounts chosen from 300+"
+    },
+    {
+      "title": "Process mapping",
+      "line": "Every process, owner and hand-off on one map, so system rollouts have a base.",
+      "proof": "Base for the ERP, HRMS and CRM rollouts"
+    },
+    {
+      "title": "Internal tools",
+      "line": "Dashboards and trackers your team actually opens, built on the tools you already pay for.",
+      "proof": "Deployed at 4 clients"
+    }
+  ],
   "photo": "/uploads/Linton Basil D SOUZA (1).jpeg",
   "linkedin": "https://www.linkedin.com/in/lintondsouza",
   "email": "lintonbasil.dsouza@edhec.com",
