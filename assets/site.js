@@ -223,4 +223,5 @@ if(PAGE==="case"){
 }
 if(PAGE==="notfound"){$("home").hidden=true;$("detail").hidden=false;$("detail").innerHTML=`<div class="nf"><h1>Page not found</h1><p>This page doesn't exist. <a href="/work/">See all work</a> or <a href="/">go home</a>.</p></div>`;document.title="Page not found | "+SITE.name}
 if(location.hash.length>1){const t=document.getElementById(location.hash.slice(1));if(t)requestAnimationFrame(()=>t.scrollIntoView())}
+window.SITE_READY=true;document.dispatchEvent(new Event("site:ready"));
 }
