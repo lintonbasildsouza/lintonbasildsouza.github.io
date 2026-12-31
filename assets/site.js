@@ -227,7 +227,7 @@ $("ckey").innerHTML=Object.keys(KS).map(k=>`<li class="k-${k}"><span class="lg">
 const sub=(a,b)=>[a,b].filter(Boolean).join(" · ");
 const ITEMS=[
   ...CAREER.map(j=>({k:"work",name:j.place,url:j.url,logo:j.logo,mono:true,sub:sub(j.role,j.dates),line:(j.points||[])[0],more:(j.points||[]).slice(1),year:+j.year||0})),
-  ...EDUCATION.map(j=>({k:"study",name:j.place,url:j.url,logo:j.logo,mono:true,sub:sub(j.role,j.dates),year:+j.year||0})),
+  ...EDUCATION.map(j=>({k:"study",name:j.place,url:j.url,logo:j.logo,mono:true,sub:sub(j.role,j.dates),line:(j.points||[])[0],more:(j.points||[]).slice(1),year:+j.year||0})),
   ...LIFE.map(x=>({k:x.kind==="study"?"study":"life",name:x.name,url:x.url,sub:sub(x.year?String(x.year):"",x.kind==="study"?"Alongside work":""),line:x.line,year:+x.year||0}))];
 const chs=[...CHAPTERS].sort((a,b)=>(+b.from||0)-(+a.from||0));
 const ci=it=>{const lg=it.logo?`<span class="lg img"><img src="${esc(it.logo)}" alt="" loading="lazy"></span>`:`<span class="lg">${it.mono?esc(initials(it.name)):kic(it.k)}</span>`;

@@ -246,6 +246,11 @@ content:
             label: Start year
             type: number
             description: "Puts it in the right chapter and order."
+          - name: points
+            label: Details
+            type: string
+            list: true
+            description: "Optional, such as your grade."
       - name: life
         label: Life and other things
         type: object

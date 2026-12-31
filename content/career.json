@@ -28,8 +28,14 @@
       "dates": "February 2026 – present",
       "year": 2026,
       "points": [
-        "Most of the work on this site comes from this role.",
-        "Supported 2027 account planning of about $20M by analysing about $55M of sales history."
+        "Supported 2027 account planning of about $20M by analysing about $55M of sales history over 5 years, using Pareto analysis and market research.",
+        "Gave the sales team one view of each account by building a Client Knowledge Portal with account tiers, sales history, current and upcoming projects, share of wallet and key decision makers.",
+        "Made renewals and approvals visible by building a platform that tracks customer and EPC contractor approvals, certification needs and renewal dates that new orders depend on.",
+        "Set a 25% growth target in the Annual Operating Plan, by turning commercial priorities and past results into forward plans.",
+        "Built a $3.7M backward-integration investment case with the Executive Director, covering in-house manufacturing feasibility, capex, opex, product mix and breakeven, and presented it to the CEO and senior management.",
+        "Led vendor evaluation and setup for a new HR system, now live for 450+ employees, and separately for a new CRM, by mapping business needs to existing workflows.",
+        "Mapped 450+ processes and 12,000+ tasks across 19 departments into an interactive process platform, and built a digital training and certification programme for 200 employees.",
+        "Built commercial intelligence platforms, management dashboards and internal tools faster by using Claude Code and AI-assisted workflows."
       ]
     },
     {
@@ -45,7 +51,8 @@
         "Lifted sales productivity by 10–15% and client retention by 5% for a German staffing firm, by redesigning its account planning.",
         "Generated 500+ qualified leads and 15% faster pipeline velocity by building a customer and prospect database.",
         "Informed 3+ strategic initiatives for a Swiss pharma client and a Belgian ceramics maker through market research.",
-        "Found 2+ expansion opportunities for a yacht builder through a 20-country market study."
+        "Found 2+ expansion opportunities for a yacht builder through a 20-country market study.",
+        "Managed governance and reporting on 5+ engagements in manufacturing, staffing, pharma, packaging and yachts."
       ]
     },
     {
@@ -105,7 +112,10 @@
       "logo": "/uploads/logos/edhec.svg",
       "role": "MSc Strategy, Organization & Consulting, and Master in Management",
       "dates": "2020 – 2023",
-      "year": 2020
+      "year": 2020,
+      "points": [
+        "GPA 14.31/20. EDHEC is ranked among the FT's top European business schools."
+      ]
     },
     {
       "place": "Ramaiah Institute of Technology, Bengaluru",
@@ -113,7 +123,10 @@
       "logo": "/uploads/logos/ramaiah.png",
       "role": "Bachelor of Engineering, Mechanical",
       "dates": "2014 – 2018",
-      "year": 2014
+      "year": 2014,
+      "points": [
+        "CGPA 8.68/10."
+      ]
     },
     {
       "place": "DELF B1, French",
@@ -121,7 +134,8 @@
       "logo": "",
       "role": "Language certificate",
       "dates": "March 2025",
-      "year": 2025
+      "year": 2025,
+      "points": []
     }
   ],
   "life": [
