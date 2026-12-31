@@ -153,6 +153,13 @@ content:
         fields:
           - name: place
             type: string
+          - name: url
+            label: Website
+            type: string
+            description: "Full address, starting with https://"
+          - name: logo
+            type: image
+            description: "A square or wide logo. PNG or SVG with a clear background works best."
           - name: role
             type: string
           - name: dates
@@ -166,6 +173,13 @@ content:
         fields:
           - name: place
             type: string
+          - name: url
+            label: Website
+            type: string
+            description: "Full address, starting with https://"
+          - name: logo
+            type: image
+            description: "A square or wide logo. PNG or SVG with a clear background works best."
           - name: role
             type: string
           - name: dates

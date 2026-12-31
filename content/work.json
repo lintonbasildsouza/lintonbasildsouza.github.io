@@ -33,7 +33,9 @@
     "did": "I built a digital induction and certification program for 200 employees, based on the process maps. It is a six-day learning journey through the company, the products, the process maps and the joiner's own role. Each section ends with a quiz, and each joiner gets a certificate at the end. People see the content for their own company and department.",
     "result": "Rolled out to a first batch of 200 employees.",
     "built": "Google Apps Script, Firebase",
-    "related": []
+    "related": [
+      "hrms-rollout"
+    ]
   },
   {
     "id": "client-knowledge-portal",
@@ -88,7 +90,8 @@
     "result": "17 of 300+ invoiced clients were prioritised, and the $20M plan for 2027 was adopted.",
     "built": "Excel",
     "related": [
-      "operating-plan"
+      "operating-plan",
+      "sales-dashboard"
     ]
   },
   {
@@ -135,7 +138,9 @@
     "did": "A colleague built the original dashboard, and I extended it. I then rebuilt it as a reusable template that any single company can set up through an admin section or an Excel upload. Each project moves through four stages: Build, Operate, Transfer and Monitor. Each person plans their month and records what they did each week, with hours and leave. Leads can comment on a plan, freeze it or suggest a change. The tracker sends weekly, monthly and quarterly reports, and four reminder emails a month.",
     "result": "Deployed at 4 clients. It tracks 40+ projects for each company.",
     "built": "Google Apps Script, Google Sheets",
-    "related": []
+    "related": [
+      "operating-plan"
+    ]
   },
   {
     "id": "ceo-control-room",
@@ -152,7 +157,8 @@
     "built": "Google Apps Script, Google Sheets",
     "related": [
       "projects-tracker",
-      "hr-dashboard"
+      "hr-dashboard",
+      "operating-plan"
     ]
   },
   {
@@ -185,7 +191,9 @@
     "did": "I built a tracker that follows each opportunity from first contact to purchase order. Status updates itself, records move when their stage changes, and every opportunity keeps a timeline.",
     "result": "It tracks about 50 opportunities in each region.",
     "built": "Google Sheets, Google Apps Script",
-    "related": []
+    "related": [
+      "account-planning"
+    ]
   },
   {
     "id": "hr-dashboard",

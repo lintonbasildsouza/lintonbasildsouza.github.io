@@ -58,6 +58,8 @@
   "jobs": [
     {
       "place": "Transganization",
+      "url": "https://transganization.com",
+      "logo": "",
       "role": "Management Consultant, CEO Office · India",
       "dates": "February 2026 – present",
       "points": [
@@ -67,6 +69,8 @@
     },
     {
       "place": "Eendigo Consulting",
+      "url": "https://www.eendigo.com",
+      "logo": "",
       "role": "Strategy Analyst · France",
       "dates": "April 2024 – January 2026",
       "points": [
@@ -80,6 +84,8 @@
     },
     {
       "place": "Descartes & Mauss (now Verra)",
+      "url": "https://verra.work",
+      "logo": "",
       "role": "Strategy Analyst Intern · France",
       "dates": "June – December 2023",
       "points": [
@@ -89,6 +95,8 @@
     },
     {
       "place": "Amadeus IT Group",
+      "url": "https://amadeus.com",
+      "logo": "",
       "role": "Strategy Intern · France",
       "dates": "January – June 2022",
       "points": [
@@ -98,6 +106,8 @@
     },
     {
       "place": "Infosys Consulting",
+      "url": "https://www.infosys.com/services/consulting.html",
+      "logo": "/uploads/logos/infosys.svg",
       "role": "Consultant Intern · France",
       "dates": "May – December 2021",
       "points": [
@@ -107,6 +117,8 @@
     },
     {
       "place": "Grindwell Norton (Saint-Gobain)",
+      "url": "https://www.grindwellnorton.co.in",
+      "logo": "",
       "role": "Product Engineer · India",
       "dates": "July 2018 – August 2020",
       "points": [
@@ -119,16 +131,22 @@
   "education": [
     {
       "place": "EDHEC Business School, Lille",
+      "url": "https://www.edhec.edu/en",
+      "logo": "",
       "role": "MSc Strategy, Organization & Consulting, and Master in Management",
       "dates": "2020 – 2023"
     },
     {
       "place": "Ramaiah Institute of Technology, Bengaluru",
+      "url": "https://msrit.edu",
+      "logo": "",
       "role": "Bachelor of Engineering, Mechanical",
       "dates": "2014 – 2018"
     },
     {
       "place": "DELF B1, French",
+      "url": "https://www.france-education-international.fr/en/diplome/delf-tout-public",
+      "logo": "",
       "role": "Language certificate",
       "dates": "March 2025"
     }
