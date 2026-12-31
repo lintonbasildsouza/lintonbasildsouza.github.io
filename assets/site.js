@@ -138,7 +138,7 @@ const row=w=>`<li><a class="card wr" style="${tc(w)}" href="${href(w)}"><span cl
 function list(t){
   $("filters").innerHTML=types.map(x=>`<button type="button" aria-pressed="${x===t}">${esc(x)}</button>`).join("");
   $("rows").innerHTML=ORGS.map(o=>{const ws=WORK.filter(w=>(w.org||"Other work")===o&&(t==="All"||w.type===t));if(!ws.length)return "";const j=jobOf(o);
-    return `<section class="wg" aria-label="${esc(o)}"><header class="wgh"><h2>${esc(j?j.place:o)}</h2>${j?`<span>${esc([j.role,j.dates].filter(Boolean).join(" · "))}</span>`:""}<span class="wgc">${ws.length} ${ws.length>1?"pieces":"piece"}</span></header><ul class="wl">${ws.map(row).join("")}</ul></section>`}).join("");
+    return `<section class="wg" aria-label="${esc(o)}"><header class="wgh">${j&&j.logo?`<span class="wlg"><img src="${esc(j.logo)}" alt=""></span>`:""}<h2>${esc(j?j.place:o)}</h2>${j?`<span>${esc([j.role,j.dates].filter(Boolean).join(" · "))}</span>`:""}<span class="wgc">${ws.length} ${ws.length>1?"pieces":"piece"}</span></header><ul class="wl">${ws.map(row).join("")}</ul></section>`}).join("");
 }
 $("filters").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const i=[...$("filters").children].indexOf(b);list(types[i]);$("filters").children[i].focus()});
 list("All");
