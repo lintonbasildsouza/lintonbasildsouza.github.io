@@ -116,11 +116,11 @@
     "featured": false,
     "video": "",
     "status": "",
-    "line": "Should an industrial company make its own steel hose? A $220k plan with a 2.6-year payback.",
-    "stat": "$220k",
+    "line": "A $3.7M case for making steel hose in-house, with a 2.6-year payback for the first line.",
+    "stat": "$3.7M",
     "problem": "The company wanted to secure product quality, innovate in-house and launch a new product line to grow revenue by January 2028.",
-    "did": "With the Executive Director, I built a planning model and a report on making stainless steel braided hose in-house instead of buying it. The Excel model covers machines, capacity, size mix, market prices, cost per metre, running cost, stock, floor area, cash flow and payback, and every result updates when a price or volume changes. I priced machines from more than 10 makers in China and India, and raw material from about 60 listings. I sized the stock (13.4 tonnes) and the floor area (about 4,860 sq ft), and compared four machine sets costing about $220k to $450k. I also mapped the competitors and the industries that buy the hose, and set a selling price for each size. I presented the case to the CEO and senior management.",
-    "result": "A small line (1/4\" to 2\") costs about $220k and pays back in 2.6 years if everything it makes is sold. The company itself uses about 1,400 m a month of the 16,100 m one shift can make, so the case rests on outside sales: about 2,300 m a month covers running costs, and about 8,000 m a month brings payback within 5 years. I recommended building the small line only once an anchor buyer is found, and not building the large line. The decision is due by March 2027.",
+    "did": "With the Executive Director, I built a $3.7M investment case: a planning model and a report on making stainless steel braided hose in-house instead of buying it. The Excel model covers machines, capacity, size mix, market prices, cost per metre, running cost, stock, floor area, cash flow and payback, and every result updates when a price or volume changes. I priced machines from more than 10 makers in China and India, and raw material from about 60 listings. I sized the stock (13.4 tonnes) and the floor area (about 4,860 sq ft) and compared four machine sets. I also mapped the competitors and the industries that buy the hose, and set a selling price for each size. I presented the case to the CEO and senior management.",
+    "result": "A first, small line (1/4\" to 2\") pays back in 2.6 years if everything it makes is sold. The company itself uses about 1,400 m a month of the 16,100 m one shift can make, so the case rests on outside sales: about 2,300 m a month covers running costs, and about 8,000 m a month brings payback within 5 years. I recommended building the small line only once an anchor buyer is found, and not building the large line. The decision is due by March 2027.",
     "built": "Excel",
     "related": []
   },
@@ -259,6 +259,422 @@
     "did": "I built a structured database for the oil and gas, LNG and refinery sectors across six regions. It covers contractors, end users, projects, competitors and contacts.",
     "result": "It holds 500+ projects worldwide. The sales team uses it to find and follow projects, toward the group's target of about $39M in revenue by March 2027.",
     "built": "Excel",
+    "related": []
+  },
+  {
+    "id": "healthcare-staffing",
+    "title": "Growth Plan for a Healthcare Staffing Firm",
+    "type": "Consulting",
+    "featured": false,
+    "video": "",
+    "status": "",
+    "when": "Eendigo Consulting · Nov 2024 – Mar 2025",
+    "line": "Found $29M of 2025 sales potential for a German healthcare staffing firm, 35% above budget.",
+    "stat": "$29M",
+    "problem": "Sales ran day to day. Customer management was inconsistent, each branch ran its funnel its own way, and the KPIs tracked operations, not sales effort.",
+    "did": "I did all the analysis and every deck in the pilot and the national roll-out, under the Partner's guidance; he presented them to the client in German. I built a customer and prospect database, segmented customers by revenue and potential, mapped the sales funnel from phone call to placement, and set a growth ambition for each customer. Weekly win rooms then turned the plan into sales actions.",
+    "result": "The pilot region found $29M of 2025 potential ($23M weighted), $7.3M (35%) above budget. Its success led to a national roll-out, which finished in all regions of Germany. The roll-out also showed about $62M lost to lapsed customers from 2020 to 2024.",
+    "built": "PowerPoint, Excel",
+    "related": [
+      "account-planning"
+    ],
+    "slides": [
+      {
+        "title": "A few customers bring most of the revenue",
+        "kind": "bars",
+        "rows": [
+          {
+            "label": "Top 14 customers (3%)",
+            "value": 30,
+            "text": "30% · $4.0M"
+          },
+          {
+            "label": "Next 87 customers (22%)",
+            "value": 50,
+            "text": "50% · $7.1M"
+          },
+          {
+            "label": "Other 298 customers (75%)",
+            "value": 20,
+            "text": "20%"
+          }
+        ],
+        "note": "One region, care staffing, 2024 revenue. The middle group is the pool to grow. Figures from the project decks, converted at $1.08 per euro. Client names left out."
+      },
+      {
+        "title": "Where the $29M potential comes from",
+        "kind": "split",
+        "rows": [
+          {
+            "label": "Current customers",
+            "value": 61,
+            "text": "61%"
+          },
+          {
+            "label": "Lapsed customers",
+            "value": 24,
+            "text": "24%"
+          },
+          {
+            "label": "New prospects",
+            "value": 15,
+            "text": "15%"
+          }
+        ],
+        "note": "Pilot region, 2025 potential. Figures from the project decks, converted at $1.08 per euro. Client names left out."
+      },
+      {
+        "title": "From phone call to placement",
+        "kind": "bars",
+        "rows": [
+          {
+            "label": "Phone calls",
+            "value": 5597,
+            "text": ""
+          },
+          {
+            "label": "Profiles sent",
+            "value": 2908,
+            "text": ""
+          },
+          {
+            "label": "Visits",
+            "value": 329,
+            "text": ""
+          },
+          {
+            "label": "Offers",
+            "value": 181,
+            "text": ""
+          },
+          {
+            "label": "Placements",
+            "value": 174,
+            "text": ""
+          }
+        ],
+        "note": "One region, average per branch, 2023–2024. On average about 3.4% of calls lead to a placement; the best region reached 4.4%."
+      }
+    ]
+  },
+  {
+    "id": "coatings-growth",
+    "title": "Growth Plan for an Industrial Coatings Maker",
+    "type": "Consulting",
+    "featured": false,
+    "video": "",
+    "status": "",
+    "when": "Eendigo Consulting · Apr – Sep 2024",
+    "line": "Found 6–16 kT of new volume by 2027, up to 15% more growth a year, and turned it into account plans.",
+    "stat": "+15%",
+    "problem": "The company wanted to grow without acquisitions, and needed to know which customers to grow, which to defend and where to hunt.",
+    "did": "Over 16 weeks I supported the senior associate and the associate partner. I built every deck, the market analysis and the numbers, did the secondary research and helped with the customer interviews. We sized the growth open with 180 customers and 91 prospects, chose the accounts to focus on, wrote account plans, and set up sales war rooms with a tracker and dashboards.",
+    "result": "The plan found 6 to 16 kT of new volume by 2027, 6% to 15% more growth a year. The first sales interviews alone showed about 5.6 kT ($19M) of upsell. 28 must-win and 30 high-priority accounts were chosen. The client kept the account plans, the organisation design, the account priorities and every other deliverable.",
+    "built": "PowerPoint, Excel",
+    "related": [
+      "account-planning"
+    ],
+    "slides": [
+      {
+        "title": "How much new volume, by 2027",
+        "kind": "bars",
+        "rows": [
+          {
+            "label": "Likely case",
+            "value": 6.8,
+            "text": "6.8 kT · 6.6%/yr"
+          },
+          {
+            "label": "Middle case",
+            "value": 9.5,
+            "text": "9.5 kT · 9.1%/yr"
+          },
+          {
+            "label": "Full ambition",
+            "value": 16.3,
+            "text": "16.3 kT · 15%/yr"
+          }
+        ],
+        "note": "New volume from upselling and hunting, and extra growth a year from 2024 to 2027."
+      },
+      {
+        "title": "Where the sales team should focus",
+        "kind": "stats",
+        "rows": [
+          {
+            "label": "must-win accounts",
+            "value": 0,
+            "text": "28"
+          },
+          {
+            "label": "high-priority accounts",
+            "value": 0,
+            "text": "30"
+          },
+          {
+            "label": "of the 16.3 kT sits in these 58 accounts",
+            "value": 0,
+            "text": "6.3 kT"
+          },
+          {
+            "label": "of existing volume to defend in 29 key accounts",
+            "value": 0,
+            "text": "22.6 kT"
+          }
+        ],
+        "note": ""
+      },
+      {
+        "title": "What the war room tracked",
+        "kind": "groups",
+        "rows": [
+          {
+            "label": "Orders vs budget",
+            "value": 0,
+            "text": "Order book against the yearly budget, week by week"
+          },
+          {
+            "label": "Change since last time",
+            "value": 0,
+            "text": "Gain or loss in tonnes and percent"
+          },
+          {
+            "label": "Pipeline",
+            "value": 0,
+            "text": "Each opportunity, its owner and its chance of success"
+          },
+          {
+            "label": "Ramp-up",
+            "value": 0,
+            "text": "30% of the new volume, 1.6 kT, expected by 2025"
+          }
+        ],
+        "note": "The dashboards ran every two weeks and every month."
+      }
+    ]
+  },
+  {
+    "id": "plywood-france",
+    "title": "Turnaround Plan for a Plywood Maker in France",
+    "type": "Consulting",
+    "featured": false,
+    "video": "",
+    "status": "",
+    "when": "Eendigo Consulting · Mar – May 2024",
+    "line": "Found why sales in France fell 25% a year, and 250 new leads to win them back.",
+    "stat": "250 leads",
+    "problem": "Sales in France had fallen 25% a year since 2021. The 2023 budget was missed by about half, and the sales team had shrunk from five people to two.",
+    "did": "I supported the senior associate and the associate partner. I built the decks, the market analysis and the numbers, and did the secondary research. We traced the lost volume customer by customer, compared delivery times across countries, and sourced new leads in five niche markets. The senior associate ran the win rooms.",
+    "result": "Nine customer groups explained 30k m³ of lost yearly volume. The causes were a 47% price rise in 2022, the end of a key product line, and slow delivery. Lead generation found about 250 new leads and about 6k m³ of new volume.",
+    "built": "PowerPoint, Excel",
+    "related": [
+      "commercial-intelligence"
+    ],
+    "slides": [
+      {
+        "title": "Why sales in France fell",
+        "kind": "stats",
+        "rows": [
+          {
+            "label": "sales a year since 2021",
+            "value": 0,
+            "text": "−25%"
+          },
+          {
+            "label": "volume, 2021 to 2023",
+            "value": 0,
+            "text": "−36%"
+          },
+          {
+            "label": "price rise in 2022",
+            "value": 0,
+            "text": "+47%"
+          },
+          {
+            "label": "share of volume from buyers of the dropped product line, 2019 to 2023",
+            "value": 0,
+            "text": "79% → 30%"
+          }
+        ],
+        "note": ""
+      },
+      {
+        "title": "Days from order to invoice, 2023",
+        "kind": "bars",
+        "rows": [
+          {
+            "label": "France",
+            "value": 35,
+            "text": "35 days"
+          },
+          {
+            "label": "Spain",
+            "value": 23,
+            "text": "23 days"
+          }
+        ],
+        "note": "Median. In 2021 and 2022, France reached up to 100 days while Spain had no disruption."
+      },
+      {
+        "title": "New leads by niche market",
+        "kind": "bars",
+        "rows": [
+          {
+            "label": "Ship & yacht",
+            "value": 134,
+            "text": "134 · 1.8k m³"
+          },
+          {
+            "label": "Light vans",
+            "value": 74,
+            "text": "74 · 3.6k m³"
+          },
+          {
+            "label": "Loudspeakers",
+            "value": 35,
+            "text": "35 · 0.2k m³"
+          },
+          {
+            "label": "Flight cases",
+            "value": 26,
+            "text": "26 · 0.4k m³"
+          },
+          {
+            "label": "Stages & platforms",
+            "value": 9,
+            "text": "9 · 0.6k m³"
+          }
+        ],
+        "note": "Targets found in each niche, and the volume they could add."
+      }
+    ]
+  },
+  {
+    "id": "yacht-markets",
+    "title": "New-Market Study for a Luxury Yacht Builder",
+    "type": "Consulting",
+    "featured": false,
+    "video": "",
+    "status": "",
+    "when": "Eendigo Consulting · May 2024",
+    "line": "A 20-country market study that found 2+ expansion opportunities for a yacht builder.",
+    "stat": "20",
+    "problem": "The builder wanted to know which countries to enter next, and how strong its rivals already were in each.",
+    "did": "I worked on the first part of the study: market and competitor research across 20 countries. I profiled each market and mapped where rival brands sell, using about 450 dealer and sales locations. Another team did the next part.",
+    "result": "The study found 2+ expansion opportunities.",
+    "built": "PowerPoint, Excel",
+    "related": [
+      "latam-certification"
+    ],
+    "slides": [
+      {
+        "title": "Rival dealer and sales locations mapped",
+        "kind": "bars",
+        "rows": [
+          {
+            "label": "Rival A",
+            "value": 121,
+            "text": ""
+          },
+          {
+            "label": "Rival B",
+            "value": 105,
+            "text": ""
+          },
+          {
+            "label": "Rival C",
+            "value": 103,
+            "text": ""
+          },
+          {
+            "label": "Rival D",
+            "value": 80,
+            "text": ""
+          },
+          {
+            "label": "Rival E",
+            "value": 42,
+            "text": ""
+          }
+        ],
+        "note": "Locations of five rival brands. Brand names left out."
+      }
+    ]
+  },
+  {
+    "id": "hospitality-diagnostic",
+    "title": "Commercial Diagnostic for a Hospitality Supplier",
+    "type": "Consulting",
+    "featured": false,
+    "video": "",
+    "status": "",
+    "when": "Eendigo Consulting · Oct 2024 · supporting role",
+    "line": "A 360° review of how a private-equity-owned luxury hospitality supplier sells, across 19 areas.",
+    "stat": "19",
+    "problem": "The owners wanted to know how well three group companies sold, and where to act first.",
+    "did": "I supported the project manager with secondary research, analysis and slides. The team ran 16 interviews, 13 surveys and 3 workshops, and rated each company on 19 sales areas.",
+    "result": "The findings set up four workstreams for the client.",
+    "built": "PowerPoint, Excel",
+    "related": [],
+    "slides": [
+      {
+        "title": "The areas we rated",
+        "kind": "groups",
+        "rows": [
+          {
+            "label": "Sales effectiveness",
+            "value": 0,
+            "text": "Funnel, account planning, field time"
+          },
+          {
+            "label": "Strategy and go-to-market",
+            "value": 0,
+            "text": "Where to play, products, channels, brand"
+          },
+          {
+            "label": "Cross-sell and hunting",
+            "value": 0,
+            "text": "Customer data, potential, must-win accounts"
+          },
+          {
+            "label": "Pricing",
+            "value": 0,
+            "text": "Price setting, terms, leakage"
+          },
+          {
+            "label": "Pay and incentives",
+            "value": 0,
+            "text": "Scheme, targets, payout"
+          },
+          {
+            "label": "Organisation",
+            "value": 0,
+            "text": "Roles, team size, skills, coverage"
+          },
+          {
+            "label": "Digital",
+            "value": 0,
+            "text": "Online presence, e-commerce, CRM, data"
+          }
+        ],
+        "note": "Seven groups covering the 19 areas."
+      }
+    ]
+  },
+  {
+    "id": "merger-diagnostic",
+    "title": "Commercial Diagnostic After a Three-Company Merger",
+    "type": "Consulting",
+    "featured": false,
+    "video": "",
+    "status": "",
+    "when": "Eendigo Consulting · Sep – Dec 2025",
+    "line": "Found an 8–12% revenue uplift for a packaging company in the US, Italy and Spain.",
+    "stat": "8–12%",
+    "problem": "Three packaging companies in Italy, Spain and the US had merged, and the group needed to know how each one sold.",
+    "did": "In a team of three, I supported the senior associate and the associate partner. I built the decks, the market analysis and the numbers, did the secondary research and helped with the interviews for a 360° commercial diagnostic.",
+    "result": "The review found an 8–12% revenue uplift. The client learned how each company's people saw the merger, how mature each sales organisation was, and where the three companies' strengths, weaknesses and synergies lay.",
+    "built": "PowerPoint, Excel",
     "related": []
   }
 ]

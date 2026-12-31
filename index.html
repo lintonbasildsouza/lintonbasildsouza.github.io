@@ -15,7 +15,7 @@
      Edit them in Pages CMS (app.pagescms.org) or straight in the JSON files. -->
 
 <style>
-:root{--c-Strategy:#1F4FD8;--c-Operations:#0F766E;--c-Research:#B45309;--c-Tools:#6D28D9;--gut:clamp(16px,4vw,48px);--sec:clamp(56px,8vw,104px);--bg:#F7F8FA;--card:#FFFFFF;--ink:#0F1B2D;--soft:#475569;--mute:#64748B;--line:#E2E8F0;--blue:#1F4FD8;--blue-d:#163BA6;--tint:#E4ECFF;--green:#16A34A;color-scheme:light}
+:root{--c-Strategy:#1F4FD8;--c-Operations:#0F766E;--c-Research:#B45309;--c-Tools:#6D28D9;--c-Consulting:#BE185D;--gut:clamp(16px,4vw,48px);--sec:clamp(56px,8vw,104px);--bg:#F7F8FA;--card:#FFFFFF;--ink:#0F1B2D;--soft:#475569;--mute:#64748B;--line:#E2E8F0;--blue:#1F4FD8;--blue-d:#163BA6;--tint:#E4ECFF;--green:#16A34A;color-scheme:light}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.6 Manrope,system-ui,sans-serif}
@@ -154,6 +154,28 @@ details.hist[open] summary{border-bottom:1px solid var(--line)}
 .facts div+div{border-top:1px solid var(--line)}
 .facts dt{font-weight:800;font-size:18px}
 .facts dd{margin:0;max-width:68ch;color:#1E293B}
+.slides{margin-top:56px}.slides h2{font-size:28px}.sl-intro{color:var(--mute);margin-top:6px}
+.sl-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:20px;margin-top:22px}
+.slide{margin:0;padding:24px 26px;display:flex;flex-direction:column;gap:18px;min-width:0}
+.slide h3{font-size:18px;line-height:1.3}
+.sl-note{font-size:14px;color:var(--mute);margin:auto 0 0}
+.sl-bars,.sp-key,.sl-stats,.sl-groups{list-style:none;margin:0;padding:0}
+.sl-bars{display:grid;gap:12px}
+.sl-bars li{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) minmax(7.5em,auto);align-items:center;gap:12px;font-size:14px}
+.sl-bars .tr{height:12px;background:#EEF2F7;border-radius:6px;overflow:hidden}
+.sl-bars .tr span{display:block;height:100%;background:var(--blue);border-radius:6px}
+.sl-bars b{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.sp-bar{display:flex;height:44px;border-radius:10px;overflow:hidden;gap:2px}
+.sp-bar span{display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;font-weight:700;min-width:0}
+.sp-bar span:nth-child(1),.sp-key li:nth-child(1) i{background:var(--blue)}
+.sp-bar span:nth-child(2),.sp-key li:nth-child(2) i{background:#5B8DEF}
+.sp-bar span:nth-child(3),.sp-key li:nth-child(3) i{background:#A9C1F5}.sp-bar span:nth-child(3){color:var(--ink)}
+.sp-key{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px}.sp-key i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+.sl-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.sl-stats b{display:block;font-size:30px;font-weight:800;color:var(--blue);letter-spacing:-.02em;line-height:1.1}.sl-stats span{font-size:14px;color:var(--soft)}
+.sl-groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.sl-groups li{background:#F1F5FB;border-radius:10px;padding:12px 14px}.sl-groups b{display:block;font-size:14px}.sl-groups span{font-size:13px;color:var(--soft)}
+@media(max-width:640px){.slide{padding:20px}.sl-bars li{grid-template-columns:minmax(0,1fr) auto}.sl-bars .tr{grid-column:1/-1;order:3}.sl-stats b{font-size:24px}}
 .related{margin-top:56px}
 .related h2{font-size:28px}
 .next{margin-top:44px;padding-top:22px;border-top:1px solid var(--line);font-weight:700}
@@ -589,6 +611,14 @@ $("ways").innerHTML=reach?`<a class="way" href="${esc(SITE.email?reach+"?subject
 $("links").innerHTML=[SITE.email&&`<a href="mailto:${esc(SITE.email)}">Email me</a>`,SITE.linkedin&&`<a href="${esc(SITE.linkedin)}">LinkedIn</a>`].filter(Boolean).join("");
 $("foot").textContent="© "+new Date().getFullYear()+" "+SITE.name;
 
+const fmtN=v=>Number(v).toLocaleString("en-US");
+function slide(x){const R=x.rows||[];let b;
+ if(x.kind==="split")b=`<div class="sp-bar">${R.map(r=>`<span style="flex:${+r.value||1}">${esc(r.text||r.value+"%")}</span>`).join("")}</div><ul class="sp-key">${R.map(r=>`<li><i></i>${esc(r.label)}</li>`).join("")}</ul>`;
+ else if(x.kind==="stats")b=`<ul class="sl-stats">${R.map(r=>`<li><b>${esc(r.text)}</b><span>${esc(r.label)}</span></li>`).join("")}</ul>`;
+ else if(x.kind==="groups")b=`<ul class="sl-groups">${R.map(r=>`<li><b>${esc(r.label)}</b><span>${esc(r.text)}</span></li>`).join("")}</ul>`;
+ else{const m=Math.max(...R.map(r=>+r.value||0))||1;b=`<ul class="sl-bars">${R.map(r=>`<li><span>${esc(r.label)}</span><span class="tr"><span style="width:${Math.max(2,(+r.value||0)/m*100)}%"></span></span><b>${esc(r.text||fmtN(r.value))}</b></li>`).join("")}</ul>`}
+ return `<figure class="slide card"><figcaption><h3>${esc(x.title)}</h3></figcaption>${b}${x.note?`<p class="sl-note">${esc(x.note)}</p>`:""}</figure>`}
+const slides=w=>(w.slides||[]).length?`<section class="slides" aria-labelledby="slh"><h2 id="slh">From the work</h2><p class="sl-intro">Redrawn from the project decks.</p><div class="sl-grid">${w.slides.map(slide).join("")}</div></section>`:"";
 function related(w){
   const r=links(w);
   return r.length?`<section class="related" aria-labelledby="relh"><h2 id="relh">How this connects</h2><div class="net card" id="dnet"></div><ul class="net-list" id="dlist"></ul></section>`:"";
@@ -602,7 +632,7 @@ function route(first){
   $("home").hidden=!!w;$("detail").hidden=!w;
   if(w){
     onHome=false;const n=WORK[(i+1)%WORK.length];
-    $("detail").innerHTML=`<a class="back" href="#all">← Back to all work</a><span class="kind">${esc(w.type)}</span><h1 tabindex="-1">${esc(w.title)}</h1><p class="sum">${esc(w.line)}</p>${w.stat?`<span class="big">${esc(w.stat)}</span>`:""}${player(w)}<dl class="facts card">${[["The problem",w.problem],["What I did",w.did],["The result",w.result],["Built with",w.built],["Status",w.status]].filter(x=>x[1]).map(x=>`<div><dt>${x[0]}</dt><dd>${esc(x[1])}</dd></div>`).join("")}</dl>${related(w)}<p class="next">Next: <a href="${href(n)}">${esc(n.title)}</a></p>`;
+    $("detail").innerHTML=`<a class="back" href="#all">← Back to all work</a><span class="kind">${esc(w.type)}</span><h1 tabindex="-1">${esc(w.title)}</h1><p class="sum">${esc(w.line)}</p>${w.stat?`<span class="big">${esc(w.stat)}</span>`:""}${player(w)}<dl class="facts card">${[["The problem",w.problem],["What I did",w.did],["The result",w.result],["Built with",w.built],["Where and when",w.when],["Status",w.status]].filter(x=>x[1]).map(x=>`<div><dt>${x[0]}</dt><dd>${esc(x[1])}</dd></div>`).join("")}</dl>${slides(w)}${related(w)}<p class="next">Next: <a href="${href(n)}">${esc(n.title)}</a></p>`;
     if(window.__dro)__dro.disconnect();window.__dro=null;
     if($("dnet")){window.__dro=netDraw($("dnet"),w);$("dlist").innerHTML=netList(w)}
     document.title=w.title+" | "+SITE.name;

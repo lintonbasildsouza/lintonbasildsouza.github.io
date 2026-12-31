@@ -79,7 +79,7 @@ content:
       - name: type
         type: select
         options:
-          values: [Tools, Strategy, Research, Operations]
+          values: [Tools, Strategy, Research, Operations, Consulting]
       - name: featured
         type: boolean
         description: Shows the item as a case study card on the home page. Four to six work best. With an odd number, the first one shows wide with its video picture.
@@ -117,6 +117,37 @@ content:
       - name: built
         label: Built with
         type: string
+      - name: when
+        label: Where and when
+        type: string
+        description: For example "Eendigo Consulting · Mar – May 2024". Leave empty for current work.
+      - name: slides
+        label: Slides
+        type: object
+        list: true
+        description: Charts redrawn from a deck. Never use client names.
+        fields:
+          - name: title
+            type: string
+          - name: kind
+            type: select
+            description: bars = a bar per row; split = one bar split into parts; stats = big numbers; groups = labelled boxes.
+            options:
+              values: [bars, split, stats, groups]
+          - name: rows
+            type: object
+            list: true
+            fields:
+              - name: label
+                type: string
+              - name: value
+                type: number
+                description: Sets the bar length (bars) or part size (split).
+              - name: text
+                type: string
+                description: What is shown. For stats, the big number.
+          - name: note
+            type: string
       - name: related
         label: Related work
         type: reference
