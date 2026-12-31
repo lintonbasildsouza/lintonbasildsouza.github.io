@@ -60,7 +60,7 @@ function threadsDraw(){
     return {on,lk}};
   const count=(on,p)=>[...on].filter(x=>x.startsWith(p)).length,pl2=(n,w)=>`${n} ${w}${n===1?"":"s"}`;
   let pinned=null;
-  const show=k=>{svg.classList.toggle("hl",!!k);if(!k){svg.querySelectorAll(".on,.me").forEach(e=>e.classList.remove("on","me"));info.textContent=base;return}
+  const show=k=>{svg.classList.toggle("lit",!!k);if(!k){svg.querySelectorAll(".on,.me").forEach(e=>e.classList.remove("on","me"));info.textContent=base;return}
     const {on,lk}=graph(k);svg.querySelectorAll(".lk").forEach(e=>e.classList.toggle("on",lk.has(e)));
     svg.querySelectorAll(".nd").forEach(e=>{e.classList.toggle("on",on.has(e.dataset.k));e.classList.toggle("me",e.dataset.k===k)});
     const [t,v]=[k.slice(0,1),k.slice(2)],nS=count(on,"s:"),nW=count(on,"w:"),nP=count(on,"p:");
@@ -141,7 +141,12 @@ const svcs=SITE.services||[];
 if(svcs.length){$("services").hidden=false;$("svcs").innerHTML=svcs.map((x,i)=>`<li><div class="card svc"><span class="n" aria-hidden="true">${String(i+1).padStart(2,"0")}</span><h3>${esc(x.title)}</h3><p>${esc(x.line)}</p>${x.proof?`<span class="proof">${esc(x.proof)}</span>`:""}</div></li>`).join("")}
 const feat=WORK.filter(w=>w.featured);
 $("work").hidden=!feat.length;
-$("featured").innerHTML=feat.map((w,i)=>{const wide=i===0&&feat.length%2===1,pic=wide&&w.poster;const mini=!wide&&w.poster;const play=w.video?`<span class="pl">${PLAY}</span>`:"";const txt=`<span class="kind">${esc(w.type)}${w.video?`<span class="vtag">${PLAY} Demo</span>`:""}</span>${w.stat?`<span class="num">${esc(w.stat)}</span>`:""}<h3>${esc(w.title)}</h3><p>${esc(w.poster?(w.line||w.result):(w.result||w.line))}</p><span class="more">${w.video?"Watch the demo and read the case →":"Read the case →"}</span>`;return `<li${wide?' class="wide"':""}><a class="card case${pic?" has-pic":""}${mini?" has-mini":""}" href="${href(w)}">${pic?`<span class="txt">${txt}</span><span class="pic"><img src="${esc(w.poster)}" alt="" loading="lazy">${play}</span>`:mini?`<span class="mini"><img src="${esc(w.poster)}" alt="" loading="lazy">${play}</span>${txt}`:txt}</a></li>`}).join("");
+const fcard=(w,i,n)=>{const wide=i===0&&n%2===1,pic=wide&&w.poster,mini=!wide&&w.poster,play=w.video?`<span class="pl">${PLAY}</span>`:"",mate=w.pair&&WORK.find(x=>x.id===w.pair);
+  const txt=`<span class="kind">${esc(w.type)}${w.video?`<span class="vtag">${PLAY} Demo</span>`:""}</span>${w.stat?`<span class="num">${esc(w.stat)}</span>`:""}<h3>${esc(w.title)}</h3><p>${esc(w.poster||mate?(w.line||w.result):(w.result||w.line))}</p><span class="more">${w.video?"Watch the demo and read the case →":"Read the case →"}</span>`;
+  const main=`<a class="${mate?"pa case":"card case"}${pic?" has-pic":""}${mini?" has-mini":""}" href="${href(w)}">${pic?`<span class="txt">${txt}</span><span class="pic"><img src="${esc(w.poster)}" alt="" loading="lazy">${play}</span>`:mini?`<span class="mini"><img src="${esc(w.poster)}" alt="" loading="lazy">${play}</span>${txt}`:txt}</a>`;
+  if(!mate)return `<li${wide?' class="wide"':""}>${main}</li>`;
+  return `<li${wide?' class="wide"':""}><div class="card case pair">${main}<a class="pb" href="${href(mate)}"><span class="pk">Connected project</span><span class="pt"><b>${esc(mate.title)}</b>${mate.stat?`<span class="ps">${esc(mate.stat)}</span>`:""}</span><span class="pl2">${esc(mate.line||mate.result||"")}</span><span class="more">Read the case →</span></a></div></li>`};
+$("featured").innerHTML=feat.map((w,i)=>fcard(w,i,feat.length)).join("");
 const vids=WORK.filter(w=>w.video&&w.poster&&/\.(mp4|webm|mov)$/i.test(w.video));
 $("demos").hidden=!vids.length;
 if(vids.length){

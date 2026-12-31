@@ -3,61 +3,142 @@
     "name": "Process mapping and system rollouts",
     "carried": "Finding the gaps in how work flows before a new system goes in.",
     "learned": [
-      {"from": "Infosys Consulting", "when": "2021", "what": "Spotted process gaps in ERP migration workshops; ran two workstreams of an ERP replacement."}
+      {
+        "from": "Infosys Consulting",
+        "when": "2021",
+        "what": "Spotted process gaps in ERP migration workshops; ran two workstreams of an ERP replacement."
+      }
     ],
-    "used": ["process-network", "hrms-rollout", "induction-platform", "approvals-tracker"]
+    "used": [
+      "process-network",
+      "hrms-rollout",
+      "crm-rollout",
+      "induction-platform",
+      "approvals-tracker"
+    ]
   },
   {
     "name": "Dashboards and reporting",
     "carried": "Turning raw sales and people data into one view leaders check every week.",
     "learned": [
-      {"from": "Amadeus IT Group", "when": "2022", "what": "Built 10+ dashboards for 250+ global accounts and cut reporting time by 30%."}
+      {
+        "from": "Amadeus IT Group",
+        "when": "2022",
+        "what": "Built 10+ dashboards for 250+ global accounts and cut reporting time by 30%."
+      }
     ],
-    "used": ["ceo-control-room", "hr-dashboard", "sales-dashboard", "regional-sales-tracker", "projects-tracker"]
+    "used": [
+      "ceo-control-room",
+      "hr-dashboard",
+      "sales-dashboard",
+      "regional-sales-tracker",
+      "projects-tracker"
+    ]
   },
   {
     "name": "Account planning and sales growth",
     "carried": "Choosing which customers to grow, and building the plan around them.",
     "learned": [
-      {"from": "Grindwell Norton (Saint-Gobain)", "when": "2018–2020", "what": "Led a regional sales transformation: 23% growth in a year."},
-      {"from": "Eendigo Consulting", "when": "2024–2026", "what": "Redesigned account planning for a staffing firm; segmented 500+ accounts."}
+      {
+        "from": "Grindwell Norton (Saint-Gobain)",
+        "when": "2018–2020",
+        "what": "Led a regional sales transformation: 23% growth in a year."
+      },
+      {
+        "from": "Eendigo Consulting",
+        "when": "2024–2026",
+        "what": "Redesigned account planning for a staffing firm; segmented 500+ accounts."
+      }
     ],
-    "used": ["account-planning", "client-knowledge-portal", "operating-plan", "healthcare-staffing", "coatings-growth"]
+    "used": [
+      "account-planning",
+      "client-knowledge-portal",
+      "operating-plan",
+      "healthcare-staffing",
+      "coatings-growth"
+    ]
   },
   {
     "name": "Market research and entry",
     "carried": "Sizing a new market and picking where to go first.",
     "learned": [
-      {"from": "Grindwell Norton (Saint-Gobain)", "when": "2018–2020", "what": "Localised 5 product launches in India and the UAE."},
-      {"from": "Descartes & Mauss (now Verra)", "when": "2023", "what": "Shaped positioning and channels for 4 launches; benchmarked brands in 2 markets."},
-      {"from": "Eendigo Consulting", "when": "2024–2026", "what": "Ran a 20-country market study and research for 3+ strategic initiatives."}
+      {
+        "from": "Grindwell Norton (Saint-Gobain)",
+        "when": "2018–2020",
+        "what": "Localised 5 product launches in India and the UAE."
+      },
+      {
+        "from": "Descartes & Mauss (now Verra)",
+        "when": "2023",
+        "what": "Shaped positioning and channels for 4 launches; benchmarked brands in 2 markets."
+      },
+      {
+        "from": "Eendigo Consulting",
+        "when": "2024–2026",
+        "what": "Ran a 20-country market study and research for 3+ strategic initiatives."
+      }
     ],
-    "used": ["latam-certification", "yacht-markets", "plywood-france"]
+    "used": [
+      "latam-certification",
+      "yacht-markets",
+      "plywood-france"
+    ]
   },
   {
     "name": "Commercial diagnostics and lead databases",
     "carried": "Finding where revenue leaks, and who to sell to next.",
     "learned": [
-      {"from": "Eendigo Consulting", "when": "2024–2026", "what": "Ran a 360° commercial diagnostic; built a database that produced 500+ qualified leads."}
+      {
+        "from": "Eendigo Consulting",
+        "when": "2024–2026",
+        "what": "Ran a 360° commercial diagnostic; built a database that produced 500+ qualified leads."
+      }
     ],
-    "used": ["merger-diagnostic", "hospitality-diagnostic", "commercial-intelligence", "client-knowledge-portal"]
+    "used": [
+      "merger-diagnostic",
+      "hospitality-diagnostic",
+      "commercial-intelligence",
+      "client-knowledge-portal"
+    ]
   },
   {
     "name": "Pricing, product and plant know-how",
     "carried": "Reading a product line, its costs and its machines like an engineer.",
     "learned": [
-      {"from": "Ramaiah Institute of Technology, Bengaluru", "when": "2014–2018", "what": "Bachelor of Engineering, Mechanical."},
-      {"from": "Grindwell Norton (Saint-Gobain)", "when": "2018–2020", "what": "Product engineer; repriced two product lines for $175K in added sales."}
+      {
+        "from": "Ramaiah Institute of Technology, Bengaluru",
+        "when": "2014–2018",
+        "what": "Bachelor of Engineering, Mechanical."
+      },
+      {
+        "from": "Grindwell Norton (Saint-Gobain)",
+        "when": "2018–2020",
+        "what": "Product engineer; repriced two product lines for $175K in added sales."
+      }
     ],
-    "used": ["investment-case"]
+    "used": [
+      "investment-case"
+    ]
   },
   {
     "name": "Strategy and planning",
     "carried": "Setting targets a whole company can work toward, and tracking them.",
     "learned": [
-      {"from": "EDHEC Business School, Lille", "when": "2020–2023", "what": "MSc Strategy, Organization & Consulting, and Master in Management."},
-      {"from": "Amadeus IT Group", "when": "2022", "what": "Designed recovery strategies for post-COVID business travel."}
+      {
+        "from": "EDHEC Business School, Lille",
+        "when": "2020–2023",
+        "what": "MSc Strategy, Organization & Consulting, and Master in Management."
+      },
+      {
+        "from": "Amadeus IT Group",
+        "when": "2022",
+        "what": "Designed recovery strategies for post-COVID business travel."
+      }
     ],
-    "used": ["operating-plan", "projects-tracker", "investment-case"]
+    "used": [
+      "operating-plan",
+      "projects-tracker",
+      "investment-case"
+    ]
   }
 ]

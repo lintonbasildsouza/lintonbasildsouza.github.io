@@ -19,7 +19,8 @@
     "related": [
       "induction-platform",
       "hrms-rollout"
-    ]
+    ],
+    "pair": ""
   },
   {
     "id": "induction-platform",
@@ -39,7 +40,8 @@
     "built": "Google Apps Script, Firebase",
     "related": [
       "hrms-rollout"
-    ]
+    ],
+    "pair": ""
   },
   {
     "id": "client-knowledge-portal",
@@ -62,11 +64,12 @@
       "account-planning",
       "sales-dashboard",
       "commercial-intelligence"
-    ]
+    ],
+    "pair": "account-planning"
   },
   {
     "id": "hrms-rollout",
-    "title": "CRM and HR System Rollout",
+    "title": "HR System Rollout",
     "type": "Operations",
     "org": "Transganization",
     "where": "India",
@@ -74,15 +77,38 @@
     "cover": "rollout",
     "video": "",
     "status": "",
-    "line": "New CRM and HR systems for 450+ employees.",
+    "line": "A new HR system for 450+ employees, live on target.",
     "stat": "450+",
     "problem": "HR ran on a battered Excel file and paper. Payroll took up to 15 days, done by hand by one person working about 10 hours a day, with error rates up to 25%. Policies were applied unevenly, and staff did not know their leave balance.",
-    "did": "I led the vendor evaluation for both systems and negotiated with the vendors. I mapped business needs to existing workflows, then supported setup, rollout and adoption across 450+ employees. For the HR system I was the link between the HR team and the vendor. I set up policies for both companies and designed the helpdesk, with 21 categories, owners and response times.",
-    "result": "The HR system went live on target. Payroll now takes 3 days with errors below 0.5%, and policies apply the same way to everyone. I cut the system's price by 58%, from about $20,400 to about $8,600. The CRM is due to go live at the end of January 2027.",
-    "built": "Keka HRMS, CRM",
+    "did": "I led the vendor evaluation and negotiated with the vendor. I mapped business needs to existing workflows, then supported setup, rollout and adoption across 450+ employees. I was the link between the HR team and the vendor. I set up policies for both companies and designed the helpdesk, with 21 categories, owners and response times.",
+    "result": "The HR system went live on target. Payroll now takes 3 days with errors below 0.5%, and policies apply the same way to everyone. I cut the system's price by 58%, from about $20,400 to about $8,600.",
+    "built": "Keka HRMS",
     "related": [
-      "hr-dashboard"
-    ]
+      "hr-dashboard",
+      "crm-rollout"
+    ],
+    "pair": "crm-rollout"
+  },
+  {
+    "id": "crm-rollout",
+    "title": "CRM Rollout",
+    "type": "Operations",
+    "org": "Transganization",
+    "where": "India",
+    "featured": false,
+    "cover": "rollout",
+    "video": "",
+    "status": "",
+    "line": "A new CRM, due to go live at the end of January 2027.",
+    "stat": "",
+    "problem": "",
+    "did": "I led the vendor evaluation and negotiated with the vendor. I mapped business needs to existing workflows.",
+    "result": "The CRM is due to go live at the end of January 2027.",
+    "built": "CRM",
+    "related": [
+      "hrms-rollout"
+    ],
+    "pair": ""
   },
   {
     "id": "account-planning",
@@ -90,7 +116,7 @@
     "type": "Strategy",
     "org": "Transganization",
     "where": "India",
-    "featured": true,
+    "featured": false,
     "video": "",
     "status": "",
     "line": "17 priority accounts chosen from 300+, and a $20M plan for 2027 adopted.",
@@ -100,9 +126,11 @@
     "result": "17 of 300+ invoiced clients were prioritised, and the $20M plan for 2027 was adopted.",
     "built": "Excel",
     "related": [
+      "client-knowledge-portal",
       "operating-plan",
       "sales-dashboard"
-    ]
+    ],
+    "pair": ""
   },
   {
     "id": "operating-plan",
@@ -119,7 +147,8 @@
     "did": "I developed the Annual Operating Plan around an aggressive 25% growth target. I turned commercial priorities and past performance into forward-looking plans. I built the plan for the downstream side (proposals, sales and marketing), from the company's targets down to individual targets for about 25 people.",
     "result": "Approved for FY27 to FY28, and on track so far. Progress is tracked against each person's targets and the revenue target for March 2028.",
     "built": "Excel",
-    "related": []
+    "related": [],
+    "pair": ""
   },
   {
     "id": "investment-case",
@@ -136,7 +165,8 @@
     "did": "With the Executive Director, I built a $3.7M investment case: a planning model and a report on making stainless steel braided hose in-house instead of buying it. The Excel model covers machines, capacity, size mix, market prices, cost per metre, running cost, stock, floor area, cash flow and payback, and every result updates when a price or volume changes. I priced machines from more than 10 makers in China and India, and raw material from about 60 listings. I sized the stock (13.4 tonnes) and the floor area (about 4,860 sq ft) and compared four machine sets. I also mapped the competitors and the industries that buy the hose, and set a selling price for each size. I presented the case to the CEO and senior management.",
     "result": "A first, small line (1/4\" to 2\") pays back in 2.6 years if everything it makes is sold. The company itself uses about 1,400 m a month of the 16,100 m one shift can make, so the case rests on outside sales: about 2,300 m a month covers running costs, and about 8,000 m a month brings payback within 5 years. I recommended building the small line only once an anchor buyer is found, and not building the large line. The decision is due by March 2027.",
     "built": "Excel",
-    "related": []
+    "related": [],
+    "pair": ""
   },
   {
     "id": "projects-tracker",
@@ -156,7 +186,8 @@
     "built": "Google Apps Script, Google Sheets",
     "related": [
       "operating-plan"
-    ]
+    ],
+    "pair": ""
   },
   {
     "id": "ceo-control-room",
@@ -177,7 +208,8 @@
       "projects-tracker",
       "hr-dashboard",
       "operating-plan"
-    ]
+    ],
+    "pair": ""
   },
   {
     "id": "sales-dashboard",
@@ -196,7 +228,8 @@
     "built": "Google Apps Script, Google Sheets",
     "related": [
       "regional-sales-tracker"
-    ]
+    ],
+    "pair": ""
   },
   {
     "id": "regional-sales-tracker",
@@ -215,7 +248,8 @@
     "built": "Google Sheets, Google Apps Script",
     "related": [
       "account-planning"
-    ]
+    ],
+    "pair": ""
   },
   {
     "id": "hr-dashboard",
@@ -235,7 +269,8 @@
     "built": "Google Apps Script, Google Sheets",
     "related": [
       "projects-tracker"
-    ]
+    ],
+    "pair": ""
   },
   {
     "id": "approvals-tracker",
@@ -255,7 +290,8 @@
     "built": "Google Apps Script, Google Sheets, Google Drive",
     "related": [
       "latam-certification"
-    ]
+    ],
+    "pair": ""
   },
   {
     "id": "latam-certification",
@@ -263,7 +299,7 @@
     "type": "Research",
     "org": "Transganization",
     "where": "India; research on Latin America",
-    "featured": true,
+    "featured": false,
     "video": "",
     "status": "",
     "line": "What it takes to sell industrial products in 14 countries.",
@@ -272,7 +308,8 @@
     "did": "I researched certification and regulatory requirements in 14 countries: five core markets (Brazil, Mexico, Argentina, Colombia and Chile) and nine more. I condensed them into two comparison tables for leadership.",
     "result": "Leadership chose Mexico and Brazil as the first target markets. The research covered 30+ certifications across the region. The first customers in Mexico and Brazil were contacted in October 2026, and talks are in progress.",
     "built": "",
-    "related": []
+    "related": [],
+    "pair": ""
   },
   {
     "id": "commercial-intelligence",
@@ -289,7 +326,8 @@
     "did": "I built a structured database for the oil and gas, LNG and refinery sectors across six regions. It covers contractors, end users, projects, competitors and contacts.",
     "result": "It holds 500+ projects worldwide. The sales team uses it to find and follow projects, toward the group's target of about $39M in revenue by March 2027.",
     "built": "Excel",
-    "related": []
+    "related": [],
+    "pair": ""
   },
   {
     "id": "healthcare-staffing",
@@ -387,7 +425,8 @@
         ],
         "note": "One region, average per branch, 2023–2024. On average about 3.4% of calls lead to a placement; the best region reached 4.4%."
       }
-    ]
+    ],
+    "pair": ""
   },
   {
     "id": "coatings-growth",
@@ -485,7 +524,8 @@
         ],
         "note": "The dashboards ran every two weeks and every month."
       }
-    ]
+    ],
+    "pair": ""
   },
   {
     "id": "plywood-france",
@@ -583,7 +623,8 @@
         ],
         "note": "Targets found in each niche, and the volume they could add."
       }
-    ]
+    ],
+    "pair": ""
   },
   {
     "id": "yacht-markets",
@@ -637,7 +678,8 @@
         ],
         "note": "Locations of five rival brands. Brand names left out."
       }
-    ]
+    ],
+    "pair": ""
   },
   {
     "id": "hospitality-diagnostic",
@@ -699,7 +741,8 @@
         ],
         "note": "Seven groups covering the 19 areas."
       }
-    ]
+    ],
+    "pair": ""
   },
   {
     "id": "merger-diagnostic",
@@ -717,6 +760,7 @@
     "did": "In a team of three, I supported the senior associate and the associate partner. I built the decks, the market analysis and the numbers, did the secondary research and helped with the interviews for a 360° commercial diagnostic.",
     "result": "The review found an 8–12% revenue uplift. The client learned how each company's people saw the merger, how mature each sales organisation was, and where the three companies' strengths, weaknesses and synergies lay.",
     "built": "PowerPoint, Excel",
-    "related": []
+    "related": [],
+    "pair": ""
   }
 ]

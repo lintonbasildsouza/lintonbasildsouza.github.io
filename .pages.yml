@@ -93,7 +93,11 @@ content:
           values: [Tools, Strategy, Research, Operations, Consulting]
       - name: featured
         type: boolean
-        description: Shows the item as a case study card on the home page. Four to six work best. With an odd number, the first one shows wide with its video picture.
+        description: Shows the item as a card under Selected work on the home page. Three works best; with an odd number, the first one shows wide with its video picture.
+      - name: pair
+        label: Show together with
+        type: string
+        description: Optional. The id of a connected project to show at the bottom of this card, for example account-planning.
       - name: cover
         type: select
         description: The drawing on a featured item.
