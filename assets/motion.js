@@ -28,7 +28,7 @@
   const GROUPS = [
     ".hero .hero-text > *", ".hero .photo",
     "#hl > li", "#svcs > li", "#featured > li", ".wl > li", "#chapters > .chap",
-    ".threads > li", ".carry li", ".inds > li", ".regions > li", ".sl-grid > *", ".facts > div", ".net-list > li", ".playlist > li",
+    ".flow", ".fm", ".carry li", ".inds > li", ".regions > li", ".sl-grid > *", ".facts > div", ".net-list > li", ".playlist > li",
   ];
   const HEADS = ".block > h2, .block > .all-head, .block > .lead, .phead > *";
   const STEPS = [0, 50, 90, 145, 190, 250, 290, 330];

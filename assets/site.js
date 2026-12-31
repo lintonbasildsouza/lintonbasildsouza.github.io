@@ -24,18 +24,64 @@ const shortPlace=p=>String(p||"").replace(/\s*\(.*?\)\s*/g," ").replace(/,.*$/,"
 const placeOf=n=>[...CAREER,...EDUCATION].find(j=>j.place===n)||{};
 const plogo=n=>{const j=placeOf(n);return j.logo?`<span class="tl img"><img src="${_esc(j.logo)}" alt=""></span>`:`<span class="tl">${_esc(_ini(shortPlace(n)))}</span>`};
 function threadsDraw(){
-  const order=[...CAREER,...EDUCATION].filter(j=>THREADS.some(t=>(t.learned||[]).some(l=>l.from===j.place))).sort((a,b)=>(a.year||parseInt(String(a.dates).match(/\d{4}/))||0)-(b.year||parseInt(String(b.dates).match(/\d{4}/))||0));
-  _$("cfFrom").innerHTML=`<button type="button" aria-pressed="true" data-f="">All</button>`+order.map(j=>`<button type="button" aria-pressed="false" data-f="${_esc(j.place)}">${plogo(j.place)}${_esc(shortPlace(j.place))}</button>`).join("");
-  const byId=Object.fromEntries(WORK.map(w=>[w.id,w]));
-  _$("threads").innerHTML=THREADS.map((t,i)=>`<li class="thr card" data-from="${_esc((t.learned||[]).map(l=>l.from).join("|"))}">
-    <div class="thf"><span class="thl">Learned at</span><ul>${(t.learned||[]).map(l=>`<li>${plogo(l.from)}<span><b>${_esc(shortPlace(l.from))}</b> <em>${_esc(l.when||"")}</em><small>${_esc(l.what||"")}</small></span></li>`).join("")}</ul></div>
-    <div class="thm"><span class="thn">${String(i+1).padStart(2,"0")}</span><h3>${_esc(t.name)}</h3><p>${_esc(t.carried||"")}</p></div>
-    <div class="tht"><span class="thl">Used in</span><ul>${(t.used||[]).filter(id=>byId[id]).map(id=>`<li><a href="${_href(byId[id])}">${_esc(byId[id].title)}<span class="ar" aria-hidden="true">→</span></a></li>`).join("")}</ul></div></li>`).join("");
-  _$("cfFrom").onclick=e=>{const b=e.target.closest("button");if(!b)return;const f=b.dataset.f;
-    _$("cfFrom").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));
-    _$("threads").classList.toggle("filtered",!!f);
-    _$("threads").querySelectorAll(".thr").forEach(li=>li.classList.toggle("match",!!f&&li.dataset.from.split("|").includes(f)));
-    _$("cfNote").textContent=f?`${_$("threads").querySelectorAll(".thr.match").length} threads started at ${shortPlace(f)}.`:"";};
+  const S=THREADS.map(t=>({...t,learned:(t.learned||[]).map(l=>({...l,from:shortPlace(l.from)})),used:(t.used||[]).filter(id=>WORK.some(w=>w.id===id))}));
+  const PL=[...CAREER,...EDUCATION].map(j=>({name:shortPlace(j.place),logo:j.logo,year:+j.year||+(String(j.dates||"").match(/20\d\d/)||[0])[0]}));
+  const pl=n=>PL.find(p=>p.name===n)||{name:n};
+  const lg=n=>{const p=pl(n);return p.logo?`<span class="tl img"><img src="${_esc(p.logo)}" alt=""></span>`:`<span class="tl">${_esc(_ini(n))}</span>`};
+  const wk=id=>WORK.find(w=>w.id===id)||{id,title:id};
+  const skillsOf=id=>S.map((s,i)=>s.used.includes(id)?i:-1).filter(i=>i>=0);
+  const cut=(s,n)=>s.length>n?s.slice(0,n-1).trim()+"…":s;
+  const used=[...new Set(S.flatMap(s=>s.learned.map(l=>l.from)))];
+  const places=used.map(pl).sort((a,b)=>a.year-b.year);
+  const ids=[...new Set(S.flatMap(s=>s.used))];
+  const orgs=[...new Set(ids.map(id=>shortPlace(wk(id).org)))].sort((a,b)=>pl(a).year-pl(b).year);
+  const now=shortPlace((CAREER[0]||{}).place);
+  const first=id=>Math.min(...skillsOf(id));
+  /* ---------- desktop: three-column flow ---------- */
+  let proj=[];orgs.forEach(o=>{proj.push({hdr:o});ids.filter(id=>shortPlace(wk(id).org)===o).sort((a,b)=>first(a)-first(b)).forEach(id=>proj.push(wk(id)))});
+  const rh=28,top=40,H=top+proj.length*rh+8,Wd=1100,c1=0,c1w=270,c2=372,c2w=296,c3=744,c3w=356;
+  const sp=(n,i)=>top+(H-top-8)*(i+.5)/n,pY={},sY={},wY={};
+  places.forEach((p,i)=>pY[p.name]=sp(places.length,i));S.forEach((s,i)=>sY[i]=sp(S.length,i));
+  proj.forEach((w,i)=>{if(!w.hdr)wY[w.id]=top+i*rh+rh/2});
+  const cv=(x1,y1,x2,y2)=>{const m=(x1+x2)/2;return `M${x1} ${y1}C${m} ${y1} ${m} ${y2} ${x2} ${y2}`};
+  let L="";S.forEach((s,i)=>{s.learned.forEach(l=>{if(pY[l.from]!=null)L+=`<path class="lk" data-a="p:${_esc(l.from)}" data-b="s:${i}" d="${cv(c1+c1w,pY[l.from],c2,sY[i])}"/>`});
+    s.used.forEach(id=>{if(wY[id]!=null)L+=`<path class="lk" data-a="s:${i}" data-b="w:${_esc(id)}" d="${cv(c2+c2w,sY[i],c3,wY[id])}"/>`})});
+  let N=`<text class="colh" x="${c1}" y="16">Where I learned it</text><text class="colh" x="${c2}" y="16">What I carried forward</text><text class="colh" x="${c3}" y="16">Where I use it</text>`;
+  places.forEach(p=>{const y=pY[p.name];N+=`<g class="nd p" tabindex="0" role="button" aria-label="${_esc(p.name)}" data-k="p:${_esc(p.name)}"><rect x="${c1}" y="${y-18}" width="${c1w}" height="36" rx="10"/>${p.logo?`<image href="${_esc(p.logo)}" x="${c1+8}" y="${y-11}" width="22" height="22" preserveAspectRatio="xMidYMid meet"/>`:""}<text x="${c1+38}" y="${y+4.5}">${_esc(cut(p.name,34))}</text></g>`});
+  S.forEach((s,i)=>{const y=sY[i];N+=`<g class="nd s" tabindex="0" role="button" aria-label="${_esc(s.name)}" data-k="s:${i}"><rect x="${c2}" y="${y-20}" width="${c2w}" height="40" rx="10"/><text x="${c2+14}" y="${y+5}">${_esc(s.name.length>34?s.name.replace(" and "," & "):s.name)}</text></g>`});
+  proj.forEach((w,i)=>{const y=top+i*rh;if(w.hdr){N+=`<text class="colh" x="${c3+4}" y="${y+18}">At ${_esc(w.hdr)}${w.hdr===now?" · now":""}</text>`;return}
+    N+=`<a class="nd w" href="${_href(w)}" data-k="w:${_esc(w.id)}"><rect x="${c3}" y="${y+2}" width="${c3w}" height="${rh-4}" rx="8"/><text x="${c3+10}" y="${y+rh/2+4.5}">${_esc(cut(w.title,46))}</text><title>${_esc(w.title)}</title></a>`});
+  const svg=_$("flowSvg");svg.setAttribute("viewBox",`0 0 ${Wd} ${H}`);svg.innerHTML=`<g>${L}</g><g>${N}</g>`;
+  const info=_$("flowInfo"),base=info.textContent;
+  const graph=k=>{const on=new Set([k]),lk=new Set(),t=k.split(":")[0],links=[...svg.querySelectorAll(".lk")];
+    const add=el=>{on.add(el.dataset.a);on.add(el.dataset.b);lk.add(el)};
+    links.forEach(el=>{const a=el.dataset.a,b=el.dataset.b;if((t==="p"&&a===k)||(t==="s"&&(a===k||b===k))||(t==="w"&&b===k))add(el)});
+    if(t!=="s"){const ss=[...on].filter(x=>x.startsWith("s:"));links.forEach(el=>{if((t==="p"&&ss.includes(el.dataset.a))||(t==="w"&&ss.includes(el.dataset.b)))add(el)})}
+    return {on,lk}};
+  const count=(on,p)=>[...on].filter(x=>x.startsWith(p)).length,pl2=(n,w)=>`${n} ${w}${n===1?"":"s"}`;
+  let pinned=null;
+  const show=k=>{svg.classList.toggle("hl",!!k);if(!k){svg.querySelectorAll(".on,.me").forEach(e=>e.classList.remove("on","me"));info.textContent=base;return}
+    const {on,lk}=graph(k);svg.querySelectorAll(".lk").forEach(e=>e.classList.toggle("on",lk.has(e)));
+    svg.querySelectorAll(".nd").forEach(e=>{e.classList.toggle("on",on.has(e.dataset.k));e.classList.toggle("me",e.dataset.k===k)});
+    const [t,v]=[k.slice(0,1),k.slice(2)],nS=count(on,"s:"),nW=count(on,"w:"),nP=count(on,"p:");
+    info.innerHTML=t==="p"?`<b>${_esc(v)}</b> taught me ${pl2(nS,"skill")} that I now use in ${pl2(nW,"project")}.`:
+      t==="s"?`<b>${_esc(S[v].name)}.</b> ${_esc(S[v].carried||"")} Learned at ${pl2(nP,"place")}, used in ${pl2(nW,"project")}.`:
+      `<b>${_esc(wk(v).title)}</b> draws on ${pl2(nS,"skill")} from ${pl2(nP,"place")}. Click to read the case.`};
+  svg.querySelectorAll(".nd").forEach(g=>{const k=g.dataset.k;
+    g.addEventListener("mouseenter",()=>{if(!pinned)show(k)});g.addEventListener("mouseleave",()=>{if(!pinned)show(null)});
+    g.addEventListener("focus",()=>show(k));g.addEventListener("blur",()=>{if(!pinned)show(null)});
+    if(!k.startsWith("w:")){const tog=()=>{pinned=pinned===k?null:k;show(pinned||k)};g.addEventListener("click",tog);g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();tog()}})}});
+  /* ---------- phone and tablet: pick a skill ---------- */
+  const tabs=_$("flowTabs"),card=_$("flowM");
+  tabs.innerHTML=S.map((s,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===0}">${_esc(s.name.length>30?s.name.replace(" and "," & "):s.name)}</button>`).join("");
+  const draw=i=>{const s=S[i];tabs.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.i==i));
+    const byOrg=orgs.map(o=>[o,s.used.filter(id=>shortPlace(wk(id).org)===o)]).filter(x=>x[1].length);
+    card.innerHTML=`<div class="fm-step"><span class="fm-l">Where I learned it</span><ul class="fm-from">${s.learned.map(l=>`<li>${lg(l.from)}<div><b>${_esc(l.from)} <em>${_esc(l.when)}</em></b><small>${_esc(l.what)}</small></div></li>`).join("")}</ul></div>
+      <div class="fm-step fm-mid"><span class="fm-l">What I carried forward</span><h3>${_esc(s.name)}</h3><p>${_esc(s.carried||"")}</p></div>
+      <div class="fm-step"><span class="fm-l">Where I use it</span>${byOrg.map(([o,l])=>`<p class="fm-org">At ${_esc(o)}${o===now?" · now":""}</p><ul class="fm-to">${l.map(id=>{const m=skillsOf(id).filter(j=>j!==i);
+        return `<li><a href="${_href(wk(id))}">${_esc(wk(id).title)}<span class="ar">→</span></a>${m.length?`<button type="button" class="fm-also" data-i="${m[0]}">Also uses ${_esc(S[m[0]].name.toLowerCase())}</button>`:""}</li>`}).join("")}</ul>`).join("")}</div>`;
+    card.querySelectorAll(".fm-also").forEach(b=>b.addEventListener("click",()=>{draw(+b.dataset.i);const t=tabs.querySelector(`[data-i="${b.dataset.i}"]`);t&&t.scrollIntoView({block:"nearest",inline:"center",behavior:"smooth"})}))};
+  tabs.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>draw(+b.dataset.i)));draw(0);
 }
 const carried=w=>{const ts=THREADS.filter(t=>(t.used||[]).includes(w.id));if(!ts.length)return"";
   return `<section class="carry"><h2>What I brought to this</h2><p class="sl-intro">Knowledge carried forward from earlier roles.</p><ul>${ts.map(t=>`<li class="card"><h3>${_esc(t.name)}</h3><p>${_esc(t.carried||"")}</p><span class="from">${(t.learned||[]).map(l=>`${plogo(l.from)}<span>${_esc(shortPlace(l.from))} · ${_esc(l.when||"")}</span>`).join("")}</span></li>`).join("")}</ul></section>`};

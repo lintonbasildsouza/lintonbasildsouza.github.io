@@ -658,3 +658,52 @@ h1{hyphens:auto}
 .brand .bn small{font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-top:3px}
 @media (max-width:640px){.brand .lbd{height:32px;width:32px}.brand .bn small{font-size:9px;letter-spacing:.12em}}
 @media (max-width:420px){.brand .bn small{display:none}}
+
+/* ===== how the work connects: flow ===== */
+.flow-m{display:none}
+.flow{margin-top:32px;padding:24px}
+.flow svg{display:block;width:100%;height:auto;overflow:visible}
+.flow text{font-family:inherit}
+.flow .colh{font-size:11px;font-weight:800;letter-spacing:.08em;fill:var(--mute);text-transform:uppercase}
+.flow .lk{fill:none;stroke:var(--line-2);stroke-width:1.5;transition:stroke 160ms ease,opacity 160ms ease}
+.flow .nd{cursor:pointer;outline:none}
+.flow .nd rect{fill:#fff;stroke:var(--line);transition:stroke 160ms ease,fill 160ms ease}
+.flow .nd text{font-size:13px;font-weight:700;fill:var(--ink);transition:opacity 160ms ease}
+.flow .nd.s rect{fill:var(--bg)}.flow .nd.s text{font-size:14px}
+.flow .nd.w text{font-size:13px}
+.flow .nd:focus-visible rect{stroke:var(--blue);stroke-width:2}
+.flow .hl .lk,.flow svg.hl .lk{opacity:.12}
+.flow svg.hl .lk.on{opacity:1;stroke:var(--blue);stroke-width:2}
+.flow svg.hl .nd text{opacity:.32}
+.flow svg.hl .nd.on text{opacity:1}
+.flow svg.hl .nd.on rect{stroke:var(--blue)}
+.flow svg.hl .nd.me rect{fill:var(--tint)}
+.flow-info{margin-top:12px;min-height:48px;font-size:14px;line-height:1.5;color:var(--soft)}
+.flow-info b{color:var(--ink)}
+@media (max-width:1023px){
+  .flow-d{display:none}.flow-m{display:block;margin-top:24px}
+  .fm-tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 calc(-1 * var(--gut));padding:0 var(--gut) 4px;scroll-snap-type:x proximity}
+  .fm-tabs::-webkit-scrollbar{display:none}
+  .fm-tabs button{flex:none;scroll-snap-align:start;font:inherit;font-size:14px;font-weight:700;color:var(--soft);background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 16px;min-height:40px;cursor:pointer;transition:transform 160ms var(--ease-out),background-color 160ms ease,color 160ms ease}
+  .fm-tabs button:active{transform:scale(.97)}
+  .fm-tabs button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+  .fm{margin-top:16px;padding:0;overflow:hidden}
+  .fm-step{position:relative;padding:20px}
+  .fm-step+.fm-step{border-top:1px solid var(--line)}
+  .fm-step+.fm-step::before{content:"";position:absolute;left:50%;top:-9px;width:16px;height:16px;margin-left:-8px;background:#fff;border-right:2px solid var(--line-2);border-bottom:2px solid var(--line-2);transform:rotate(45deg)}
+  .fm-mid{background:var(--bg)}.fm-mid+.fm-step::before{background:#fff}.fm-step.fm-mid::before{background:var(--bg)}
+  .fm-l{display:block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-bottom:12px}
+  .fm-mid .fm-l{color:var(--blue)}
+  .fm-mid h3{font-size:20px;line-height:1.25}.fm-mid p{margin-top:8px;font-size:15px;color:var(--soft);line-height:1.5}
+  .fm-from{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+  .fm-from li{display:flex;gap:12px;align-items:flex-start}
+  .fm-from b{font-size:15px}.fm-from em{font-style:normal;font-size:12px;font-weight:700;color:var(--mute);margin-left:4px}
+  .fm-from small{display:block;font-size:14px;color:var(--soft);line-height:1.45;margin-top:2px}
+  .fm-org{font-size:12px;font-weight:700;color:var(--mute);margin:12px 0 8px}.fm-org:first-of-type{margin-top:0}
+  .fm-to{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+  .fm-to a{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;font-size:15px;font-weight:700;color:var(--ink);background:#fff;transition:transform 160ms var(--ease-out),border-color 160ms ease}
+  .fm-to a .ar{color:var(--blue)}.fm-to a:active{transform:scale(.98)}
+  .fm-also{display:inline-block;margin:6px 0 0 14px;font:inherit;font-size:13px;font-weight:700;color:var(--blue);background:none;border:0;padding:4px 0;cursor:pointer;text-align:left}
+}
+@media (hover:hover) and (pointer:fine){.fm-to a:hover{border-color:var(--blue)}}
+.fm-to li{min-width:0}.fm-to a{overflow-wrap:anywhere;min-width:0}.fm-to a .ar{flex:none}.fm-step{min-width:0}
