@@ -22,7 +22,8 @@ def page(path, kind, title, desc, image="", cid=""):
     out = re.sub(r'<meta property="og:description" content="[^"]*">', f'<meta property="og:description" content="{d}">', out, count=1)
     extra = f'<meta property="og:url" content="{BASE}/{path}">\n<link rel="canonical" href="{BASE}/{path}">\n'
     if image:
-        extra += f'<meta property="og:image" content="{BASE}{html.escape(image, quote=True)}">\n'
+        out = re.sub(r'<meta property="og:image" content="[^"]*">', f'<meta property="og:image" content="{BASE}{html.escape(image, quote=True)}">', out, count=1)
+        out = re.sub(r'<meta property="og:image:(width|height|alt)"[^>]*>\n?', "", out)
     out = out.replace("</head>", extra + "</head>", 1)
     attrs = f' data-page="{kind}"' + (f' data-id="{html.escape(cid, quote=True)}"' if cid else "")
     out = re.sub(r"<body[^>]*>", f"<body{attrs}>", out, count=1)
