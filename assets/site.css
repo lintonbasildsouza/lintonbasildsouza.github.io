@@ -652,3 +652,9 @@ h1{hyphens:auto}
 .case.has-pic{align-items:center;padding:24px}
 .case.has-pic .txt{display:flex;flex-direction:column;gap:8px}
 .case.has-pic .pic{aspect-ratio:16/8}
+/* brand: lbd. tile + name + tag */
+.brand .lbd{height:36px;width:36px;border-radius:9px}
+.brand .bn{display:flex;flex-direction:column;line-height:1.15}
+.brand .bn small{font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-top:3px}
+@media (max-width:640px){.brand .lbd{height:32px;width:32px}.brand .bn small{font-size:9px;letter-spacing:.12em}}
+@media (max-width:420px){.brand .bn small{display:none}}
