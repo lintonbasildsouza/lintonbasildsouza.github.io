@@ -43,6 +43,7 @@
   "markets": [
     "India",
     "UAE",
+    "Saudi Arabia",
     "France",
     "Germany",
     "Italy",
@@ -95,12 +96,12 @@
       "place": "Amadeus, Infosys, D&M · France",
       "stats": [
         {
-          "number": "$10M+",
-          "label": "revenue target for travel recovery"
+          "number": "250+",
+          "label": "global accounts tracked in 10+ dashboards"
         },
         {
           "number": "30%",
-          "label": "less reporting time from 10+ dashboards"
+          "label": "less reporting time"
         },
         {
           "number": "$2–4M",
