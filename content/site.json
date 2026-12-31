@@ -4,24 +4,6 @@
   "tagline": "Strategy consultant · Mumbai · India and Europe",
   "intro": "Engineer turned strategist, based in Mumbai. I'm a management consultant in a CEO's office, with more than five years of strategy work in India and Europe. Off the clock: travel and practising my French.",
   "available": "Open to consulting projects and full-time roles.",
-  "stats": [
-    {
-      "number": "$20M",
-      "label": "2027 account plan, adopted"
-    },
-    {
-      "number": "450+",
-      "label": "processes mapped in 19 departments"
-    },
-    {
-      "number": "8–12%",
-      "label": "revenue uplift found for a packaging company"
-    },
-    {
-      "number": "25+ h",
-      "label": "of reporting saved every month"
-    }
-  ],
   "services": [
     {
       "title": "Strategy and planning",
@@ -68,6 +50,77 @@
     "Switzerland",
     "Belgium",
     "United States",
+    "Mexico",
     "Latin America"
+  ],
+  "highlights": [
+    {
+      "chapter": "Now · 2026–",
+      "place": "CEO office · India",
+      "stats": [
+        {
+          "number": "$20M",
+          "label": "2027 account plan, adopted"
+        },
+        {
+          "number": "450+",
+          "label": "processes mapped across 19 departments"
+        },
+        {
+          "number": "15 → 3 days",
+          "label": "to run payroll, with errors under 0.5%"
+        }
+      ]
+    },
+    {
+      "chapter": "Consulting · 2024–2026",
+      "place": "Eendigo · Europe",
+      "stats": [
+        {
+          "number": "$29M",
+          "label": "sales potential found for a staffing firm"
+        },
+        {
+          "number": "8–12%",
+          "label": "revenue uplift found after a merger"
+        },
+        {
+          "number": "20",
+          "label": "countries in a yacht market study"
+        }
+      ]
+    },
+    {
+      "chapter": "Internships · 2021–2023",
+      "place": "Amadeus, Infosys, D&M · France",
+      "stats": [
+        {
+          "number": "$10M+",
+          "label": "revenue target for travel recovery"
+        },
+        {
+          "number": "30%",
+          "label": "less reporting time from 10+ dashboards"
+        },
+        {
+          "number": "$2–4M",
+          "label": "yearly revenue projected for 4 launches"
+        }
+      ]
+    },
+    {
+      "chapter": "Engineering · 2018–2020",
+      "place": "Grindwell Norton · India",
+      "stats": [
+        {
+          "number": "23%",
+          "label": "revenue growth from a sales transformation"
+        },
+        {
+          "number": "$175K",
+          "label": "added by repricing two product lines"
+        }
+      ]
+    }
   ]
 }

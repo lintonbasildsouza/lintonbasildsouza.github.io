@@ -21,16 +21,27 @@ content:
       - name: available
         label: Open to
         type: string
-      - name: stats
-        label: Headline numbers
+      - name: highlights
+        label: Highlights
         type: object
         list: true
-        description: Shown under the hero. Four work best. Use only real figures.
+        description: Shown under the hero, one card per chapter of your career. Use only real figures.
         fields:
-          - name: number
+          - name: chapter
             type: string
-          - name: label
+            description: For example "Now · 2026–".
+          - name: place
             type: string
+            description: For example "CEO office · India".
+          - name: stats
+            label: Numbers
+            type: object
+            list: true
+            fields:
+              - name: number
+                type: string
+              - name: label
+                type: string
       - name: services
         label: How I can help
         type: object
@@ -116,6 +127,13 @@ content:
         type: text
       - name: built
         label: Built with
+        type: string
+      - name: org
+        label: Where I did it
+        type: string
+        description: The employer, as written in Career (for example "Eendigo Consulting"). Groups the Work page.
+      - name: where
+        label: Countries
         type: string
       - name: when
         label: Where and when
