@@ -753,3 +753,15 @@ h1{hyphens:auto}
   .case.pair .pa.has-mini{grid-template-columns:minmax(0,1fr) 112px}
 }
 .case.pair .pa:not(.has-mini){display:flex;flex-direction:column;gap:8px}.case.pair .pa:not(.has-mini) .more{margin-top:auto;padding-top:8px}
+/* selected work: three columns on laptops and up */
+@media (min-width:1024px){
+  #featured{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
+  #featured>li{display:flex}
+  #featured>li>.case{flex:1;height:auto}
+  #featured .case.has-mini,#featured .case.pair .pa.has-mini{grid-template-columns:minmax(0,1fr);grid-template-areas:"m" "k" "n" "h" "p" "x";grid-template-rows:auto auto auto auto 1fr auto}
+  #featured .case .mini{aspect-ratio:16/9;margin-bottom:16px;width:100%}
+  #featured .case.pair .pa.has-mini{flex:1}
+  #featured .case.has-mini .more{align-self:end}
+  #featured .case.pair .pt b{min-width:0}
+}
+.case .mini.art{background:var(--bg)}.case .mini.art svg{width:100%;height:100%;display:block}
