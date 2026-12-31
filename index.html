@@ -289,6 +289,79 @@ details.hist[open] summary{border-bottom:1px solid var(--line)}
 @media (max-width:900px){.im{grid-template-columns:1fr}.theatre{grid-template-columns:1fr}.playlist{flex-direction:row;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px}.playlist .hd{display:none}.playlist>li{flex:0 0 min(80%,300px);scroll-snap-align:start}.pl-item{grid-template-columns:96px minmax(0,1fr);height:100%}}
 @media (max-width:760px){.net{display:none}.net-key{display:none}.net-list{display:grid}}
 @media (max-width:640px){.wtiles{grid-template-columns:1fr}.inds{grid-template-columns:1fr}.people>li.org{grid-template-columns:44px minmax(0,1fr)}.people>li.org .lg{width:44px;height:44px}.people>li.org>span:not(.full-row):not(.lg){grid-column:2}}
+
+/* career chapters */
+:root{--k-work:#1F4FD8;--k-study:#0F766E;--k-life:#C2410C}
+.k-work{--kc:var(--k-work);--kb:#E4ECFF}.k-study{--kc:var(--k-study);--kb:#DDF3EF}.k-life{--kc:var(--k-life);--kb:#FDEBDD}
+.ckey li{display:flex;align-items:center;gap:8px;font-weight:700;color:#334155}
+.ckey .lg,.ci .lg{flex:none;border-radius:9px;background:var(--kb);color:var(--kc);display:flex;align-items:center;justify-content:center;font-weight:800;overflow:hidden}
+.ckey .lg{width:28px;height:28px}
+.ckey svg,.ci .lg svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#chapters{margin-top:24px}
+.chap{background:#fff;border:1px solid var(--line);border-radius:24px;overflow:hidden}
+.chap+.chap{margin-top:16px}
+.chap header{display:flex;align-items:flex-end;gap:14px 24px;padding:24px clamp(18px,2.4vw,30px);border-bottom:1px solid var(--line);flex-wrap:wrap}
+.chap.now header{background:var(--ink);color:#fff;border-bottom:0}
+.chap .cn{font-size:64px;font-weight:800;line-height:.8;letter-spacing:-.04em;color:#E2E8F0}
+.chap.now .cn{color:#2F4B80}
+.chap .cy{display:block;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}
+.chap.now .cy{color:#9DB8FF}
+.chap h3{margin-top:6px;font-size:clamp(22px,1.4vw + 12px,28px)}
+.chap header p{margin-left:auto;max-width:440px;color:var(--soft);font-size:15px;line-height:1.5}
+.chap.now header p{color:#B6C2D6}
+.cbody{position:relative;padding:18px clamp(14px,2vw,26px) 20px}
+.cbody::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;background:linear-gradient(var(--k-work),var(--k-study) 55%,var(--k-life))}
+.cols-h{display:grid;grid-template-columns:1fr 48px 1fr;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-bottom:8px}
+.cols-h span:first-child{text-align:right}
+.crow{display:grid;grid-template-columns:minmax(0,1fr) 48px minmax(0,1fr);align-items:start;padding:6px 0}
+.cdot{position:relative;z-index:1;justify-self:center;margin-top:22px;width:14px;height:14px;border-radius:50%;box-shadow:0 0 0 4px #fff}
+.ci{display:flex;gap:12px;background:#fff;border:1px solid var(--line);border-left:4px solid var(--kc);border-radius:14px;padding:14px 16px}
+.ci .lg{width:40px;height:40px;font-size:13px}
+.ci .lg.img{background:#fff;border:1px solid var(--line)}
+.ci .lg img{max-width:86%;max-height:86%;object-fit:contain}
+.ci .cb{min-width:0}
+.ci .nm{font-weight:800;font-size:15px;color:var(--ink)}
+.ci a.nm:hover{color:var(--blue)}
+.ci .nm svg{width:11px;height:11px;margin-left:5px;stroke:currentColor;fill:none;stroke-width:2.4;opacity:.6}
+.ci .cs{display:block;color:var(--soft);font-size:13px;font-weight:600;margin-top:2px}
+.ci p{color:var(--soft);font-size:14px;line-height:1.5;margin-top:6px}
+.ci details summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--blue);margin-top:6px}
+.ci details ul{margin:6px 0 0;padding-left:18px;color:var(--soft);font-size:14px;line-height:1.5}
+@media (max-width:760px){
+  .cbody{padding:14px 14px 16px 12px}
+  .cbody::before{left:24px}
+  .cols-h,.cdot{display:none}
+  .crow{display:block;padding:0}
+  .cl,.cr{position:relative;padding:5px 0 5px 30px}
+  .cl.empty,.cr.empty{display:none}
+  .cl::before,.cr::before{content:"";position:absolute;left:6px;top:24px;width:12px;height:12px;border-radius:50%;background:var(--kc);box-shadow:0 0 0 3px #fff}
+  .chap .cn{font-size:48px}
+  .chap header p{margin-left:0}
+}
+/* phone layout */
+@media (max-width:640px){
+  .top{flex-wrap:nowrap;padding-top:14px;padding-bottom:14px}
+  .top nav a:not(.btn){display:none}
+  .hero{gap:18px}
+  .photo{display:flex;align-items:center;gap:14px;max-width:none;order:-1;justify-self:stretch}
+  .photo img{width:84px;height:84px;border-radius:18px;flex:none}
+  .chip{position:static;box-shadow:none;border:1px solid var(--line);max-width:none;padding:10px 12px;font-size:13px}
+  #featured,#svcs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-right:calc(-1 * var(--gut));padding-right:var(--gut);padding-bottom:6px}
+  #featured>li,#svcs>li{flex:0 0 84%;scroll-snap-align:start}
+  #featured .pic{display:none}
+  .wtiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .wt{padding:14px}
+  .wt p,.wt .ft{display:none}
+  .wt .vb{font-size:0;padding:4px 6px}
+  .wt .top2{font-size:11px}
+  .wt .st{font-size:24px;margin-top:10px}
+  .wt h3{font-size:15px;margin-top:6px}
+  .inds{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .inds li{flex-direction:column;align-items:flex-start;gap:8px;padding:12px}
+  .regions{grid-template-columns:1fr 1fr}
+  .net-list{gap:10px}
+}
+@media (max-width:360px){.wtiles{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -313,9 +386,9 @@ details.hist[open] summary{border-bottom:1px solid var(--line)}
     </section>
     <section class="wrap block" id="industries" aria-labelledby="indh"><h2 id="indh">Industries and markets</h2><p class="lead">Where the work has been.</p><div class="im"><div class="card mapcard"><div class="mh"><strong id="mkcount">Markets</strong><span id="rgcount"></span></div><svg class="world" id="world" viewBox="0 0 201 74" role="img" aria-label="World map with the markets marked"></svg><ul class="regions" id="markets"></ul></div><ul class="inds" id="tiles"></ul></div></section>
     <section class="wrap block" id="career" aria-labelledby="carh">
-      <div class="all-head"><h2 id="carh">Career</h2><ul class="legend" aria-label="Key"><li><i></i>Work</li><li class="study"><i></i>Study</li><li class="alongside"><i></i>Alongside</li></ul></div>
-      <ol class="line card" id="line" aria-label="Career line, oldest first"></ol>
-      <details class="hist card"><summary>Full history, education and toolkit</summary><ul class="people" id="jobs"></ul><h3 class="sub">Education</h3><ul class="people" id="edu"></ul><h3 class="sub">Toolkit</h3><ul class="pills" id="toolkit" style="padding-bottom:24px"></ul></details>
+      <div class="all-head"><div><h2 id="carh">Career</h2><p class="lead">Three chapters. In each: the work, the study, and life around it.</p></div><ul class="legend ckey" id="ckey" aria-label="Key"></ul></div>
+      <div id="chapters"></div>
+      <h3 class="sub">Toolkit</h3><ul class="pills" id="toolkit"></ul>
     </section>
     <section class="wrap block quotes" id="quotes" aria-labelledby="qh" hidden><h2 id="qh">Kind words</h2><ul id="quoteList"></ul></section>
   </div>
@@ -328,11 +401,11 @@ details.hist[open] summary{border-bottom:1px solid var(--line)}
 <noscript><p class="wrap">This site needs JavaScript turned on to show the work.</p></noscript>
 
 <script>
-let SITE,WORK,INDUSTRIES,MARKETS,JOURNEY,TOOLKIT,QUOTES,CAREER,EDUCATION;
+let SITE,WORK,INDUSTRIES,MARKETS,CHAPTERS,LIFE,TOOLKIT,QUOTES,CAREER,EDUCATION;
 Promise.all(["site","work","career","industries","quotes"].map(f=>fetch("content/"+f+".json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw new Error(f);return r.json()})))
 .then(([site,work,career,industries,quotes])=>{
   SITE=site;WORK=work;INDUSTRIES=industries;MARKETS=site.markets||[];TOOLKIT=site.toolkit||[];QUOTES=quotes;
-  JOURNEY=career.journey||[];CAREER=career.jobs||[];EDUCATION=career.education||[];
+  CHAPTERS=career.chapters||[];LIFE=career.life||[];CAREER=career.jobs||[];EDUCATION=career.education||[];
   start();
 })
 .catch(()=>{document.getElementById("headline").textContent="Sorry, this page didn't load.";document.getElementById("intro").textContent="Please refresh to try again."});
@@ -395,7 +468,7 @@ $("featured").innerHTML=feat.map((w,i)=>{const wide=i===0&&feat.length%2===1,pic
 const vids=WORK.filter(w=>w.video&&w.poster&&/\.(mp4|webm|mov)$/i.test(w.video));
 $("demos").hidden=!vids.length;
 if(vids.length){
-  $("theatre").innerHTML=`<div class="stage"><div class="scr" id="scr"><video id="tv" controls playsinline preload="none"></video><button type="button" class="big-play" id="bp" aria-label="Play the film"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5l14 8.5-14 8.5z" fill="#0F1B2D"/></svg></button></div><div class="info"><div><h3 id="tvt"></h3><p id="tvl"></p></div><div class="acts"><a id="tvc" href="#">Read the case</a><a class="ghost" id="tvd" href="#" download>Download</a></div></div></div><ul class="playlist" aria-label="Choose a film"><li class="hd">${vids.length} films</li>${vids.map((w,i)=>`<li><button type="button" class="pl-item" data-i="${i}" aria-current="false"><span class="th"><img src="${esc(w.poster)}" alt="" loading="lazy"><em id="len${i}"></em></span><span><span class="nm">${esc(w.title)}</span><span class="ln">${esc(w.line)}</span></span></button></li>`).join("")}</ul>`;
+  $("theatre").innerHTML=`<div class="stage"><div class="scr" id="scr"><video id="tv" controls playsinline preload="none"></video><button type="button" class="big-play" id="bp" aria-label="Play the film"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5l14 8.5-14 8.5z" fill="#0F1B2D"/></svg></button></div><div class="info"><div><h3 id="tvt"></h3><p id="tvl"></p></div><div class="acts"><a id="tvc" href="#">Read the case</a><a class="ghost" id="tvd" href="#" download>Download</a></div></div></div><ul class="playlist" aria-label="Choose a film"><li class="hd">${vids.length} films</li>${vids.map((w,i)=>`<li><button type="button" class="pl-item" data-i="${i}" aria-current="false"><span class="th"><img src="${esc(w.poster)}" alt=""><em id="len${i}"></em></span><span><span class="nm">${esc(w.title)}</span><span class="ln">${esc(w.line)}</span></span></button></li>`).join("")}</ul>`;
   const tv=$("tv"),items=[...document.querySelectorAll(".pl-item")];
   const pick=(i,play)=>{const w=vids[i];items.forEach((b,k)=>b.setAttribute("aria-current",k===i));tv.poster=w.poster;tv.src=w.video;tv.setAttribute("aria-label","Film: "+w.title);$("tvt").textContent=w.title;$("tvl").textContent=w.line;$("tvc").href=href(w);$("tvd").href=w.video;if(play)tv.play().catch(()=>{})};
   items.forEach((b,i)=>b.addEventListener("click",()=>{pick(i,true);if(matchMedia("(max-width:900px)").matches)tv.scrollIntoView({block:"nearest",behavior:"smooth"})}));
@@ -461,8 +534,24 @@ $("filters").addEventListener("click",e=>{const b=e.target.closest("button");if(
 list("All");
 const EXT='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>';
 const initials=n=>String(n||"").replace(/\(.*?\)/g,"").split(/[\s,]+/).filter(x=>/^[A-Za-z]/.test(x)&&!/^(of|and|the|&)$/i.test(x)).slice(0,2).map(x=>x[0]).join("").toUpperCase();
-const people=a=>a.map(j=>`<li class="org"><span class="lg${j.logo?"":" mono"}" aria-hidden="true">${j.logo?`<img src="${esc(j.logo)}" alt="" loading="lazy">`:esc(initials(j.place))}</span>${j.url?`<a class="org" href="${esc(j.url)}" target="_blank" rel="noopener">${esc(j.place)}${EXT}<span class="skip">(opens in a new tab)</span></a>`:`<strong>${esc(j.place)}</strong>`}${j.dates?`<span>${esc(j.dates)}</span>`:""}${j.role?`<span class="full-row">${esc(j.role)}</span>`:""}${(j.points||[]).length?`<ul>${j.points.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}</li>`).join("");
-$("jobs").innerHTML=people(CAREER);$("edu").innerHTML=people(EDUCATION);
+const KS={work:["Work",'<path d="M4 8h16v11H4zM9 8V5h6v3"/>'],study:["Study",'<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/>'],life:["Life",'<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/>']};
+const kic=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${KS[k][1]}</svg>`;
+$("ckey").innerHTML=Object.keys(KS).map(k=>`<li class="k-${k}"><span class="lg">${kic(k)}</span>${KS[k][0]}</li>`).join("");
+const sub=(a,b)=>[a,b].filter(Boolean).join(" · ");
+const ITEMS=[
+  ...CAREER.map(j=>({k:"work",name:j.place,url:j.url,logo:j.logo,mono:true,sub:sub(j.role,j.dates),line:(j.points||[])[0],more:(j.points||[]).slice(1),year:+j.year||0})),
+  ...EDUCATION.map(j=>({k:"study",name:j.place,url:j.url,logo:j.logo,mono:true,sub:sub(j.role,j.dates),year:+j.year||0})),
+  ...LIFE.map(x=>({k:x.kind==="study"?"study":"life",name:x.name,url:x.url,sub:sub(x.year?String(x.year):"",x.kind==="study"?"Alongside work":""),line:x.line,year:+x.year||0}))];
+const chs=[...CHAPTERS].sort((a,b)=>(+b.from||0)-(+a.from||0));
+const ci=it=>{const lg=it.logo?`<span class="lg img"><img src="${esc(it.logo)}" alt="" loading="lazy"></span>`:`<span class="lg">${it.mono?esc(initials(it.name)):kic(it.k)}</span>`;
+  const nm=it.url?`<a class="nm" href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.name)}${EXT}<span class="skip">(opens in a new tab)</span></a>`:`<strong class="nm">${esc(it.name)}</strong>`;
+  return `<div class="ci">${lg}<div class="cb">${nm}${it.sub?`<span class="cs">${esc(it.sub)}</span>`:""}${it.line?`<p>${esc(it.line)}</p>`:""}${(it.more||[]).length?`<details><summary>${it.more.length} more result${it.more.length>1?"s":""}</summary><ul>${it.more.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></details>`:""}</div></div>`};
+$("chapters").innerHTML=chs.map((c,i)=>{
+  const mine=ITEMS.filter(it=>{const own=chs.find(x=>it.year>=(+x.from||0));return (own||chs[chs.length-1])===c}).sort((a,b)=>b.year-a.year);
+  const rows=[];mine.forEach(it=>{const s=it.k==="work"?0:1,last=rows[rows.length-1];if(last&&last.solo&&!last[s]){last[s]=it;last.solo=false}else{const r=[null,null];r[s]=it;r.solo=true;rows.push(r)}});
+  const side=(it,cls)=>`<div class="${cls}${it?" k-"+it.k:" empty"}">${it?ci(it):""}</div>`;
+  const dot=r=>{const a=r[0]?r[0].k:r[1].k,b=r[1]?r[1].k:a;return `<span class="cdot" style="background:linear-gradient(90deg,var(--k-${a}) 50%,var(--k-${b}) 50%)"></span>`};
+  return `<section class="chap${i===0?" now":""}" aria-label="Chapter ${chs.length-i}: ${esc(c.title)}"><header><span class="cn" aria-hidden="true">${chs.length-i}</span><div><span class="cy">Chapter ${chs.length-i}${c.years?" · "+esc(c.years):""}</span><h3>${esc(c.title)}</h3></div>${c.line?`<p>${esc(c.line)}</p>`:""}</header><div class="cbody"><div class="cols-h" aria-hidden="true"><span>Work</span><span></span><span>Study and life</span></div>${rows.map(r=>`<div class="crow">${side(r[0],"cl")}${dot(r)}${side(r[1],"cr")}</div>`).join("")}</div></section>`}).join("");
 const IC={gear:'<circle cx="12" cy="12" r="3.2"/><circle cx="12" cy="12" r="7"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/>',
 drop:'<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/><path d="M9.5 15a2.5 2.5 0 0 0 2.5 2.5"/>',
 box:'<path d="M3 7.5l9-4.5 9 4.5v9l-9 4.5-9-4.5z"/><path d="M3 7.5l9 4.5 9-4.5M12 12v9"/>',
@@ -494,8 +583,6 @@ fetch("assets/world.json").then(r=>r.json()).then(W=>{
 }).catch(()=>{$("world").remove()});
 
 $("avail").textContent=SITE.available||"";
-const kinds={work:"Work",study:"Study",alongside:"Alongside",now:"Work, now"};
-$("line").innerHTML=JOURNEY.map(j=>`<li class="${esc(j.kind)}"><span class="yr">${esc(j.year)}</span><span class="stop" role="img" aria-label="${esc(kinds[j.kind]||"")}"></span><strong>${esc(j.name)}</strong><span class="what">${esc(j.what)}</span></li>`).join("");
 $("toolkit").innerHTML=TOOLKIT.map(x=>`<li>${esc(x)}</li>`).join("");
 if(QUOTES.length){$("quotes").hidden=false;$("quoteList").innerHTML=QUOTES.map(q=>`<li class="card"><blockquote>“${esc(q.quote)}”</blockquote><p>${esc(q.name)}${q.role?", "+esc(q.role):""}</p></li>`).join("")}
 $("ways").innerHTML=reach?`<a class="way" href="${esc(SITE.email?reach+"?subject="+encodeURIComponent("A project"):reach)}"><strong>Work with me on a project</strong><span>${SITE.email?"Email me":"Message me on LinkedIn"} with the problem in two lines.</span></a><a class="way" href="${esc(SITE.cv||(SITE.email?reach+"?subject="+encodeURIComponent("A role"):reach))}"><strong>Hire me for your team</strong><span>${SITE.cv?"Download my CV.":SITE.email?"Email me about the role.":"Message me on LinkedIn about the role."}</span></a>`:"";

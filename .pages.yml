@@ -131,21 +131,22 @@ content:
     type: file
     path: content/career.json
     fields:
-      - name: journey
-        label: Career line (oldest first)
+      - name: chapters
+        label: Chapters (newest first)
         type: object
         list: true
+        description: "Each job, school and life item goes in the chapter whose start year it falls after."
         fields:
-          - name: year
+          - name: title
             type: string
-          - name: name
+          - name: years
             type: string
-          - name: what
+            description: "As shown, for example 2020 – 2026"
+          - name: from
+            label: Start year
+            type: number
+          - name: line
             type: string
-          - name: kind
-            type: select
-            options:
-              values: [work, study, alongside, now]
       - name: jobs
         label: Jobs (newest first)
         type: object
@@ -164,6 +165,10 @@ content:
             type: string
           - name: dates
             type: string
+          - name: year
+            label: Start year
+            type: number
+            description: "Puts it in the right chapter and order."
           - name: points
             type: string
             list: true
@@ -183,6 +188,30 @@ content:
           - name: role
             type: string
           - name: dates
+            type: string
+          - name: year
+            label: Start year
+            type: number
+            description: "Puts it in the right chapter and order."
+      - name: life
+        label: Life and other things
+        type: object
+        list: true
+        description: "Things outside work: moves, sport, causes, learning. Shown in orange (life) or green (learning)."
+        fields:
+          - name: name
+            type: string
+          - name: kind
+            type: select
+            options:
+              values: [life, study]
+          - name: year
+            label: Start year
+            type: number
+          - name: line
+            type: string
+          - name: url
+            label: Link
             type: string
 
   - name: industries

@@ -1,58 +1,22 @@
 {
-  "journey": [
+  "chapters": [
     {
-      "year": "2014",
-      "name": "Ramaiah Institute",
-      "what": "Mechanical engineering",
-      "kind": "study"
+      "title": "Now",
+      "years": "2026 –",
+      "from": 2026,
+      "line": "Management consultant in a CEO office, in Mumbai."
     },
     {
-      "year": "2018",
-      "name": "Grindwell Norton",
-      "what": "Product Engineer",
-      "kind": "work"
+      "title": "Strategy in Europe",
+      "years": "2020 – 2026",
+      "from": 2020,
+      "line": "Five years in France: a master’s, four strategy roles and a new language."
     },
     {
-      "year": "2020",
-      "name": "EDHEC",
-      "what": "Master's in France",
-      "kind": "study"
-    },
-    {
-      "year": "2021",
-      "name": "Infosys Consulting",
-      "what": "Consultant Intern",
-      "kind": "work"
-    },
-    {
-      "year": "2022",
-      "name": "Amadeus",
-      "what": "Strategy Intern",
-      "kind": "work"
-    },
-    {
-      "year": "2023",
-      "name": "Descartes & Mauss",
-      "what": "Strategy Analyst Intern",
-      "kind": "work"
-    },
-    {
-      "year": "2024",
-      "name": "Eendigo",
-      "what": "Strategy Analyst",
-      "kind": "work"
-    },
-    {
-      "year": "2025",
-      "name": "DELF B1",
-      "what": "French",
-      "kind": "alongside"
-    },
-    {
-      "year": "2026",
-      "name": "Transganization",
-      "what": "CEO Office, now",
-      "kind": "now"
+      "title": "Engineering in India",
+      "years": "2014 – 2020",
+      "from": 2014,
+      "line": "An engineering degree in Bengaluru, then two years as a product engineer."
     }
   ],
   "jobs": [
@@ -62,6 +26,7 @@
       "logo": "",
       "role": "Management Consultant, CEO Office · India",
       "dates": "February 2026 – present",
+      "year": 2026,
       "points": [
         "Most of the work on this site comes from this role.",
         "Supported 2027 account planning of about $20M by analysing about $55M of sales history."
@@ -73,6 +38,7 @@
       "logo": "",
       "role": "Strategy Analyst · France",
       "dates": "April 2024 – January 2026",
+      "year": 2024,
       "points": [
         "Found an 8–12% revenue uplift for a packaging company in the US, Italy and Spain, through a 360° commercial diagnostic.",
         "Found 6–15% revenue growth by segmenting 500+ accounts, using 30+ customer interviews and market research.",
@@ -88,6 +54,7 @@
       "logo": "",
       "role": "Strategy Analyst Intern · France",
       "dates": "June – December 2023",
+      "year": 2023,
       "points": [
         "Shaped positioning and channel strategy for 4 skincare launches, projected at $2–4M in yearly revenue.",
         "Found 5 omnichannel growth ideas by benchmarking 2 luxury brands' search visibility and consumer trends in 2 markets."
@@ -99,6 +66,7 @@
       "logo": "",
       "role": "Strategy Intern · France",
       "dates": "January – June 2022",
+      "year": 2022,
       "points": [
         "Designed recovery strategies for post-COVID business travel, targeting $10M+ in regained revenue.",
         "Cut reporting time by 30% by building 10+ dashboards on revenue and bookings for 250+ global accounts."
@@ -110,6 +78,7 @@
       "logo": "/uploads/logos/infosys.svg",
       "role": "Consultant Intern · France",
       "dates": "May – December 2021",
+      "year": 2021,
       "points": [
         "Helped cut order processing time by 15% and delays by 10%, by spotting process gaps in ERP migration workshops.",
         "Coordinated the transport and warehouse workstreams of a logistics client's ERP replacement, delivered on schedule."
@@ -121,6 +90,7 @@
       "logo": "",
       "role": "Product Engineer · India",
       "dates": "July 2018 – August 2020",
+      "year": 2018,
       "points": [
         "Delivered 23% year-on-year revenue growth by leading a regional sales transformation and realigning the product portfolio.",
         "Added $175K in sales by repricing the coated abrasive and non-woven product lines.",
@@ -134,21 +104,44 @@
       "url": "https://www.edhec.edu/en",
       "logo": "",
       "role": "MSc Strategy, Organization & Consulting, and Master in Management",
-      "dates": "2020 – 2023"
+      "dates": "2020 – 2023",
+      "year": 2020
     },
     {
       "place": "Ramaiah Institute of Technology, Bengaluru",
       "url": "https://msrit.edu",
       "logo": "",
       "role": "Bachelor of Engineering, Mechanical",
-      "dates": "2014 – 2018"
+      "dates": "2014 – 2018",
+      "year": 2014
     },
     {
       "place": "DELF B1, French",
       "url": "https://www.france-education-international.fr/en/diplome/delf-tout-public",
       "logo": "",
       "role": "Language certificate",
-      "dates": "March 2025"
+      "dates": "March 2025",
+      "year": 2025
+    }
+  ],
+  "life": [
+    {
+      "name": "Building tools with AI",
+      "kind": "study",
+      "year": 2026,
+      "line": "Google Apps Script, Claude Code and Codex, used to build the tools on this site."
+    },
+    {
+      "name": "Based in Mumbai",
+      "kind": "life",
+      "year": 2026,
+      "line": ""
+    },
+    {
+      "name": "Moved to France",
+      "kind": "life",
+      "year": 2020,
+      "line": "Lille"
     }
   ]
 }
