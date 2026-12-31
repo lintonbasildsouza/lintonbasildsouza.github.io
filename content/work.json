@@ -9,7 +9,7 @@
     "status": "",
     "line": "450+ processes across 19 departments on one interactive map.",
     "problem": "A manufacturer's processes lived in a long spreadsheet. You could look up a step, but not see what it depended on or which department it affected next.",
-    "did": "I mapped more than 450 processes and 12,000 tasks across 19 departments, and classified each by system, module and function. I then built an interactive map with an overview of the company, a detail view for each process and a printable map for every department.",
+    "did": "I mapped more than 450 processes and 12,000 tasks across 19 departments, and classified each by system, module and function. I then built a web app on top of the process sheets. It shows each department's processes, who does each task, and how information passes from one process to the next. A Run mode plays how information spreads through the company, step by step. It shows which departments it reaches, the longest chain of hand-offs and the processes it never reaches. A data health page lists broken links and duplicate IDs to fix in the sheet.",
     "result": "It is now the base for the company's digital transformation: the ERP, HRMS and CRM rollouts, the learning platform and training for new employees.",
     "built": "HTML, JavaScript, Google Apps Script",
     "related": [
@@ -42,7 +42,7 @@
     "status": "",
     "line": "One page per account for 300+ invoiced clients, used by 10+ salespeople.",
     "problem": "Sales history, enquiries, contacts and projects for the same client sat in separate files.",
-    "did": "I built a portal that gives each client one page: its tier, sales history, current and upcoming projects, share-of-wallet gaps and key decision-makers. It also tracks oil and gas projects worldwide. It is the main tool for account planning, which is a continuous process.",
+    "did": "I built a portal that gives each client one page: its tier, sales history, current and upcoming projects, share-of-wallet gaps and key decision-makers. Rules set each client's account tier (Strategic, Key or Growth) and relationship tier (Partner, Relationship, Transaction or Prospect) from revenue, orders, win rate and time since the last order. Salespeople can override a tier, set a target tier, merge duplicate names without losing history, and export to Excel. It also tracks oil and gas projects worldwide. It is the main tool for account planning, which is a continuous process.",
     "result": "It covers 300+ invoiced clients, 2,000+ clients who have sent enquiries and 500+ potential new clients. More than 10 salespeople use it as the one place for everything about an account.",
     "built": "Google Apps Script, Google Sheets",
     "related": [
@@ -113,18 +113,35 @@
     "related": []
   },
   {
-    "id": "control-room",
-    "title": "Strategy & Growth Control Room",
+    "id": "projects-tracker",
+    "title": "Strategy & Growth Projects Tracker",
+    "type": "Tools",
+    "featured": false,
+    "video": "/uploads/videos/projects-tracker.mp4",
+    "status": "",
+    "line": "One place for a strategy team's projects, plans and reporting.",
+    "problem": "",
+    "did": "A colleague built the original dashboard, and I extended it. I then rebuilt it as a reusable template that any single company can set up through an admin section or an Excel upload. Each project moves through four stages: Build, Operate, Transfer and Monitor. Each person plans their month and records what they did each week, with hours and leave. Leads can comment on a plan, freeze it or suggest a change. The tracker sends weekly, monthly and quarterly reports, and four reminder emails a month.",
+    "result": "Deployed at 4 clients. It tracks 40+ projects for each company.",
+    "built": "Google Apps Script, Google Sheets",
+    "related": []
+  },
+  {
+    "id": "ceo-control-room",
+    "title": "CEO Control Room",
     "type": "Tools",
     "featured": false,
     "video": "",
     "status": "",
-    "line": "One place for a strategy team's projects, tasks and reporting.",
+    "line": "One sign-in and one board for a CEO across two companies.",
     "problem": "",
-    "did": "A colleague built the original dashboard, and I extended it. I then rebuilt it as a reusable template that any single company can set up through an admin section or an Excel upload.",
-    "result": "Deployed at 4 clients. It tracks 40+ projects for each company.",
+    "did": "One sign-in gives each person the tools for their role and department, across two companies. The CEO's board shows the key figures for each department against target, read live from the teams' trackers, and marks each green, amber or red. People without access can ask for it, and an admin approves the request. Every sign-in and change is logged.",
+    "result": "",
     "built": "Google Apps Script, Google Sheets",
-    "related": []
+    "related": [
+      "projects-tracker",
+      "hr-dashboard"
+    ]
   },
   {
     "id": "sales-dashboard",
@@ -161,14 +178,16 @@
     "title": "HR Dashboard for the CEO",
     "type": "Tools",
     "featured": false,
-    "video": "",
+    "video": "/uploads/videos/hr-dashboard.mp4",
     "status": "",
     "line": "Monthly people metrics for two companies, together or apart.",
     "problem": "",
-    "did": "I built a dashboard that turns monthly HR reports into an overview with pages for each area, including leave and attendance. The CEO can switch between either company or see both.",
+    "did": "I built a dashboard that turns the HR system's monthly exports into 11 measures with targets: attrition, exits in the first year, hiring, HR ticket response, attendance, absenteeism, unplanned leave and use of the HR system. The CEO can view either company or both. Each measure shows green, amber or red against its target, and opens the list behind the number. Uploads drop personal data such as ID numbers, phone numbers and salaries before anything is stored. A reminder goes out each month when the reports are due.",
     "result": "Live, and it saves 25+ hours of work a month.",
     "built": "Google Apps Script, Google Sheets",
-    "related": []
+    "related": [
+      "projects-tracker"
+    ]
   },
   {
     "id": "approvals-tracker",
@@ -179,7 +198,7 @@
     "status": "",
     "line": "Customer and EPC contractor approvals, tracked to renewal.",
     "problem": "",
-    "did": "I replaced a basic spreadsheet with a tracker for customer and EPC contractor approvals, certificates and renewal dates. These approvals are needed to win new orders. The tracker stores the documents, controls who can edit, and sends regular alerts to leadership and regional teams.",
+    "did": "I replaced a basic spreadsheet with a tracker for customer and EPC contractor approvals, certificates and renewal dates. These approvals are needed to win new orders. Each approval shows whether it is active, expiring soon, expired or due for review, and flags a missing certificate or an overdue condition. Client conditions are explained in plain language: what they mean, what to do and what happens if they are missed. It also stores performance certificates and builds reference lists for tenders as Excel or PDF. It controls who can edit, and sends regular alerts to leadership and regional teams.",
     "result": "It tracks 550+ certificates and has been live for more than two months.",
     "built": "Google Apps Script, Google Sheets, Google Drive",
     "related": [

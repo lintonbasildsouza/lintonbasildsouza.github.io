@@ -65,7 +65,7 @@ content:
           values: [network, journey, ledger, rollout]
       - name: video
         type: string
-        description: A YouTube or Vimeo link. Use dummy data in videos, never real names.
+        description: A YouTube or Vimeo link, or a video file such as /uploads/videos/name.mp4. Use dummy data in videos, never real names.
       - name: status
         type: string
         description: For example "In progress". Leave empty when finished.
