@@ -86,7 +86,7 @@
     "related": [
       "hr-dashboard"
     ],
-    "pair": ""
+    "pair": "hr-dashboard"
   },
   {
     "id": "crm-rollout",
@@ -265,6 +265,7 @@
     "result": "Live, and it saves 25+ hours of work a month. It went live a month ago; the full effect will be clear by March 2027.",
     "built": "Google Apps Script, Google Sheets",
     "related": [
+      "hrms-rollout",
       "projects-tracker"
     ],
     "pair": ""
