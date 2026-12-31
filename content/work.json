@@ -10,9 +10,9 @@
     "status": "",
     "line": "450+ processes across 19 departments on one interactive map.",
     "stat": "450+",
-    "problem": "A manufacturer's processes lived in a long spreadsheet. You could look up a step, but not see what it depended on or which department it affected next.",
+    "problem": "Work ran on daily habit and intuition. No one had a map of who did what, or how work passed between departments.",
     "did": "I mapped more than 450 processes and 12,000 tasks across 19 departments, and classified each by system, module and function. I then built a web app on top of the process sheets. It shows each department's processes, who does each task, and how information passes from one process to the next. A Run mode plays how information spreads through the company, step by step. It shows which departments it reaches, the longest chain of hand-offs and the processes it never reaches. A data health page lists broken links and duplicate IDs to fix in the sheet.",
-    "result": "It is now the base for the company's digital transformation: the ERP, HRMS and CRM rollouts, the learning platform and training for new employees.",
+    "result": "It is now the base for the company's digital transformation: the ERP, HRMS and CRM rollouts, the learning platform and training for new employees. Every rollout used it to understand the workflow and the people involved, and to find bottlenecks.",
     "built": "HTML, JavaScript, Google Apps Script",
     "related": [
       "induction-platform",
@@ -29,9 +29,9 @@
     "status": "",
     "line": "A six-day induction and certification program for 200 employees.",
     "stat": "200",
-    "problem": "New joiners needed to understand the company, its products and where their own role fits, across two related businesses.",
+    "problem": "There was no training plan, only a one-hour induction with outdated slides.",
     "did": "I built a digital induction and certification program for 200 employees, based on the process maps. It is a six-day learning journey through the company, the products, the process maps and the joiner's own role. Each section ends with a quiz, and each joiner gets a certificate at the end. People see the content for their own company and department.",
-    "result": "Rolled out to a first batch of 200 employees.",
+    "result": "All 200 employees in the first batch finished within the 7-day deadline.",
     "built": "Google Apps Script, Firebase",
     "related": [
       "hrms-rollout"
@@ -48,9 +48,9 @@
     "status": "",
     "line": "One page per account for 300+ invoiced clients, used by 10+ salespeople.",
     "stat": "300+",
-    "problem": "Sales history, enquiries, contacts and projects for the same client sat in separate files.",
+    "problem": "Salespeople looked up clients from memory, old emails and printed invoices.",
     "did": "I built a portal that gives each client one page: its tier, sales history, current and upcoming projects, share-of-wallet gaps and key decision-makers. Rules set each client's account tier (Strategic, Key or Growth) and relationship tier (Partner, Relationship, Transaction or Prospect) from revenue, orders, win rate and time since the last order. Salespeople can override a tier, set a target tier, merge duplicate names without losing history, and export to Excel. It also tracks oil and gas projects worldwide. It is the main tool for account planning, which is a continuous process.",
-    "result": "It covers 300+ invoiced clients, 2,000+ clients who have sent enquiries and 500+ potential new clients. More than 10 salespeople use it as the one place for everything about an account.",
+    "result": "It covers 300+ invoiced clients, 2,000+ clients who have sent enquiries and 500+ potential new clients. More than 10 salespeople use it as the one place for everything about an account. Company knowledge now sits in one place instead of in people's heads. It feeds the Annual Operating Plan today, and account planning next.",
     "built": "Google Apps Script, Google Sheets",
     "related": [
       "account-planning",
@@ -68,9 +68,9 @@
     "status": "",
     "line": "New CRM and HR systems for 450+ employees.",
     "stat": "450+",
-    "problem": "Two related companies needed a CRM, and one HR platform for core HR, attendance, payroll and employee support.",
+    "problem": "HR ran on a battered Excel file and paper. Payroll took up to 15 days, done by hand by one person working about 10 hours a day, with error rates up to 25%. Policies were applied unevenly, and staff did not know their leave balance.",
     "did": "I led the vendor evaluation for both systems and negotiated with the vendors. I mapped business needs to existing workflows, then supported setup, rollout and adoption across 450+ employees. For the HR system I was the link between the HR team and the vendor. I set up policies for both companies and designed the helpdesk, with 21 categories, owners and response times.",
-    "result": "The HR system went live on target, at a lower negotiated cost per user.",
+    "result": "The HR system went live on target. Payroll now takes 3 days with errors below 0.5%, and policies apply the same way to everyone. I cut the system's price by 58%, from about $22,000 to about $9,000. The CRM is due to go live at the end of January 2027.",
     "built": "Keka HRMS, CRM",
     "related": [
       "hr-dashboard"
@@ -85,8 +85,8 @@
     "status": "",
     "line": "17 priority accounts chosen from 300+, and a $20M plan for 2027 adopted.",
     "stat": "$20M",
-    "problem": "",
-    "did": "I supported 2027 account planning worth about $20M by analysing about $55M of sales over five years across global accounts. I used the Pareto rule to choose which accounts to plan first, then built plans for the rest. I combined this with market research and the global projects we track.",
+    "problem": "There was no sales engine: no account plans and no one accountable for an account, only a rough plan.",
+    "did": "I supported 2027 account planning worth about $20M by analysing about $55M of sales over five years across global accounts. I used the Pareto rule to choose which accounts to plan first, then built plans for the rest. I combined this with market research and the global projects we track. The sales teams work from the plans. The team reviews them every month, and the CEO every quarter.",
     "result": "17 of 300+ invoiced clients were prioritised, and the $20M plan for 2027 was adopted.",
     "built": "Excel",
     "related": [
@@ -103,9 +103,9 @@
     "status": "",
     "line": "A business plan built around a 25% growth target.",
     "stat": "25%",
-    "problem": "",
-    "did": "I developed the Annual Operating Plan around an aggressive 25% growth target. I turned commercial priorities and past performance into forward-looking plans.",
-    "result": "Approved for FY27 to FY28, and on track so far.",
+    "problem": "Goals were set by feel. Each person's targets depended on their manager's view and were only loosely tied to revenue targets, which were themselves set without planning for the market.",
+    "did": "I developed the Annual Operating Plan around an aggressive 25% growth target. I turned commercial priorities and past performance into forward-looking plans. I built the plan for the downstream side (proposals, sales and marketing), from the company's targets down to individual targets for about 25 people.",
+    "result": "Approved for FY27 to FY28, and on track so far. Progress is tracked against each person's targets and the revenue target for March 2028.",
     "built": "Excel",
     "related": []
   },
@@ -118,9 +118,9 @@
     "status": "",
     "line": "A $3.7M case for manufacturing in-house.",
     "stat": "$3.7M",
-    "problem": "",
-    "did": "I built a $3.7M investment case with the Executive Director on whether to manufacture in-house. I assessed feasibility, capex, opex, product mix and breakeven, and presented the case to the CEO and senior management.",
-    "result": "",
+    "problem": "The company wanted to secure product quality, innovate in-house and launch a new product line to grow revenue by January 2028.",
+    "did": "I built a $3.7M investment case with the Executive Director on whether to manufacture in-house. I assessed feasibility, capex, opex, product mix and breakeven, and presented the case to the CEO and senior management. The case showed the payback period, the yearly savings and the revenue the new product line could bring in.",
+    "result": "The investment decision is due by March 2027.",
     "built": "Excel",
     "related": []
   },
@@ -134,9 +134,9 @@
     "status": "",
     "line": "One place for a strategy team's projects, plans and reporting.",
     "stat": "4",
-    "problem": "",
+    "problem": "Projects were tracked in an Excel file.",
     "did": "A colleague built the original dashboard, and I extended it. I then rebuilt it as a reusable template that any single company can set up through an admin section or an Excel upload. Each project moves through four stages: Build, Operate, Transfer and Monitor. Each person plans their month and records what they did each week, with hours and leave. Leads can comment on a plan, freeze it or suggest a change. The tracker sends weekly, monthly and quarterly reports, and four reminder emails a month.",
-    "result": "Deployed at 4 clients. It tracks 40+ projects for each company.",
+    "result": "Deployed at 4 clients. It tracks 40+ projects for each company. The project team, the partner, and the client's CEO and CFO review it every quarter.",
     "built": "Google Apps Script, Google Sheets",
     "related": [
       "operating-plan"
@@ -151,9 +151,9 @@
     "poster": "/uploads/videos/posters/ceo-control-room.jpg",
     "status": "",
     "line": "One sign-in and one board for a CEO across two companies.",
-    "problem": "",
+    "problem": "Information was scattered, and the CEO had to call people one by one for an update.",
     "did": "A colleague built it, with my input on how it should work and the rules behind it. One sign-in gives each person the tools for their role and department, across two companies. The CEO's board shows the key figures for each department against target, read live from the teams' trackers, and marks each green, amber or red. People without access can ask for it, and an admin approves the request. Every sign-in and change is logged.",
-    "result": "",
+    "result": "Tracking became easy and consistent, and no longer depends on chasing individual people.",
     "built": "Google Apps Script, Google Sheets",
     "related": [
       "projects-tracker",
@@ -170,9 +170,9 @@
     "status": "",
     "line": "The enquiry pipeline and sales history in one view.",
     "stat": "150+",
-    "problem": "",
+    "problem": "Enquiries were tracked through phone calls, email and an old Excel file.",
     "did": "I built and maintain a dashboard that combines the live enquiry pipeline with historical sales. I later moved it from a single file to a hosted app with restricted access.",
-    "result": "It covers 5 years of sales history and handles 150+ enquiries a month, with 3 years of enquiry history.",
+    "result": "It covers 5 years of sales history and handles 150+ enquiries a month, with 3 years of enquiry history. Monthly and quarterly sales meetings are now easier to run.",
     "built": "Google Apps Script, Google Sheets",
     "related": [
       "regional-sales-tracker"
@@ -187,9 +187,9 @@
     "status": "",
     "line": "A sales tracking system for teams in several regions.",
     "stat": "50",
-    "problem": "",
+    "problem": "Regional teams had no shared view of their opportunities.",
     "did": "I built a tracker that follows each opportunity from first contact to purchase order. Status updates itself, records move when their stage changes, and every opportunity keeps a timeline.",
-    "result": "It tracks about 50 opportunities in each region.",
+    "result": "It tracks about 50 opportunities in each region. Teams now close more opportunities and forecast better.",
     "built": "Google Sheets, Google Apps Script",
     "related": [
       "account-planning"
@@ -205,9 +205,9 @@
     "status": "",
     "line": "Monthly people metrics for two companies, together or apart.",
     "stat": "25+ h",
-    "problem": "",
+    "problem": "There were no monthly HR reports for the CEO.",
     "did": "I built a dashboard that turns the HR system's monthly exports into 11 measures with targets: attrition, exits in the first year, hiring, HR ticket response, attendance, absenteeism, unplanned leave and use of the HR system. The CEO can view either company or both. Each measure shows green, amber or red against its target, and opens the list behind the number. Uploads drop personal data such as ID numbers, phone numbers and salaries before anything is stored. A reminder goes out each month when the reports are due.",
-    "result": "Live, and it saves 25+ hours of work a month.",
+    "result": "Live, and it saves 25+ hours of work a month. It went live a month ago; the full effect will be clear by March 2027.",
     "built": "Google Apps Script, Google Sheets",
     "related": [
       "projects-tracker"
@@ -223,9 +223,9 @@
     "status": "",
     "line": "Customer and EPC contractor approvals, tracked to renewal.",
     "stat": "550+",
-    "problem": "",
+    "problem": "Certificates often expired unnoticed, until a salesperson remembered or an enquiry came in.",
     "did": "I replaced a basic spreadsheet with a tracker for customer and EPC contractor approvals, certificates and renewal dates. These approvals are needed to win new orders. Each approval shows whether it is active, expiring soon, expired or due for review, and flags a missing certificate or an overdue condition. Client conditions are explained in plain language: what they mean, what to do and what happens if they are missed. It also stores performance certificates and builds reference lists for tenders as Excel or PDF. It controls who can edit, and sends regular alerts to leadership and regional teams.",
-    "result": "It tracks 550+ certificates and has been live for more than two months.",
+    "result": "It tracks 550+ certificates and has been live for more than two months. Weekly reminders keep every certificate on track.",
     "built": "Google Apps Script, Google Sheets, Google Drive",
     "related": [
       "latam-certification"
@@ -240,9 +240,9 @@
     "status": "",
     "line": "What it takes to sell industrial products in 14 countries.",
     "stat": "14",
-    "problem": "",
+    "problem": "Clients send enquiries to suppliers that hold the right technical and regulatory certifications. Entering Latin America meant knowing which ones each country needs.",
     "did": "I researched certification and regulatory requirements in 14 countries: five core markets (Brazil, Mexico, Argentina, Colombia and Chile) and nine more. I condensed them into two comparison tables for leadership.",
-    "result": "Leadership chose Mexico and Brazil as the first target markets. The research covered 30+ certifications across the region.",
+    "result": "Leadership chose Mexico and Brazil as the first target markets. The research covered 30+ certifications across the region. The first customers in Mexico and Brazil were contacted in October 2026, and talks are in progress.",
     "built": "",
     "related": []
   },
@@ -255,9 +255,9 @@
     "status": "",
     "line": "Contractors, end users and projects across six regions.",
     "stat": "500+",
-    "problem": "",
+    "problem": "Sales was reactive and rarely proactive. The group's long-term revenue goal needed the team to go after projects before they came in.",
     "did": "I built a structured database for the oil and gas, LNG and refinery sectors across six regions. It covers contractors, end users, projects, competitors and contacts.",
-    "result": "It holds 500+ projects worldwide.",
+    "result": "It holds 500+ projects worldwide. The sales team uses it to find and follow projects.",
     "built": "Excel",
     "related": []
   }
