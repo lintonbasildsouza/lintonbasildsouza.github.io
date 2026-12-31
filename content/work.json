@@ -3,7 +3,7 @@
     "id": "process-network",
     "title": "Process Network",
     "type": "Tools",
-    "featured": false,
+    "featured": true,
     "cover": "network",
     "video": "/uploads/videos/process-network.mp4",
     "poster": "/uploads/videos/posters/process-network.jpg",

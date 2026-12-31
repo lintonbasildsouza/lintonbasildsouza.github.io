@@ -82,7 +82,7 @@ content:
           values: [Tools, Strategy, Research, Operations]
       - name: featured
         type: boolean
-        description: Shows the item as a case study card on the home page. Keep it to four.
+        description: Shows the item as a case study card on the home page. Four to six work best. With an odd number, the first one shows wide with its video picture.
       - name: cover
         type: select
         description: The drawing on a featured item.

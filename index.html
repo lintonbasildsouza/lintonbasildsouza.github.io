@@ -15,11 +15,11 @@
      Edit them in Pages CMS (app.pagescms.org) or straight in the JSON files. -->
 
 <style>
-:root{--bg:#F7F8FA;--card:#FFFFFF;--ink:#0F1B2D;--soft:#475569;--mute:#64748B;--line:#E2E8F0;--blue:#1F4FD8;--blue-d:#163BA6;--tint:#E4ECFF;--green:#16A34A;color-scheme:light}
+:root{--gut:clamp(16px,4vw,48px);--sec:clamp(56px,8vw,104px);--bg:#F7F8FA;--card:#FFFFFF;--ink:#0F1B2D;--soft:#475569;--mute:#64748B;--line:#E2E8F0;--blue:#1F4FD8;--blue-d:#163BA6;--tint:#E4ECFF;--green:#16A34A;color-scheme:light}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.6 Manrope,system-ui,sans-serif}
-.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+.wrap{max-width:1360px;margin:0 auto;padding:0 var(--gut)}
 a{color:var(--blue);text-decoration:none}
 a:hover{color:var(--blue-d)}
 :focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:6px}
@@ -39,36 +39,42 @@ p{margin:0}
 .btn.blue{background:var(--blue);color:#fff!important;padding:10px 16px;border-radius:10px}.btn.blue:hover{background:var(--blue-d)}
 .btn.light{background:#fff;border-color:#CBD5E1;color:var(--ink)}.btn.light:hover{border-color:var(--ink);color:var(--ink)}
 section{scroll-margin-top:16px}
-.hero{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px;align-items:center;padding-top:40px;padding-bottom:36px}
+.hero{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,72px);align-items:center;padding-top:clamp(12px,3vw,48px);padding-bottom:clamp(20px,3vw,40px)}
 .hero.no-photo{grid-template-columns:1fr}
 .badge{align-self:flex-start;background:var(--tint);color:var(--blue-d);font-size:14px;font-weight:700;padding:8px 14px;border-radius:999px}
 .hero-text{display:flex;flex-direction:column;gap:22px}
-.hero h1{font-size:clamp(38px,5vw,58px);line-height:1.06;letter-spacing:-.025em}
-.hero .intro{font-size:19px;line-height:1.55;color:var(--soft);max-width:56ch}
+.hero h1{font-size:clamp(34px,4.6vw + 8px,68px);line-height:1.06;letter-spacing:-.025em}
+.hero .intro{font-size:clamp(16px,1vw + 12px,20px);line-height:1.55;color:var(--soft);max-width:56ch}
 .ctas{display:flex;gap:12px;flex-wrap:wrap}
 .photo{position:relative}
+.photo{justify-self:end;width:100%;max-width:520px}
 .photo img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:24px;background:var(--line)}
 .chip{position:absolute;left:-20px;bottom:24px;background:#fff;border-radius:14px;padding:12px 16px;box-shadow:0 12px 32px rgba(15,27,45,.14);display:flex;gap:10px;align-items:center;font-size:14px;font-weight:700;max-width:calc(100% + 10px)}
 .chip::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:var(--green)}
-.stats{list-style:none;margin:0;padding:20px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.stats{list-style:none;margin:0;padding:20px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.4vw,18px)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px}
-.stats li{padding:22px}
-.num{display:block;font-size:38px;font-weight:800;color:var(--blue);letter-spacing:-.02em;line-height:1.1}
+.stats li{padding:clamp(16px,2vw,26px)}
+.num{display:block;font-size:clamp(28px,2.2vw + 14px,44px);font-weight:800;color:var(--blue);letter-spacing:-.02em;line-height:1.1}
 .stats span:last-child{display:block;font-size:15px;line-height:1.45;color:var(--soft);margin-top:6px}
-.block{padding-top:88px}
+.block{padding-top:var(--sec)}
 .block h2{font-size:clamp(30px,3.4vw,38px)}
 .lead{color:var(--soft);font-size:17px;margin-top:8px}
-.grid3{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.grid2{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-.svc{padding:28px;display:flex;flex-direction:column;gap:12px;height:100%}
+.grid3{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,22px)}
+.grid2{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,1.6vw,22px)}
+.grid2 .wide{grid-column:1/-1}
+.case.has-pic{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,3vw,40px);align-items:center}
+.case.has-pic .txt{display:flex;flex-direction:column;gap:8px}
+.case .pic{display:block;border-radius:12px;overflow:hidden;border:1px solid var(--line);aspect-ratio:16/10}
+.case .pic img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.svc{padding:clamp(20px,2.4vw,32px);display:flex;flex-direction:column;gap:12px;height:100%}
 .svc .n{width:44px;height:44px;border-radius:12px;background:var(--tint);color:var(--blue);display:flex;align-items:center;justify-content:center;font-weight:800}
 .svc h3{font-size:21px}
 .svc p{font-size:15px;line-height:1.55;color:var(--soft)}
 .svc .proof{margin-top:auto;padding-top:14px;border-top:1px solid var(--line);font-size:14px;font-weight:700;color:var(--ink)}
-.case{display:flex;flex-direction:column;gap:8px;padding:28px;height:100%;color:var(--ink)}
+.case{display:flex;flex-direction:column;gap:8px;padding:clamp(20px,2.4vw,32px);height:100%;color:var(--ink)}
 .case:hover{border-color:#94A3B8;color:var(--ink)}
 .kind{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
-.case .num{font-size:44px;line-height:1}
+.case .num{font-size:clamp(34px,2.6vw + 16px,52px);line-height:1}
 .case h3{font-size:20px}
 .case p{font-size:15px;line-height:1.55;color:var(--soft)}
 .more{font-size:14px;font-weight:700;color:var(--blue);margin-top:auto;padding-top:6px}
@@ -87,13 +93,13 @@ section{scroll-margin-top:16px}
 .filters button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
 .rows{list-style:none;margin:22px 0 0;padding:0;overflow:hidden}
 .rows li+li{border-top:1px solid var(--line)}
-.rows a{display:grid;grid-template-columns:96px minmax(0,4fr) minmax(0,6fr) 110px;gap:24px;align-items:center;padding:18px 24px;color:var(--ink)}
+.rows a{display:grid;grid-template-columns:clamp(64px,7vw,104px) minmax(0,4fr) minmax(0,6fr) 110px;gap:clamp(12px,2vw,28px);align-items:center;padding:clamp(14px,1.4vw,20px) clamp(14px,2vw,28px);color:var(--ink)}
 .rows a:hover{background:#F1F5FF}
 .rows .s{font-size:22px;font-weight:800;color:var(--blue);letter-spacing:-.02em}
 .rows .t{font-weight:800;font-size:17px}
 .rows .d{color:var(--soft);font-size:15px}
 .rows .k{text-align:right;font-size:13px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
-.two{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:32px}
+.two{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(20px,3vw,40px)}
 .tiles{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
 .tiles li{padding:18px;display:flex;flex-direction:column;gap:6px}
 .tiles strong{font-weight:800;line-height:1.25}
@@ -130,8 +136,8 @@ details.hist[open] summary{border-bottom:1px solid var(--line)}
 .quotes li{padding:28px}
 .quotes blockquote{margin:0;font-size:19px;font-weight:600;line-height:1.5}
 .quotes p{color:var(--mute);margin-top:14px;font-size:15px}
-.contact{margin-top:96px;padding-bottom:40px}
-.band{background:var(--ink);color:#fff;border-radius:24px;padding:52px}
+.contact{margin-top:var(--sec);padding-bottom:40px}
+.band{background:var(--ink);color:#fff;border-radius:clamp(16px,2vw,28px);padding:clamp(24px,4vw,60px)}
 .band .row{display:flex;gap:24px 32px;align-items:center;flex-wrap:wrap}
 .band h2{font-size:clamp(28px,3.4vw,38px);flex:1 1 420px}
 .band .avail{color:#CBD5E1;margin-top:10px;font-size:17px}
@@ -148,7 +154,9 @@ details.hist[open] summary{border-bottom:1px solid var(--line)}
 .detail{padding-top:28px;padding-bottom:40px}
 .back{display:inline-block;padding:8px 0;margin-bottom:24px;font-weight:700}
 .detail .kind{display:block;margin-bottom:12px}
-.detail h1{font-size:clamp(36px,5.4vw,60px)}
+.detail h1{font-size:clamp(32px,4.4vw + 10px,68px)}
+.detail>*:not(.media){max-width:1100px}
+.media{max-width:1280px}
 .detail .sum{font-size:20px;color:var(--soft);margin-top:14px;max-width:52ch}
 .detail .big{display:inline-block;margin-top:22px;font-size:48px;font-weight:800;color:var(--blue);letter-spacing:-.02em;line-height:1}
 .media{margin-top:36px;aspect-ratio:16/9;background:#0F1B2D;border-radius:18px;overflow:hidden;border:1px solid var(--line)}
@@ -161,7 +169,7 @@ details.hist[open] summary{border-bottom:1px solid var(--line)}
 .cover .sea{fill:#93C5FD}
 .cover .pale{fill:var(--bg)}
 .dl{display:inline-block;margin-top:12px;font-size:14px;font-weight:700}
-.facts{margin:44px 0 0;padding:8px 32px}
+.facts{margin:44px 0 0;padding:4px clamp(18px,2.6vw,36px)}
 .facts div{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:8px 28px;padding:24px 0}
 .facts div+div{border-top:1px solid var(--line)}
 .facts dt{font-weight:800;font-size:18px}
@@ -175,24 +183,34 @@ details.hist[open] summary{border-bottom:1px solid var(--line)}
 .related .d{display:block;color:var(--soft);font-size:14px;margin-top:4px}
 .next{margin-top:44px;padding-top:22px;border-top:1px solid var(--line);font-weight:700}
 [hidden]{display:none!important}
-@media (max-width:900px){.grid3{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.line{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:20px}.line li::after{display:none}}
-@media (max-width:760px){
-  .wrap{padding-left:20px;padding-right:20px}
+@media (max-width:1100px){.rows .k{display:none}.rows a{grid-template-columns:clamp(64px,7vw,96px) minmax(0,4fr) minmax(0,6fr)}.line{grid-template-columns:repeat(5,minmax(0,1fr));row-gap:22px}.line li::after{display:none}.top nav .hide-m{display:none}}
+@media (max-width:1000px){#vids{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:900px){
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hero{grid-template-columns:minmax(0,1fr) minmax(0,.8fr)}
+  .two{grid-template-columns:1fr}
+  .grid2{grid-template-columns:1fr}
+  .case.has-pic{grid-template-columns:1fr}.case.has-pic .pic{order:-1}
+  .rows a{grid-template-columns:72px minmax(0,1fr);gap:4px 14px}.rows .s{grid-row:1/3}
+  .line{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .facts div{grid-template-columns:1fr}
+}
+@media (max-width:800px){#svcs{grid-template-columns:1fr}}
+@media (max-width:640px){
+  .ways{grid-template-columns:1fr}
   .top nav{gap:2px 16px}.top nav .hide-s{display:none}
-  .hero{grid-template-columns:1fr;gap:28px;padding-top:16px}.photo{max-width:260px;order:-1}.chip{left:12px;bottom:12px}
-  .grid2,.two,.ways{grid-template-columns:1fr}
-  .stats li{padding:18px}.num{font-size:30px}
-  .block{padding-top:64px}
-  .rows a{grid-template-columns:72px minmax(0,1fr);gap:4px 14px;padding:16px}
-  .rows .s{grid-row:1/3;font-size:18px}.rows .k{display:none}
+  .hero{grid-template-columns:1fr;gap:24px}.photo{justify-self:start;max-width:240px;order:-1}.chip{left:12px;bottom:12px;right:12px}
+  .rows .s{font-size:18px}
   .line{grid-template-columns:1fr;padding:18px}
   .line li{display:grid;grid-template-columns:48px 22px 1fr;column-gap:12px;padding:0 0 16px}
   .line .yr{grid-row:1/3}.line .stop{grid-row:1/3;grid-column:2;margin:4px auto 0}.line .now .stop{margin-top:1px}
   .line strong,.line .what{grid-column:3}
   .people>li{grid-template-columns:1fr}
-  .band{padding:32px 24px}
-  .facts{padding:4px 20px}.facts div{grid-template-columns:1fr}
+  details.hist{padding:0 18px}
 }
+@media (max-width:560px){#vids{grid-template-columns:1fr}}
+@media (max-width:340px){.stats{grid-template-columns:1fr}.btn{padding:12px 16px}}
+@media (min-width:1700px){:root{font-size:17px}body{font-size:17px}.wrap{max-width:1520px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.thumb img{transition:none}}
 </style>
 </head>
@@ -200,7 +218,7 @@ details.hist[open] summary{border-bottom:1px solid var(--line)}
 <a class="skip" href="#main">Skip to content</a>
 <header class="wrap top">
   <a class="brand" href="#top"><i id="mono" aria-hidden="true"></i><span id="siteName"></span></a>
-  <nav aria-label="Main"><a href="#results" class="hide-s">Results</a><a href="#services" class="hide-s">How I help</a><a href="#demos">Demos</a><a href="#all">Work</a><a href="#career">Career</a><a class="btn blue" href="#contact">Contact me</a></nav>
+  <nav aria-label="Main"><a href="#results" class="hide-s hide-m">Results</a><a href="#services" class="hide-s hide-m">How I help</a><a href="#demos">Demos</a><a href="#all">Work</a><a href="#career">Career</a><a class="btn blue" href="#contact">Contact me</a></nav>
 </header>
 <main id="main" tabindex="-1" style="outline:none">
   <div id="home">
@@ -296,7 +314,7 @@ const svcs=SITE.services||[];
 if(svcs.length){$("services").hidden=false;$("svcs").innerHTML=svcs.map((x,i)=>`<li><div class="card svc"><span class="n" aria-hidden="true">${String(i+1).padStart(2,"0")}</span><h3>${esc(x.title)}</h3><p>${esc(x.line)}</p>${x.proof?`<span class="proof">${esc(x.proof)}</span>`:""}</div></li>`).join("")}
 const feat=WORK.filter(w=>w.featured);
 $("work").hidden=!feat.length;
-$("featured").innerHTML=feat.map(w=>`<li><a class="card case" href="${href(w)}"><span class="kind">${esc(w.type)}</span>${w.stat?`<span class="num">${esc(w.stat)}</span>`:""}<h3>${esc(w.title)}</h3><p>${esc(w.result||w.line)}</p><span class="more">Read the case →</span></a></li>`).join("");
+$("featured").innerHTML=feat.map((w,i)=>{const wide=i===0&&feat.length%2===1,pic=wide&&w.poster;const txt=`<span class="kind">${esc(w.type)}</span>${w.stat?`<span class="num">${esc(w.stat)}</span>`:""}<h3>${esc(w.title)}</h3><p>${esc(w.result||w.line)}</p><span class="more">${w.video?"Watch and read the case →":"Read the case →"}</span>`;return `<li${wide?' class="wide"':""}><a class="card case${pic?" has-pic":""}" href="${href(w)}">${pic?`<span class="txt">${txt}</span><span class="pic"><img src="${esc(w.poster)}" alt="" loading="lazy"></span>`:txt}</a></li>`}).join("");
 const vids=WORK.filter(w=>w.video&&w.poster);
 $("demos").hidden=!vids.length;
 $("vids").innerHTML=vids.map((w,i)=>`<li><a class="vid" href="${href(w)}"><span class="thumb"><img src="${esc(w.poster)}" alt="" loading="lazy">${PLAY}</span><span class="cap"><span>${esc(w.title)}</span><span id="len${i}"></span></span></a></li>`).join("");
