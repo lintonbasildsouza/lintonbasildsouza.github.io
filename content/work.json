@@ -84,10 +84,9 @@
     "result": "The HR system went live on target. Payroll now takes 3 days with errors below 0.5%, and policies apply the same way to everyone. I cut the system's price by 58%, from about $20,400 to about $8,600.",
     "built": "Keka HRMS",
     "related": [
-      "hr-dashboard",
-      "crm-rollout"
+      "hr-dashboard"
     ],
-    "pair": "crm-rollout"
+    "pair": ""
   },
   {
     "id": "crm-rollout",
@@ -105,9 +104,7 @@
     "did": "I led the vendor evaluation and negotiated with the vendor. I mapped business needs to existing workflows.",
     "result": "The CRM is due to go live at the end of January 2027.",
     "built": "CRM",
-    "related": [
-      "hrms-rollout"
-    ],
+    "related": [],
     "pair": ""
   },
   {
