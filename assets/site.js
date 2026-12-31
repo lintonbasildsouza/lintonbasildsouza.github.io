@@ -130,7 +130,7 @@ $("siteName").textContent=SITE.name;
 $("headline").textContent=SITE.headline;$("intro").textContent=SITE.intro;
 if(SITE.tagline){$("tagline").textContent=SITE.tagline;$("tagline").hidden=false}
 const reach=SITE.email?"mailto:"+SITE.email:SITE.linkedin;
-$("ctas").innerHTML=[reach&&`<a class="btn dark" href="#contact">Start a project</a>`,SITE.cv&&`<a class="btn light" href="${esc(SITE.cv)}" download>Download CV</a>`].filter(Boolean).join("");
+$("ctas").innerHTML=[reach&&`<a class="btn dark" href="#contact">Start a project</a>`,SITE.cv&&`<a class="btn light" href="${esc(SITE.cv)}" target="_blank" rel="noopener">View CV<span class="skip"> (opens in a new tab)</span></a>`].filter(Boolean).join("");
 const hero=document.querySelector(".hero");
 if(SITE.photo)hero.insertAdjacentHTML("beforeend",`<div class="photo"><img src="${esc(SITE.photo)}" alt="Photo of ${esc(SITE.name)}">${SITE.available?`<span class="chip">${esc(SITE.available)}</span>`:""}</div>`);else hero.classList.add("no-photo");
 const HL=SITE.highlights||[];
@@ -272,8 +272,8 @@ fetch("/assets/world.json").then(r=>r.json()).then(W=>{
 $("avail").textContent=SITE.available||"";
 $("toolkit").innerHTML=TOOLKIT.map(x=>`<li>${esc(x)}</li>`).join("");
 if(QUOTES.length){$("quotes").hidden=false;$("quoteList").innerHTML=QUOTES.map(q=>`<li class="card"><blockquote>“${esc(q.quote)}”</blockquote><p>${esc(q.name)}${q.role?", "+esc(q.role):""}</p></li>`).join("")}
-$("ways").innerHTML=reach?`<a class="way" href="${esc(SITE.email?reach+"?subject="+encodeURIComponent("A project"):reach)}"><strong>Work with me on a project</strong><span>${SITE.email?"Email me":"Message me on LinkedIn"} with the problem in two lines.</span></a><a class="way" href="${esc(SITE.cv||(SITE.email?reach+"?subject="+encodeURIComponent("A role"):reach))}"><strong>Hire me for your team</strong><span>${SITE.cv?"Download my CV.":SITE.email?"Email me about the role.":"Message me on LinkedIn about the role."}</span></a>`:"";
-$("links").innerHTML=[SITE.email&&`<a href="mailto:${esc(SITE.email)}">Email me</a>`,SITE.linkedin&&`<a href="${esc(SITE.linkedin)}">LinkedIn</a>`].filter(Boolean).join("");
+$("ways").innerHTML=reach?`<a class="way" href="${esc(SITE.email?reach+"?subject="+encodeURIComponent("A project"):reach)}"><strong>Work with me on a project</strong><span>${SITE.email?"Email me":"Message me on LinkedIn"} with the problem in two lines.</span></a><a class="way" href="${esc(SITE.cv||(SITE.email?reach+"?subject="+encodeURIComponent("A role"):reach))}"${SITE.cv||!SITE.email?' target="_blank" rel="noopener"':""}><strong>Hire me for your team</strong><span>${SITE.cv?"Open my CV.":SITE.email?"Email me about the role.":"Message me on LinkedIn about the role."}</span></a>`:"";
+$("links").innerHTML=[SITE.email&&`<a href="mailto:${esc(SITE.email)}">Email me</a>`,SITE.linkedin&&`<a href="${esc(SITE.linkedin)}" target="_blank" rel="noopener">LinkedIn<span class="skip"> (opens in a new tab)</span></a>`].filter(Boolean).join("");
 $("foot").textContent="© "+new Date().getFullYear()+" "+SITE.name;
 
 const fmtN=v=>Number(v).toLocaleString("en-US");
