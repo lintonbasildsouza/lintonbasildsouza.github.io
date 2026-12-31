@@ -70,7 +70,7 @@
     "stat": "450+",
     "problem": "HR ran on a battered Excel file and paper. Payroll took up to 15 days, done by hand by one person working about 10 hours a day, with error rates up to 25%. Policies were applied unevenly, and staff did not know their leave balance.",
     "did": "I led the vendor evaluation for both systems and negotiated with the vendors. I mapped business needs to existing workflows, then supported setup, rollout and adoption across 450+ employees. For the HR system I was the link between the HR team and the vendor. I set up policies for both companies and designed the helpdesk, with 21 categories, owners and response times.",
-    "result": "The HR system went live on target. Payroll now takes 3 days with errors below 0.5%, and policies apply the same way to everyone. I cut the system's price by 58%, from about $22,000 to about $9,000. The CRM is due to go live at the end of January 2027.",
+    "result": "The HR system went live on target. Payroll now takes 3 days with errors below 0.5%, and policies apply the same way to everyone. I cut the system's price by 58%, from about $20,400 to about $8,600. The CRM is due to go live at the end of January 2027.",
     "built": "Keka HRMS, CRM",
     "related": [
       "hr-dashboard"
@@ -116,11 +116,11 @@
     "featured": false,
     "video": "",
     "status": "",
-    "line": "A $3.7M case for manufacturing in-house.",
-    "stat": "$3.7M",
+    "line": "Should an industrial company make its own steel hose? A $220k plan with a 2.6-year payback.",
+    "stat": "$220k",
     "problem": "The company wanted to secure product quality, innovate in-house and launch a new product line to grow revenue by January 2028.",
-    "did": "I built a $3.7M investment case with the Executive Director on whether to manufacture in-house. I assessed feasibility, capex, opex, product mix and breakeven, and presented the case to the CEO and senior management. The case showed the payback period, the yearly savings and the revenue the new product line could bring in.",
-    "result": "The investment decision is due by March 2027.",
+    "did": "With the Executive Director, I built a planning model and a report on making stainless steel braided hose in-house instead of buying it. The Excel model covers machines, capacity, size mix, market prices, cost per metre, running cost, stock, floor area, cash flow and payback, and every result updates when a price or volume changes. I priced machines from more than 10 makers in China and India, and raw material from about 60 listings. I sized the stock (13.4 tonnes) and the floor area (about 4,860 sq ft), and compared four machine sets costing about $220k to $450k. I also mapped the competitors and the industries that buy the hose, and set a selling price for each size. I presented the case to the CEO and senior management.",
+    "result": "A small line (1/4\" to 2\") costs about $220k and pays back in 2.6 years if everything it makes is sold. The company itself uses about 1,400 m a month of the 16,100 m one shift can make, so the case rests on outside sales: about 2,300 m a month covers running costs, and about 8,000 m a month brings payback within 5 years. I recommended building the small line only once an anchor buyer is found, and not building the large line. The decision is due by March 2027.",
     "built": "Excel",
     "related": []
   },
@@ -152,7 +152,7 @@
     "status": "",
     "line": "One sign-in and one board for a CEO across two companies.",
     "problem": "Information was scattered, and the CEO had to call people one by one for an update.",
-    "did": "A colleague built it, with my input on how it should work and the rules behind it. One sign-in gives each person the tools for their role and department, across two companies. The CEO's board shows the key figures for each department against target, read live from the teams' trackers, and marks each green, amber or red. People without access can ask for it, and an admin approves the request. Every sign-in and change is logged.",
+    "did": "I designed how it works and the rules behind it, and a colleague built the first version. One sign-in gives each person the tools for their role and department, across two companies. The CEO's board shows the key figures for each department against target, read live from the teams' trackers, and marks each green, amber or red. People without access can ask for it, and an admin approves the request. Every sign-in and change is logged.",
     "result": "Tracking became easy and consistent, and no longer depends on chasing individual people.",
     "built": "Google Apps Script, Google Sheets",
     "related": [
@@ -255,9 +255,9 @@
     "status": "",
     "line": "Contractors, end users and projects across six regions.",
     "stat": "500+",
-    "problem": "Sales was reactive and rarely proactive. The group's long-term revenue goal needed the team to go after projects before they came in.",
+    "problem": "Sales was reactive and rarely proactive. The group aims for about $108M in revenue by 2030, so the team had to go after projects before they came in.",
     "did": "I built a structured database for the oil and gas, LNG and refinery sectors across six regions. It covers contractors, end users, projects, competitors and contacts.",
-    "result": "It holds 500+ projects worldwide. The sales team uses it to find and follow projects.",
+    "result": "It holds 500+ projects worldwide. The sales team uses it to find and follow projects, toward the group's target of about $39M in revenue by March 2027.",
     "built": "Excel",
     "related": []
   }
