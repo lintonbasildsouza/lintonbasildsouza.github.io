@@ -132,6 +132,14 @@ content:
       - name: built
         label: Built with
         type: string
+      - name: seo_title
+        label: Search title
+        type: string
+        description: Optional. The title Google shows for this case. Use the words people would search for, under 60 characters.
+      - name: seo_desc
+        label: Search description
+        type: string
+        description: Optional. The line under the title in Google, under 155 characters.
       - name: org
         label: Where I did it
         type: string
@@ -179,6 +187,38 @@ content:
           value: "{id}"
           label: "{title}"
 
+  - name: articles
+    label: Articles
+    type: file
+    path: content/articles.json
+    list: true
+    fields:
+      - name: id
+        type: string
+        required: true
+        description: Lowercase words joined by dashes, used in the page address, such as how-to-map-company-processes. Must be unique.
+      - name: title
+        type: string
+        required: true
+        description: Answer one question people search for, such as "How to map every process in a company".
+      - name: date
+        type: date
+        required: true
+      - name: summary
+        type: string
+        description: One or two sentences. Shown in the list of articles and under the title in Google (under 155 characters works best).
+      - name: seo_title
+        label: Search title
+        type: string
+        description: Optional. A shorter title for Google, under 60 characters. Leave empty to use the title.
+      - name: body
+        type: text
+        description: "The article. Leave a blank line between paragraphs. Start a line with ## for a heading, - for a bullet, 1. for a numbered step. **Bold** and [link text](https://...) work too."
+      - name: related
+        label: Related work
+        type: string
+        list: true
+        description: Ids of work items this article draws on, such as process-network. Each gets a link at the end.
   - name: career
     label: Career
     type: file

@@ -10,6 +10,11 @@ BASE = "https://lintonbasildsouza.github.io"
 site = json.load(open("content/site.json", encoding="utf-8"))
 work = json.load(open("content/work.json", encoding="utf-8"))
 career = json.load(open("content/career.json", encoding="utf-8"))
+try:
+    articles = [a for a in json.load(open("content/articles.json", encoding="utf-8")) if a.get("id") and a.get("title")]
+except (OSError, ValueError):
+    articles = []
+articles.sort(key=lambda a: str(a.get("date", "")), reverse=True)
 name = site.get("name", "")
 E = lambda v: html.escape(str(v or ""), quote=True)
 
@@ -54,6 +59,9 @@ else:
     tpl = tpl.replace("</head>", ld + "\n</head>", 1)
 if '<link rel="canonical"' not in tpl:
     tpl = tpl.replace("</head>", f'<link rel="canonical" href="{BASE}/">\n<meta property="og:url" content="{BASE}/">\n</head>', 1)
+nav_off = '<a href="/articles/" data-p="articles" id="navArticles" hidden>'
+nav_on = '<a href="/articles/" data-p="articles" id="navArticles">'
+tpl = tpl.replace(nav_off, nav_on) if articles else tpl.replace(nav_on, nav_off)
 if tpl != before:
     open("index.html", "w", encoding="utf-8").write(tpl)
 
@@ -100,11 +108,51 @@ def case_body(w):
 
 
 for w in work:
-    page(f"work/{w['id']}/", "case", f"{w['title']} | {name}", w.get("line", ""), w.get("poster", ""), w["id"], case_body(w))
+    page(f"work/{w['id']}/", "case", w.get("seo_title") or f"{w['title']} | {name}", w.get("seo_desc") or w.get("line", ""), w.get("poster", ""), w["id"], case_body(w))
 page("404.html", "auto", name, site.get("headline", ""))
+def md(src):
+    """The same small Markdown the site's script understands: ## headings, - and 1. lists, **bold**, [links](url)."""
+    def inl(t):
+        t = E(t)
+        t = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", t)
+        return re.sub(r"\[([^\]]+)\]\((https?://[^\s)]+|/[^\s)]*)\)", r'<a href="\2">\1</a>', t)
+    out = []
+    for blk in [b.strip() for b in re.split(r"\n{2,}", str(src or "").replace("\r", ""))]:
+        if not blk:
+            continue
+        lines = blk.split("\n")
+        if blk.startswith("### "):
+            out.append(f"<h3>{inl(blk[4:])}</h3>")
+        elif blk.startswith("## "):
+            out.append(f"<h2>{inl(blk[3:])}</h2>")
+        elif all(re.match(r"[-*]\s", l) for l in lines):
+            out.append("<ul>" + "".join("<li>" + inl(re.sub(r"^[-*]\s+", "", l)) + "</li>" for l in lines) + "</ul>")
+        elif all(re.match(r"\d+[.)]\s", l) for l in lines):
+            out.append("<ol>" + "".join("<li>" + inl(re.sub(r"^\d+[.)]\s+", "", l)) + "</li>" for l in lines) + "</ol>")
+        else:
+            out.append("<p>" + "<br>".join(inl(l) for l in lines) + "</p>")
+    return "".join(out)
+
+
+# Articles: a list page and one page per article, only once there is at least one.
+if os.path.isdir("articles"):
+    keep = {a["id"] for a in articles}
+    for d in os.listdir("articles"):
+        if os.path.isdir(os.path.join("articles", d)) and d not in keep:
+            shutil.rmtree(os.path.join("articles", d))
+    if not articles:
+        shutil.rmtree("articles")
+if articles:
+    lst = '<h1>Articles</h1><p class="sum">Notes on strategy, processes and the tools I build, from real projects.</p><ul class="art-list">' + "".join(
+        f'<li><a class="card" href="/articles/{E(a["id"])}/"><h2>{E(a["title"])}</h2><p>{E(a.get("summary"))}</p></a></li>' for a in articles) + "</ul>"
+    page("articles/", "articles", f"Articles | {name}", "Notes on strategy, processes and the tools I build, from real projects.", body=lst)
+    for a in articles:
+        body = f'<a class="back" href="/articles/">← All articles</a><h1>{E(a["title"])}</h1><p class="sum">{E(a.get("summary"))}</p><div class="prose">{md(a.get("body"))}</div>'
+        page(f"articles/{a['id']}/", "article", a.get("seo_title") or f"{a['title']} | {name}", a.get("summary", ""), cid=a["id"], body=body)
+
 # Sitemap and robots.txt, so search engines find every page.
 today = datetime.date.today().isoformat()
-urls = ["", "work/", "career/"] + [f"work/{w['id']}/" for w in work]
+urls = ["", "work/", "career/"] + [f"work/{w['id']}/" for w in work] + (["articles/"] + [f"articles/{a['id']}/" for a in articles] if articles else [])
 open("sitemap.xml", "w", encoding="utf-8").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{BASE}/{u}</loc><lastmod>{today}</lastmod></url>\n" for u in urls) + "</urlset>\n")
 open("robots.txt", "w", encoding="utf-8").write(f"User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n")
-print(f"Wrote {len(work) + 3} pages")
+print(f"Wrote {len(work) + 3 + (len(articles) + 1 if articles else 0)} pages")

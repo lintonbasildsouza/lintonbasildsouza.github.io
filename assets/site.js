@@ -1,19 +1,26 @@
 (function(){const h=location.hash,m=h.match(/^#\/work\/(.+)$/);
 if(m)location.replace("/work/"+m[1]+"/");else if(h==="#all")location.replace("/work/");else if(h==="#career")location.replace("/career/")})();
 let PAGE=document.body.dataset.page||"home",CID=document.body.dataset.id||"";
-if(PAGE==="auto"){const p=location.pathname,m=p.match(/^\/work\/([^/]+)\/?$/);
-  if(m){PAGE="case";try{CID=decodeURIComponent(m[1])}catch(_){}}else if(/^\/work\/?$/.test(p))PAGE="work";else if(/^\/career\/?$/.test(p))PAGE="career";else PAGE="notfound";
+if(PAGE==="auto"){let m2;const p=location.pathname,m=p.match(/^\/work\/([^/]+)\/?$/);
+  if(m){PAGE="case";try{CID=decodeURIComponent(m[1])}catch(_){}}else if(/^\/work\/?$/.test(p))PAGE="work";else if(/^\/career\/?$/.test(p))PAGE="career";else if(/^\/articles\/?$/.test(p))PAGE="articles";else if((m2=p.match(/^\/articles\/([^/]+)\/?$/))){PAGE="article";try{CID=decodeURIComponent(m2[1])}catch(_){}}else PAGE="notfound";
   document.body.dataset.page=PAGE}
 
-let THREADS=[],SITE,WORK,INDUSTRIES,MARKETS,CHAPTERS,LIFE,TOOLKIT,QUOTES,CAREER,EDUCATION;
-Promise.all([...["site","work","career","industries","quotes"].map(f=>fetch("/content/"+f+".json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw new Error(f);return r.json()})),fetch("/content/threads.json",{cache:"no-cache"}).then(r=>r.ok?r.json():[]).catch(()=>[])])
-.then(([site,work,career,industries,quotes,threads])=>{THREADS=Array.isArray(threads)?threads:[];
+let THREADS=[],ARTICLES=[],SITE,WORK,INDUSTRIES,MARKETS,CHAPTERS,LIFE,TOOLKIT,QUOTES,CAREER,EDUCATION;
+Promise.all([...["site","work","career","industries","quotes"].map(f=>fetch("/content/"+f+".json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw new Error(f);return r.json()})),fetch("/content/threads.json",{cache:"no-cache"}).then(r=>r.ok?r.json():[]).catch(()=>[]),fetch("/content/articles.json",{cache:"no-cache"}).then(r=>r.ok?r.json():[]).catch(()=>[])])
+.then(([site,work,career,industries,quotes,threads,articles])=>{THREADS=Array.isArray(threads)?threads:[];ARTICLES=(Array.isArray(articles)?articles:[]).filter(a=>a&&a.id&&a.title).sort((a,b)=>String(b.date||"").localeCompare(String(a.date||"")));
   SITE=site;WORK=work;INDUSTRIES=industries;MARKETS=site.markets||[];TOOLKIT=site.toolkit||[];QUOTES=quotes;
   CHAPTERS=career.chapters||[];LIFE=career.life||[];CAREER=career.jobs||[];EDUCATION=career.education||[];
   start();
 })
 .catch(()=>{document.getElementById("headline").textContent="Sorry, this page didn't load.";document.getElementById("intro").textContent="Please refresh to try again."});
 
+const mdHTML=src=>{const e=_esc,inl=t=>e(t).replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>").replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+|\/[^\s)]*)\)/g,(m,a,u)=>`<a href="${u}"${/^https?:/.test(u)?' target="_blank" rel="noopener"':""}>${a}</a>`);
+  return String(src||"").replace(/\r/g,"").split(/\n{2,}/).map(b=>b.trim()).filter(Boolean).map(b=>{const L=b.split("\n");
+    if(/^###\s/.test(b))return `<h3>${inl(b.replace(/^###\s+/,""))}</h3>`;if(/^##\s/.test(b))return `<h2>${inl(b.replace(/^##\s+/,""))}</h2>`;
+    if(L.every(l=>/^[-*]\s/.test(l)))return `<ul>${L.map(l=>`<li>${inl(l.replace(/^[-*]\s+/,""))}</li>`).join("")}</ul>`;
+    if(L.every(l=>/^\d+[.)]\s/.test(l)))return `<ol>${L.map(l=>`<li>${inl(l.replace(/^\d+[.)]\s+/,""))}</li>`).join("")}</ol>`;
+    return `<p>${L.map(inl).join("<br>")}</p>`}).join("")};
+const fmtDate=d=>{const m=String(d||"").match(/^(\d{4})-(\d{2})-(\d{2})/);return m?new Date(+m[1],+m[2]-1,+m[3]).toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"}):""};
 const PLAY='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z" fill="currentColor"/></svg>';
 /* knowledge carried forward */
 const _$=id=>document.getElementById(id);
@@ -288,16 +295,25 @@ function related(w){
   const r=links(w);
   return r.length?`<section class="related" aria-labelledby="relh"><h2 id="relh">How this connects</h2><div class="net card" id="dnet"></div><ul class="net-list" id="dlist"></ul></section>`:"";
 }
-document.querySelectorAll("nav a[data-p]").forEach(a=>{if(a.dataset.p===PAGE||(PAGE==="case"&&a.dataset.p==="work"))a.setAttribute("aria-current","page")});
+if($("navArticles"))$("navArticles").hidden=!ARTICLES.length;
+document.querySelectorAll("nav a[data-p]").forEach(a=>{if(a.dataset.p===PAGE||(PAGE==="case"&&a.dataset.p==="work")||(PAGE==="article"&&a.dataset.p==="articles"))a.setAttribute("aria-current","page")});
 if(PAGE==="case"){
   const i=WORK.findIndex(w=>w.id===CID),w=WORK[i];
   $("home").hidden=true;$("detail").hidden=false;
   if(w){const n=WORK[(i+1)%WORK.length];
     $("detail").innerHTML=`<a class="back" href="/work/">← All work</a><span class="kind">${esc(w.type)}</span><h1 tabindex="-1">${esc(w.title)}</h1><p class="sum">${esc(w.line)}</p>${w.stat?`<span class="big">${esc(w.stat)}</span>`:""}${player(w)}<dl class="facts card">${[["The problem",w.problem],["What I did",w.did],["The result",w.result],["Built with",w.built],["Where and when",w.when],["Countries",w.where],["Status",w.status]].filter(x=>x[1]).map(x=>`<div><dt>${x[0]}</dt><dd>${esc(x[1])}</dd></div>`).join("")}</dl>${slides(w)}${carried(w)}${related(w)}<p class="next">Next: <a href="${href(n)}">${esc(n.title)}</a></p>`;
     if($("dnet")){netDraw($("dnet"),w);$("dlist").innerHTML=netList(w)}
-    document.title=w.title+" | "+SITE.name;
+    document.title=w.seo_title||(w.title+" | "+SITE.name);
   }else PAGE="notfound";
 }
+if(PAGE==="articles"){$("home").hidden=true;$("detail").hidden=false;
+  $("detail").innerHTML=`<h1 tabindex="-1">Articles</h1><p class="sum">Notes on strategy, processes and the tools I build, from real projects.</p>${ARTICLES.length?`<ul class="art-list">${ARTICLES.map(a=>`<li><a class="card" href="/articles/${encodeURIComponent(a.id)}/"><span class="art-meta">${esc(fmtDate(a.date))}</span><h2>${esc(a.title)}</h2>${a.summary?`<p>${esc(a.summary)}</p>`:""}<span class="more">Read the article →</span></a></li>`).join("")}</ul>`:`<p>No articles yet.</p>`}`;
+  document.title="Articles | "+SITE.name}
+if(PAGE==="article"){const a=ARTICLES.find(x=>x.id===CID);
+  if(a){$("home").hidden=true;$("detail").hidden=false;const rel=(a.related||[]).map(id=>WORK.find(w=>w.id===id)).filter(Boolean);
+    $("detail").innerHTML=`<a class="back" href="/articles/">← All articles</a><h1 tabindex="-1">${esc(a.title)}</h1>${a.summary?`<p class="sum">${esc(a.summary)}</p>`:""}<span class="art-meta">${esc(fmtDate(a.date))} · ${esc(SITE.name)}</span><div class="prose">${mdHTML(a.body)}</div>${rel.length?`<section class="art-rel" aria-labelledby="arh"><h2 id="arh">From the work</h2><ul>${rel.map(w=>`<li><a href="${href(w)}">${esc(w.title)} →</a></li>`).join("")}</ul></section>`:""}`;
+    document.title=a.seo_title||(a.title+" | "+SITE.name)}
+  else PAGE="notfound"}
 if(PAGE==="notfound"){$("home").hidden=true;$("detail").hidden=false;$("detail").innerHTML=`<div class="nf"><h1>Page not found</h1><p>This page doesn't exist. <a href="/work/">See all work</a> or <a href="/">go home</a>.</p></div>`;document.title="Page not found | "+SITE.name}
 if(location.hash.length>1){const t=document.getElementById(location.hash.slice(1));if(t)requestAnimationFrame(()=>t.scrollIntoView())}
 window.SITE_READY=true;document.dispatchEvent(new Event("site:ready"));

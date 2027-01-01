@@ -20,7 +20,9 @@
       "induction-platform",
       "hrms-rollout"
     ],
-    "pair": ""
+    "pair": "",
+    "seo_title": "Process mapping: 450+ processes in 19 departments",
+    "seo_desc": "Case study: how I mapped 450+ processes and 12,000 tasks across 19 departments into one interactive process map, with a demo of the tool."
   },
   {
     "id": "induction-platform",
@@ -41,7 +43,9 @@
     "related": [
       "hrms-rollout"
     ],
-    "pair": ""
+    "pair": "",
+    "seo_title": "Digital induction and certification for 200 employees",
+    "seo_desc": "Case study: a six-day digital induction and certification programme for 200 employees, built on the company's process maps."
   },
   {
     "id": "client-knowledge-portal",
@@ -65,7 +69,9 @@
       "sales-dashboard",
       "commercial-intelligence"
     ],
-    "pair": "account-planning"
+    "pair": "account-planning",
+    "seo_title": "Client knowledge portal for account planning",
+    "seo_desc": "Case study: a portal giving each of 300+ clients one page of tier, sales history, projects and share-of-wallet gaps. Used by 10+ salespeople. With demo."
   },
   {
     "id": "hrms-rollout",
@@ -86,7 +92,9 @@
     "related": [
       "hr-dashboard"
     ],
-    "pair": "hr-dashboard"
+    "pair": "hr-dashboard",
+    "seo_title": "HRMS rollout for 450+ employees: payroll in 3 days",
+    "seo_desc": "Case study: choosing and rolling out an HR system for 450+ employees. Payroll cut from 15 days to 3, errors below 0.5%, system price cut 58%."
   },
   {
     "id": "crm-rollout",
@@ -105,7 +113,9 @@
     "result": "The CRM is due to go live at the end of January 2027.",
     "built": "Pipedrive",
     "related": [],
-    "pair": ""
+    "pair": "",
+    "seo_title": "CRM vendor selection and rollout",
+    "seo_desc": "Case study: leading CRM vendor evaluation and negotiation, and mapping sales needs to existing workflows before go-live."
   },
   {
     "id": "account-planning",
@@ -127,7 +137,9 @@
       "operating-plan",
       "sales-dashboard"
     ],
-    "pair": ""
+    "pair": "",
+    "seo_title": "Strategic account planning with Pareto analysis",
+    "seo_desc": "Case study: choosing 17 priority accounts from 300+ with Pareto analysis of $55M in sales, and a $20M account plan for 2027 that was adopted."
   },
   {
     "id": "operating-plan",
@@ -145,7 +157,9 @@
     "result": "Approved for FY27 to FY28, and on track so far. Progress is tracked against each person's targets and the revenue target for March 2028.",
     "built": "Excel",
     "related": [],
-    "pair": ""
+    "pair": "",
+    "seo_title": "Annual operating plan with a 25% growth target",
+    "seo_desc": "Case study: building an annual operating plan (AOP) around a 25% growth target, from commercial priorities and past performance."
   },
   {
     "id": "investment-case",
@@ -163,7 +177,9 @@
     "result": "A first, small line (1/4\" to 2\") pays back in 2.6 years if everything it makes is sold. The company itself uses about 1,400 m a month of the 16,100 m one shift can make, so the case rests on outside sales: about 2,300 m a month covers running costs, and about 8,000 m a month brings payback within 5 years. I recommended building the small line only once an anchor buyer is found, and not building the large line. The decision is due by March 2027.",
     "built": "Excel",
     "related": [],
-    "pair": ""
+    "pair": "",
+    "seo_title": "Backward integration investment case: $3.7M, make vs buy",
+    "seo_desc": "Case study: a $3.7M make-vs-buy investment case for in-house manufacturing, covering capex, opex, product mix, breakeven and a 2.6-year payback."
   },
   {
     "id": "projects-tracker",
@@ -184,7 +200,9 @@
     "related": [
       "operating-plan"
     ],
-    "pair": ""
+    "pair": "",
+    "seo_title": "Strategy projects tracker and PMO dashboard",
+    "seo_desc": "Case study: one place for a strategy team's projects, plans and reporting, rebuilt as a reusable template any company can set up. With demo."
   },
   {
     "id": "ceo-control-room",
@@ -206,7 +224,9 @@
       "hr-dashboard",
       "operating-plan"
     ],
-    "pair": ""
+    "pair": "",
+    "seo_title": "CEO dashboard and control room for two companies",
+    "seo_desc": "Case study: one sign-in and one board for a CEO across two companies, with role-based tools for each team. With demo."
   },
   {
     "id": "sales-dashboard",
@@ -226,7 +246,9 @@
     "related": [
       "regional-sales-tracker"
     ],
-    "pair": ""
+    "pair": "",
+    "seo_title": "Sales and enquiry pipeline dashboard",
+    "seo_desc": "Case study: a dashboard combining the live enquiry pipeline with sales history, moved from a spreadsheet to a hosted app."
   },
   {
     "id": "regional-sales-tracker",
@@ -246,7 +268,9 @@
     "related": [
       "account-planning"
     ],
-    "pair": ""
+    "pair": "",
+    "seo_title": "Regional sales tracker: enquiry to purchase order",
+    "seo_desc": "Case study: a sales tracking system that follows each opportunity from first contact to purchase order, for teams in several regions."
   },
   {
     "id": "hr-dashboard",
@@ -268,7 +292,9 @@
       "hrms-rollout",
       "projects-tracker"
     ],
-    "pair": ""
+    "pair": "",
+    "seo_title": "HR dashboard for a CEO: 11 people metrics",
+    "seo_desc": "Case study: a monthly HR dashboard with 11 measures, including attrition, hiring and first-year exits, for two companies. Saves 25+ hours a month. With demo."
   },
   {
     "id": "approvals-tracker",
@@ -289,7 +315,9 @@
     "related": [
       "latam-certification"
     ],
-    "pair": ""
+    "pair": "",
+    "seo_title": "Customer and EPC vendor approvals tracker",
+    "seo_desc": "Case study: a tracker for 550+ customer and EPC contractor approvals, certificates and renewal dates that new orders depend on."
   },
   {
     "id": "latam-certification",
@@ -307,7 +335,9 @@
     "result": "Leadership chose Mexico and Brazil as the first target markets. The research covered 30+ certifications across the region. The first customers in Mexico and Brazil were contacted in October 2026, and talks are in progress.",
     "built": "",
     "related": [],
-    "pair": ""
+    "pair": "",
+    "seo_title": "Latin America product certification: 14 countries",
+    "seo_desc": "Research case: certification and regulatory requirements for selling industrial products in Brazil, Mexico, Argentina, Colombia, Chile and 9 more."
   },
   {
     "id": "commercial-intelligence",
@@ -325,7 +355,9 @@
     "result": "It holds 500+ projects worldwide. The sales team uses it to find and follow projects, toward the group's target of about $39M in revenue by March 2027.",
     "built": "Excel",
     "related": [],
-    "pair": ""
+    "pair": "",
+    "seo_title": "Oil and gas commercial intelligence database",
+    "seo_desc": "Case study: a database of 500+ contractors, end users and projects in oil and gas, LNG and refining across six regions."
   },
   {
     "id": "healthcare-staffing",
@@ -424,7 +456,9 @@
         "note": "One region, average per branch, 2023–2024. On average about 3.4% of calls lead to a placement; the best region reached 4.4%."
       }
     ],
-    "pair": ""
+    "pair": "",
+    "seo_title": "Growth strategy for a healthcare staffing firm",
+    "seo_desc": "Consulting case: finding $29M of sales potential for a German healthcare staffing firm, 35% above budget, and rolling it out nationally."
   },
   {
     "id": "coatings-growth",
@@ -523,7 +557,9 @@
         "note": "The dashboards ran every two weeks and every month."
       }
     ],
-    "pair": ""
+    "pair": "",
+    "seo_title": "Growth strategy for an industrial coatings maker",
+    "seo_desc": "Consulting case: finding 6–16 kT of new volume by 2027 and up to 15% more growth a year, turned into account plans."
   },
   {
     "id": "plywood-france",
@@ -622,7 +658,9 @@
         "note": "Targets found in each niche, and the volume they could add."
       }
     ],
-    "pair": ""
+    "pair": "",
+    "seo_title": "Sales turnaround plan for a plywood maker",
+    "seo_desc": "Consulting case: finding why sales in France fell 25% a year and building 250 new leads to win them back."
   },
   {
     "id": "yacht-markets",
@@ -677,7 +715,9 @@
         "note": "Locations of five rival brands. Brand names left out."
       }
     ],
-    "pair": ""
+    "pair": "",
+    "seo_title": "Market entry study for a luxury yacht builder",
+    "seo_desc": "Consulting case: a 20-country market and competitor study that found 2+ expansion opportunities for a luxury yacht builder."
   },
   {
     "id": "hospitality-diagnostic",
@@ -740,7 +780,9 @@
         "note": "Seven groups covering the 19 areas."
       }
     ],
-    "pair": ""
+    "pair": "",
+    "seo_title": "360° commercial diagnostic, luxury hospitality",
+    "seo_desc": "Consulting case: a 360° review of how a private-equity-owned luxury hospitality supplier sells, across 19 areas."
   },
   {
     "id": "merger-diagnostic",
@@ -759,6 +801,8 @@
     "result": "The review found an 8–12% revenue uplift. The client learned how each company's people saw the merger, how mature each sales organisation was, and where the three companies' strengths, weaknesses and synergies lay.",
     "built": "PowerPoint, Excel",
     "related": [],
-    "pair": ""
+    "pair": "",
+    "seo_title": "Commercial diagnostic after a merger: 8–12% uplift",
+    "seo_desc": "Consulting case: a commercial diagnostic after a three-company packaging merger that found an 8–12% revenue uplift."
   }
 ]
