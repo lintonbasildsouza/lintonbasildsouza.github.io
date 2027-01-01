@@ -1,0 +1,568 @@
+[
+  {
+    "id": "process-network",
+    "title": "Cartographie des processus",
+    "line": "Plus de 450 processus dans 19 départements, sur une seule carte interactive.",
+    "problem": "Le travail reposait sur l'habitude et l'intuition. Personne n'avait de carte de qui faisait quoi, ni de la façon dont le travail passait d'un département à l'autre.",
+    "did": "J'ai cartographié plus de 450 processus et 12 000 tâches dans 19 départements, et classé chacun par système, module et fonction. J'ai ensuite construit une application web à partir des fiches de processus. Elle montre les processus de chaque département, qui réalise chaque tâche et comment l'information passe d'un processus au suivant. Un mode « Lecture » rejoue, étape par étape, la circulation de l'information dans l'entreprise. Il montre les départements atteints, la plus longue chaîne de transmissions et les processus jamais atteints. Une page « Qualité des données » liste les liens cassés et les identifiants en double à corriger dans la feuille.",
+    "result": "C'est désormais la base de la transformation numérique de l'entreprise : les déploiements de l'ERP, du SIRH et du CRM, la plateforme de formation et l'intégration des nouveaux salariés. Chaque déploiement s'en est servi pour comprendre le flux de travail et les personnes concernées, et pour repérer les goulots d'étranglement.",
+    "where": "Inde",
+    "seo_title": "Cartographie des processus : 450+ processus, 19 services",
+    "seo_desc": "Étude de cas : comment j'ai cartographié plus de 450 processus et 12 000 tâches dans 19 départements sur une carte interactive, avec une démo de l'outil."
+  },
+  {
+    "id": "induction-platform",
+    "title": "Plateforme d'intégration",
+    "line": "Un parcours d'intégration et de certification de six jours pour 200 salariés.",
+    "problem": "Il n'existait aucun plan de formation, seulement une présentation d'accueil d'une heure avec des diapositives obsolètes.",
+    "did": "J'ai construit un programme numérique d'intégration et de certification pour 200 salariés, fondé sur les cartes de processus. C'est un parcours de six jours à travers l'entreprise, ses produits, les cartes de processus et le poste du nouvel arrivant. Chaque section se termine par un quiz, et chaque nouvel arrivant reçoit un certificat à la fin. Chacun voit le contenu de sa propre entreprise et de son département.",
+    "result": "Les 200 salariés du premier groupe ont tous terminé dans le délai de 7 jours.",
+    "where": "Inde",
+    "seo_title": "Intégration et certification numériques pour 200 salariés",
+    "seo_desc": "Étude de cas : un parcours numérique d'intégration et de certification de six jours pour 200 salariés, construit sur les cartes de processus de l'entreprise."
+  },
+  {
+    "id": "client-knowledge-portal",
+    "title": "Portail de connaissance client",
+    "line": "Une page par compte pour plus de 300 clients facturés, utilisée par plus de 10 commerciaux.",
+    "problem": "Les commerciaux retrouvaient les informations clients de mémoire, dans de vieux e-mails et des factures imprimées.",
+    "did": "J'ai construit un portail qui donne à chaque client une page : son niveau, l'historique des ventes, les projets en cours et à venir, le potentiel inexploité (part du portefeuille) et les principaux décideurs. Des règles fixent le niveau de compte de chaque client (Stratégique, Clé ou Croissance) et son niveau de relation (Partenaire, Relation, Transaction ou Prospect) à partir du chiffre d'affaires, des commandes, du taux de réussite et du temps écoulé depuis la dernière commande. Les commerciaux peuvent modifier un niveau, fixer un niveau cible, fusionner les doublons sans perdre l'historique et exporter vers Excel. Le portail suit aussi les projets pétroliers et gaziers dans le monde. C'est l'outil principal de la planification des comptes, qui est un processus continu.",
+    "result": "Il couvre plus de 300 clients facturés, plus de 2 000 clients ayant envoyé des demandes et plus de 500 nouveaux clients potentiels. Plus de 10 commerciaux l'utilisent comme point unique pour tout ce qui concerne un compte. La connaissance de l'entreprise est désormais réunie en un seul endroit, et non plus dans la tête des gens. Il alimente aujourd'hui le plan opérationnel annuel, et demain la planification des comptes.",
+    "where": "Inde",
+    "seo_title": "Portail de connaissance client pour les comptes",
+    "seo_desc": "Étude de cas : un portail qui donne à plus de 300 clients une page avec niveau, ventes, projets et potentiel inexploité. Utilisé par 10+ commerciaux. Avec démo."
+  },
+  {
+    "id": "hrms-rollout",
+    "title": "Déploiement du SIRH",
+    "line": "Un nouveau système RH pour plus de 450 salariés, lancé dans les délais.",
+    "problem": "Les RH fonctionnaient avec un vieux fichier Excel et du papier. La paie prenait jusqu'à 15 jours, faite à la main par une seule personne travaillant environ 10 heures par jour, avec des taux d'erreur allant jusqu'à 25 %. Les règles étaient appliquées de façon inégale, et les salariés ne connaissaient pas leur solde de congés.",
+    "did": "J'ai mené l'évaluation des éditeurs et négocié avec l'éditeur retenu. J'ai relié les besoins de l'entreprise aux processus existants, puis accompagné le paramétrage, le déploiement et l'adoption auprès de plus de 450 salariés. J'ai fait le lien entre l'équipe RH et l'éditeur. J'ai paramétré les règles des deux entreprises et conçu le support RH, avec 21 catégories, des responsables et des délais de réponse.",
+    "result": "Le système RH a été lancé dans les délais. La paie prend désormais 3 jours avec moins de 0,5 % d'erreurs, et les règles s'appliquent de la même façon à tous. J'ai réduit le prix du système de 58 %, d'environ 20 400 $ à environ 8 600 $.",
+    "where": "Inde",
+    "seo_title": "Déploiement d'un SIRH pour 450+ salariés : paie en 3 jours",
+    "seo_desc": "Étude de cas : choix et déploiement d'un SIRH pour plus de 450 salariés. Paie ramenée de 15 à 3 jours, erreurs sous 0,5 %, prix du système réduit de 58 %."
+  },
+  {
+    "id": "crm-rollout",
+    "title": "Déploiement du CRM",
+    "line": "Un nouveau CRM, dont le lancement est prévu fin janvier 2027.",
+    "did": "J'ai mené l'évaluation des éditeurs et négocié avec l'éditeur retenu. J'ai relié les besoins de l'entreprise aux processus existants.",
+    "result": "Le lancement du CRM est prévu fin janvier 2027.",
+    "where": "Inde",
+    "seo_title": "Choix et déploiement d'un CRM",
+    "seo_desc": "Étude de cas : évaluation et négociation avec les éditeurs de CRM, et alignement des besoins commerciaux sur les processus existants avant le lancement."
+  },
+  {
+    "id": "account-planning",
+    "title": "Planification stratégique des comptes",
+    "line": "17 comptes prioritaires choisis parmi plus de 300, et un plan de 20 M$ pour 2027 adopté.",
+    "problem": "Il n'y avait pas de moteur commercial : ni plans de compte ni responsable par compte, seulement un plan approximatif.",
+    "did": "J'ai contribué à la planification des comptes 2027, d'environ 20 M$, en analysant environ 55 M$ de ventes sur cinq ans auprès de comptes internationaux. J'ai utilisé la règle de Pareto pour choisir les comptes à planifier en premier, puis j'ai construit les plans des autres. J'ai combiné cela avec des études de marché et les projets internationaux que nous suivons. Les équipes commerciales travaillent à partir de ces plans. L'équipe les revoit chaque mois, et le CEO chaque trimestre.",
+    "result": "17 des plus de 300 clients facturés ont été priorisés, et le plan de 20 M$ pour 2027 a été adopté.",
+    "where": "Inde",
+    "seo_title": "Planification stratégique des comptes avec l'analyse de Pareto",
+    "seo_desc": "Étude de cas : 17 comptes prioritaires choisis parmi 300+ grâce à une analyse de Pareto de 55 M$ de ventes, et un plan de comptes de 20 M$ pour 2027 adopté.",
+    "stat": "20 M$"
+  },
+  {
+    "id": "operating-plan",
+    "title": "Plan opérationnel annuel",
+    "line": "Un plan d'affaires construit autour d'un objectif de croissance de 25 %.",
+    "problem": "Les objectifs étaient fixés au ressenti. Ceux de chacun dépendaient de l'avis de son manager et n'étaient que vaguement liés aux objectifs de chiffre d'affaires, eux-mêmes fixés sans tenir compte du marché.",
+    "did": "J'ai élaboré le plan opérationnel annuel autour d'un objectif de croissance ambitieux de 25 %. J'ai traduit les priorités commerciales et les résultats passés en plans prospectifs. J'ai construit le plan pour l'aval (offres, ventes et marketing), des objectifs de l'entreprise jusqu'aux objectifs individuels d'environ 25 personnes.",
+    "result": "Approuvé pour les exercices FY27 à FY28, et dans les clous à ce jour. Les progrès sont suivis par rapport aux objectifs de chacun et à l'objectif de chiffre d'affaires de mars 2028.",
+    "where": "Inde",
+    "seo_title": "Plan opérationnel annuel : objectif de croissance de 25 %",
+    "seo_desc": "Étude de cas : un plan opérationnel annuel construit autour d'un objectif de croissance de 25 %, à partir des priorités commerciales et des résultats passés.",
+    "stat": "25 %"
+  },
+  {
+    "id": "investment-case",
+    "title": "Dossier d'investissement en intégration amont",
+    "line": "Un dossier de 3,7 M$ pour fabriquer des flexibles en acier en interne, avec un retour sur investissement en 2,6 ans pour la première ligne.",
+    "problem": "L'entreprise voulait garantir la qualité de ses produits, innover en interne et lancer une nouvelle gamme pour accroître son chiffre d'affaires d'ici janvier 2028.",
+    "did": "Avec le directeur exécutif, j'ai construit un dossier d'investissement de 3,7 M$ : un modèle de planification et un rapport sur la fabrication en interne de flexibles tressés en acier inoxydable au lieu de les acheter. Le modèle Excel couvre les machines, la capacité, la répartition des diamètres, les prix du marché, le coût par mètre, les coûts de fonctionnement, les stocks, la surface au sol, la trésorerie et le retour sur investissement, et chaque résultat se met à jour quand un prix ou un volume change. J'ai obtenu les prix des machines auprès de plus de 10 fabricants en Chine et en Inde, et ceux de la matière première à partir d'environ 60 offres. J'ai dimensionné le stock (13,4 tonnes) et la surface (environ 4 860 pieds carrés) et comparé quatre configurations de machines. J'ai aussi cartographié les concurrents et les secteurs qui achètent ces flexibles, et fixé un prix de vente pour chaque diamètre. J'ai présenté le dossier au CEO et à la direction.",
+    "result": "Une première petite ligne (de 1/4\" à 2\") est rentabilisée en 2,6 ans si toute sa production est vendue. L'entreprise elle-même utilise environ 1 400 m par mois sur les 16 100 m qu'une équipe peut produire : le dossier repose donc sur les ventes externes. Environ 2 300 m par mois couvrent les coûts de fonctionnement, et environ 8 000 m par mois permettent un retour sur investissement en moins de 5 ans. J'ai recommandé de ne construire la petite ligne qu'une fois un client de référence trouvé, et de ne pas construire la grande ligne. La décision est attendue d'ici mars 2027.",
+    "where": "Inde",
+    "seo_title": "Intégration amont : dossier d'investissement de 3,7 M$",
+    "seo_desc": "Étude de cas : un dossier « faire ou acheter » de 3,7 M$ pour une fabrication interne : investissements, coûts, gamme, point mort et retour en 2,6 ans.",
+    "stat": "3,7 M$"
+  },
+  {
+    "id": "projects-tracker",
+    "title": "Suivi des projets stratégie et croissance",
+    "line": "Un seul endroit pour les projets, les plans et le reporting d'une équipe stratégie.",
+    "problem": "Les projets étaient suivis dans un fichier Excel.",
+    "did": "Un collègue a construit le premier tableau de bord, et je l'ai enrichi. Je l'ai ensuite reconstruit sous forme de modèle réutilisable que n'importe quelle entreprise peut configurer via une section d'administration ou un import Excel. Chaque projet passe par quatre étapes : Construire, Exploiter, Transférer et Suivre. Chacun planifie son mois et saisit chaque semaine ce qu'il a fait, avec ses heures et ses congés. Les responsables peuvent commenter un plan, le figer ou proposer une modification. L'outil envoie des rapports hebdomadaires, mensuels et trimestriels, et quatre e-mails de rappel par mois.",
+    "result": "Déployé chez 4 clients. Il suit plus de 40 projets par entreprise. L'équipe projet, l'associé, ainsi que le CEO et le DAF du client le revoient chaque trimestre.",
+    "where": "Inde",
+    "seo_title": "Suivi des projets de stratégie et tableau de bord PMO",
+    "seo_desc": "Étude de cas : un seul endroit pour les projets, les plans et le reporting d'une équipe stratégie, devenu un modèle réutilisable par toute entreprise. Avec démo."
+  },
+  {
+    "id": "ceo-control-room",
+    "title": "Salle de pilotage du CEO",
+    "line": "Une seule connexion et un seul tableau de bord pour un CEO à la tête de deux entreprises.",
+    "problem": "L'information était dispersée, et le CEO devait appeler chaque personne pour avoir un point d'avancement.",
+    "did": "J'ai conçu son fonctionnement et ses règles, et un collègue a construit la première version. Une seule connexion donne à chacun les outils de son poste et de son département, dans les deux entreprises. Le tableau de bord du CEO affiche les chiffres clés de chaque département par rapport à l'objectif, lus en direct dans les outils de suivi des équipes, et les marque en vert, orange ou rouge. Les personnes sans accès peuvent le demander, et un administrateur valide la demande. Chaque connexion et chaque modification sont enregistrées.",
+    "result": "Le suivi est devenu simple et régulier, et ne dépend plus de relances individuelles.",
+    "where": "Inde",
+    "seo_title": "Tableau de bord CEO pour deux entreprises",
+    "seo_desc": "Étude de cas : une connexion et un tableau de bord uniques pour un CEO à la tête de deux entreprises, avec des outils par rôle pour chaque équipe. Avec démo."
+  },
+  {
+    "id": "sales-dashboard",
+    "title": "Tableau de bord ventes et demandes",
+    "line": "Le pipeline des demandes et l'historique des ventes en une seule vue.",
+    "problem": "Les demandes étaient suivies par téléphone, par e-mail et dans un vieux fichier Excel.",
+    "did": "J'ai construit et je maintiens un tableau de bord qui réunit le pipeline des demandes en temps réel et l'historique des ventes. Je l'ai ensuite fait passer d'un simple fichier à une application hébergée à accès restreint.",
+    "result": "Il couvre 5 ans d'historique des ventes et traite plus de 150 demandes par mois, avec 3 ans d'historique des demandes. Les réunions commerciales mensuelles et trimestrielles sont désormais plus simples à mener.",
+    "where": "Inde",
+    "seo_title": "Tableau de bord du pipeline commercial et des demandes",
+    "seo_desc": "Étude de cas : un tableau de bord qui réunit le pipeline des demandes en temps réel et l'historique des ventes, passé d'un tableur à une application hébergée."
+  },
+  {
+    "id": "regional-sales-tracker",
+    "title": "Suivi commercial régional",
+    "line": "Un système de suivi commercial pour des équipes dans plusieurs régions.",
+    "problem": "Les équipes régionales n'avaient pas de vue commune de leurs opportunités.",
+    "did": "J'ai construit un outil qui suit chaque opportunité du premier contact jusqu'au bon de commande. Le statut se met à jour tout seul, les fiches changent d'onglet quand leur étape change, et chaque opportunité garde son historique.",
+    "result": "Il suit environ 50 opportunités par région. Les équipes concluent désormais plus d'opportunités et font de meilleures prévisions.",
+    "where": "Inde",
+    "seo_title": "Suivi commercial régional : de la demande à la commande",
+    "seo_desc": "Étude de cas : un système qui suit chaque opportunité du premier contact jusqu'au bon de commande, pour des équipes commerciales dans plusieurs régions."
+  },
+  {
+    "id": "hr-dashboard",
+    "title": "Tableau de bord RH du CEO",
+    "line": "Les indicateurs RH mensuels de deux entreprises, ensemble ou séparément.",
+    "problem": "Le CEO ne recevait aucun rapport RH mensuel.",
+    "did": "J'ai construit un tableau de bord qui transforme les exports mensuels du SIRH en 11 indicateurs avec objectifs : turnover, départs la première année, recrutements, délai de réponse aux demandes RH, présence, absentéisme, absences imprévues et utilisation du SIRH. Le CEO peut voir l'une ou l'autre entreprise, ou les deux. Chaque indicateur s'affiche en vert, orange ou rouge par rapport à son objectif, et ouvre la liste derrière le chiffre. Les imports suppriment les données personnelles, comme les numéros d'identité, les numéros de téléphone et les salaires, avant tout stockage. Un rappel part chaque mois quand les rapports sont attendus.",
+    "result": "En service, il fait gagner plus de 25 heures de travail par mois. Il a été lancé il y a un mois ; l'effet complet sera visible d'ici mars 2027.",
+    "where": "Inde",
+    "seo_title": "Tableau de bord RH pour un CEO : 11 indicateurs",
+    "seo_desc": "Étude de cas : un tableau de bord RH mensuel de 11 indicateurs (turnover, recrutements, départs la 1re année) pour deux entreprises. 25+ h gagnées par mois."
+  },
+  {
+    "id": "approvals-tracker",
+    "title": "Suivi des homologations clients",
+    "line": "Les homologations des clients et des entreprises EPC, suivies jusqu'au renouvellement.",
+    "problem": "Les certificats expiraient souvent sans que personne ne le remarque, jusqu'à ce qu'un commercial s'en souvienne ou qu'une demande arrive.",
+    "did": "J'ai remplacé un simple tableur par un outil de suivi des homologations des clients et des entreprises EPC, des certificats et des dates de renouvellement. Ces homologations sont nécessaires pour remporter de nouvelles commandes. Chaque homologation indique si elle est active, bientôt expirée, expirée ou à revoir, et signale un certificat manquant ou une condition en retard. Les conditions des clients sont expliquées simplement : ce qu'elles signifient, ce qu'il faut faire et ce qui se passe si elles ne sont pas respectées. L'outil stocke aussi les certificats de bonne exécution et génère des listes de références pour les appels d'offres, en Excel ou en PDF. Il contrôle qui peut modifier, et envoie des alertes régulières à la direction et aux équipes régionales.",
+    "result": "Il suit plus de 550 certificats et est en service depuis plus de deux mois. Des rappels hebdomadaires maintiennent chaque certificat à jour.",
+    "where": "Inde",
+    "seo_title": "Suivi des homologations clients et EPC",
+    "seo_desc": "Étude de cas : un outil qui suit plus de 550 homologations de clients et d'entreprises EPC, leurs certificats et leurs dates de renouvellement."
+  },
+  {
+    "id": "latam-certification",
+    "title": "Étude des certifications en Amérique latine",
+    "line": "Ce qu'il faut pour vendre des produits industriels dans 14 pays.",
+    "problem": "Les clients envoient leurs demandes aux fournisseurs qui détiennent les bonnes certifications techniques et réglementaires. Entrer en Amérique latine impliquait de savoir lesquelles chaque pays exige.",
+    "did": "J'ai étudié les exigences de certification et de réglementation de 14 pays : cinq marchés principaux (Brésil, Mexique, Argentine, Colombie et Chili) et neuf autres. Je les ai synthétisées dans deux tableaux comparatifs pour la direction.",
+    "result": "La direction a choisi le Mexique et le Brésil comme premiers marchés cibles. L'étude a couvert plus de 30 certifications dans la région. Les premiers clients au Mexique et au Brésil ont été contactés en octobre 2026, et les discussions sont en cours.",
+    "where": "Inde ; étude sur l'Amérique latine",
+    "seo_title": "Certifications produits en Amérique latine : 14 pays",
+    "seo_desc": "Étude : les certifications et règles pour vendre des produits industriels au Brésil, au Mexique, en Argentine, en Colombie, au Chili et dans 9 autres pays."
+  },
+  {
+    "id": "commercial-intelligence",
+    "title": "Base de veille commerciale",
+    "line": "Entreprises EPC, utilisateurs finaux et projets dans six régions.",
+    "problem": "Les ventes étaient réactives et rarement proactives. Le groupe vise environ 108 M$ de chiffre d'affaires d'ici 2030 : l'équipe devait donc aller chercher les projets avant qu'ils n'arrivent.",
+    "did": "J'ai construit une base de données structurée pour les secteurs du pétrole et du gaz, du GNL et du raffinage dans six régions. Elle couvre les entreprises EPC, les utilisateurs finaux, les projets, les concurrents et les contacts.",
+    "result": "Elle contient plus de 500 projets dans le monde. L'équipe commerciale s'en sert pour repérer et suivre les projets, vers l'objectif du groupe d'environ 39 M$ de chiffre d'affaires d'ici mars 2027.",
+    "where": "Inde ; projets dans six régions du monde",
+    "seo_title": "Base de veille commerciale pétrole et gaz",
+    "seo_desc": "Étude de cas : une base de plus de 500 entreprises EPC, utilisateurs finaux et projets dans le pétrole et le gaz, le GNL et le raffinage, dans six régions."
+  },
+  {
+    "id": "healthcare-staffing",
+    "title": "Plan de croissance pour une société d'intérim médical",
+    "line": "29 M$ de potentiel de ventes 2025 identifiés pour une société allemande d'intérim médical, 35 % au-dessus du budget.",
+    "problem": "Les ventes se géraient au jour le jour. La gestion des clients manquait de cohérence, chaque agence menait son entonnoir à sa façon, et les KPI suivaient l'activité opérationnelle, pas l'effort commercial.",
+    "did": "J'ai réalisé toutes les analyses et tous les supports du pilote et du déploiement national, sous la direction de l'associé, qui les a présentés au client en allemand. J'ai construit une base clients et prospects, segmenté les clients par chiffre d'affaires et potentiel, cartographié l'entonnoir de vente de l'appel téléphonique au placement, et fixé une ambition de croissance pour chaque client. Des « win rooms » hebdomadaires ont ensuite traduit le plan en actions commerciales.",
+    "result": "La région pilote a identifié 29 M$ de potentiel pour 2025 (23 M$ pondérés), soit 7,3 M$ (35 %) au-dessus du budget. Ce succès a conduit à un déploiement national, achevé dans toutes les régions d'Allemagne. Le déploiement a aussi mis en évidence environ 62 M$ perdus avec des clients inactifs entre 2020 et 2024.",
+    "when": "Eendigo Consulting · nov. 2024 – mars 2025",
+    "where": "Allemagne",
+    "seo_title": "Plan de croissance en intérim médical : 29 M$ de potentiel",
+    "seo_desc": "Étude de cas : segmentation clients et entonnoir de vente pour une société allemande d'intérim médical. 29 M$ de potentiel, 35 % au-dessus du budget.",
+    "slides": [
+      {
+        "title": "Quelques clients font l'essentiel du chiffre d'affaires",
+        "kind": "bars",
+        "rows": [
+          {
+            "label": "14 premiers clients (3 %)",
+            "value": 30,
+            "text": "30 % · 4,0 M$"
+          },
+          {
+            "label": "87 clients suivants (22 %)",
+            "value": 50,
+            "text": "50 % · 7,1 M$"
+          },
+          {
+            "label": "298 autres clients (75 %)",
+            "value": 20,
+            "text": "20 %"
+          }
+        ],
+        "note": "Une région, intérim de soins, chiffre d'affaires 2024. Le groupe du milieu est le vivier à développer. Chiffres issus des supports du projet, convertis à 1,08 $ pour 1 €. Noms des clients omis."
+      },
+      {
+        "title": "D'où viennent les 29 M$ de potentiel",
+        "kind": "split",
+        "rows": [
+          {
+            "label": "Clients actuels",
+            "value": 61,
+            "text": "61 %"
+          },
+          {
+            "label": "Clients inactifs",
+            "value": 24,
+            "text": "24 %"
+          },
+          {
+            "label": "Nouveaux prospects",
+            "value": 15,
+            "text": "15 %"
+          }
+        ],
+        "note": "Région pilote, potentiel 2025. Chiffres issus des supports du projet, convertis à 1,08 $ pour 1 €. Noms des clients omis."
+      },
+      {
+        "title": "De l'appel téléphonique au placement",
+        "kind": "bars",
+        "rows": [
+          {
+            "label": "Appels",
+            "value": 5597,
+            "text": ""
+          },
+          {
+            "label": "Profils envoyés",
+            "value": 2908,
+            "text": ""
+          },
+          {
+            "label": "Visites",
+            "value": 329,
+            "text": ""
+          },
+          {
+            "label": "Offres",
+            "value": 181,
+            "text": ""
+          },
+          {
+            "label": "Placements",
+            "value": 174,
+            "text": ""
+          }
+        ],
+        "note": "Une région, moyenne par agence, 2023–2024. En moyenne, environ 3,4 % des appels aboutissent à un placement ; la meilleure région atteint 4,4 %."
+      }
+    ],
+    "stat": "29 M$"
+  },
+  {
+    "id": "coatings-growth",
+    "title": "Plan de croissance pour un fabricant de revêtements industriels",
+    "line": "6 à 16 kT de nouveaux volumes identifiés d'ici 2027, jusqu'à 15 % de croissance en plus par an, traduits en plans de comptes.",
+    "problem": "L'entreprise voulait croître sans acquisitions, et devait savoir quels clients développer, lesquels défendre et où prospecter.",
+    "did": "Pendant 16 semaines, j'ai épaulé le senior associate et l'associate partner. J'ai construit tous les supports, l'analyse de marché et les chiffres, mené la recherche documentaire et participé aux entretiens clients. Nous avons dimensionné le potentiel de croissance avec 180 clients et 91 prospects, choisi les comptes prioritaires, rédigé les plans de comptes et mis en place des « war rooms » commerciales avec un outil de suivi et des tableaux de bord.",
+    "result": "Le plan a identifié 6 à 16 kT de nouveaux volumes d'ici 2027, soit 6 % à 15 % de croissance en plus par an. Les premiers entretiens commerciaux ont à eux seuls révélé environ 5,6 kT (19 M$) de ventes additionnelles. 28 comptes incontournables et 30 comptes hautement prioritaires ont été choisis. Le client a conservé les plans de comptes, l'organisation cible, les priorités par compte et tous les autres livrables.",
+    "when": "Eendigo Consulting · avr. – sept. 2024",
+    "where": "Belgique, Mexique et États-Unis",
+    "seo_title": "Plan de croissance B2B : 6 à 16 kT de nouveaux volumes",
+    "seo_desc": "Étude de cas : dimensionner la croissance avec 180 clients et 91 prospects, choisir 58 comptes prioritaires et lancer des war rooms commerciales pour un fabricant.",
+    "slides": [
+      {
+        "title": "Combien de nouveaux volumes, d'ici 2027",
+        "kind": "bars",
+        "rows": [
+          {
+            "label": "Scénario probable",
+            "value": 6.8,
+            "text": "6,8 kT · 6,6 %/an"
+          },
+          {
+            "label": "Scénario médian",
+            "value": 9.5,
+            "text": "9,5 kT · 9,1 %/an"
+          },
+          {
+            "label": "Pleine ambition",
+            "value": 16.3,
+            "text": "16,3 kT · 15 %/an"
+          }
+        ],
+        "note": "Nouveaux volumes issus des ventes additionnelles et de la prospection, et croissance supplémentaire par an de 2024 à 2027."
+      },
+      {
+        "title": "Où l'équipe commerciale doit se concentrer",
+        "kind": "stats",
+        "rows": [
+          {
+            "label": "comptes incontournables",
+            "value": 0,
+            "text": "28"
+          },
+          {
+            "label": "comptes hautement prioritaires",
+            "value": 0,
+            "text": "30"
+          },
+          {
+            "label": "des 16,3 kT se trouvent dans ces 58 comptes",
+            "value": 0,
+            "text": "6,3 kT"
+          },
+          {
+            "label": "de volume existant à défendre dans 29 comptes clés",
+            "value": 0,
+            "text": "22,6 kT"
+          }
+        ],
+        "note": ""
+      },
+      {
+        "title": "Ce que suivait la war room",
+        "kind": "groups",
+        "rows": [
+          {
+            "label": "Commandes vs budget",
+            "value": 0,
+            "text": "Carnet de commandes face au budget annuel, semaine après semaine"
+          },
+          {
+            "label": "Évolution depuis le dernier point",
+            "value": 0,
+            "text": "Gain ou perte en tonnes et en pourcentage"
+          },
+          {
+            "label": "Pipeline",
+            "value": 0,
+            "text": "Chaque opportunité, son responsable et sa probabilité de succès"
+          },
+          {
+            "label": "Montée en charge",
+            "value": 0,
+            "text": "30 % des nouveaux volumes, 1,6 kT, attendus d'ici 2025"
+          }
+        ],
+        "note": "Les tableaux de bord étaient mis à jour toutes les deux semaines et chaque mois."
+      }
+    ],
+    "stat": "+15 %"
+  },
+  {
+    "id": "plywood-france",
+    "title": "Plan de redressement pour un fabricant de contreplaqué en France",
+    "line": "Pourquoi les ventes en France baissaient de 25 % par an, et 250 nouveaux prospects pour les relancer.",
+    "problem": "Les ventes en France baissaient de 25 % par an depuis 2021. Le budget 2023 a été manqué d'environ moitié, et l'équipe commerciale était passée de cinq à deux personnes.",
+    "did": "J'ai épaulé le senior associate et l'associate partner. J'ai construit les supports, l'analyse de marché et les chiffres, et mené la recherche documentaire. Nous avons retracé les volumes perdus client par client, comparé les délais de livraison entre pays, et trouvé de nouveaux prospects dans cinq marchés de niche. Le senior associate animait les win rooms.",
+    "result": "Neuf groupes de clients expliquaient 30 000 m³ de volume annuel perdu. Les causes : une hausse de prix de 47 % en 2022, l'arrêt d'une gamme clé et des livraisons lentes. La prospection a identifié environ 250 nouveaux prospects et environ 6 000 m³ de nouveaux volumes.",
+    "when": "Eendigo Consulting · mars – mai 2024",
+    "where": "Espagne, ventes vers la France",
+    "seo_title": "Redressement commercial : pourquoi les ventes baissaient",
+    "seo_desc": "Étude de cas : analyse des volumes perdus client par client, des délais de livraison et des prix, et 250 nouveaux prospects dans cinq marchés de niche.",
+    "slides": [
+      {
+        "title": "Pourquoi les ventes en France ont baissé",
+        "kind": "stats",
+        "rows": [
+          {
+            "label": "de ventes par an depuis 2021",
+            "value": 0,
+            "text": "−25 %"
+          },
+          {
+            "label": "de volume, de 2021 à 2023",
+            "value": 0,
+            "text": "−36 %"
+          },
+          {
+            "label": "de hausse de prix en 2022",
+            "value": 0,
+            "text": "+47 %"
+          },
+          {
+            "label": "part du volume venant des acheteurs de la gamme arrêtée, de 2019 à 2023",
+            "value": 0,
+            "text": "79 % → 30 %"
+          }
+        ],
+        "note": ""
+      },
+      {
+        "title": "Jours entre commande et facture, 2023",
+        "kind": "bars",
+        "rows": [
+          {
+            "label": "France",
+            "value": 35,
+            "text": "35 jours"
+          },
+          {
+            "label": "Espagne",
+            "value": 23,
+            "text": "23 jours"
+          }
+        ],
+        "note": "Médiane. En 2021 et 2022, la France a atteint jusqu'à 100 jours, alors que l'Espagne n'a connu aucune perturbation."
+      },
+      {
+        "title": "Nouveaux prospects par marché de niche",
+        "kind": "bars",
+        "rows": [
+          {
+            "label": "Navires et yachts",
+            "value": 134,
+            "text": "134 · 1,8k m³"
+          },
+          {
+            "label": "Véhicules utilitaires légers",
+            "value": 74,
+            "text": "74 · 3,6k m³"
+          },
+          {
+            "label": "Enceintes",
+            "value": 35,
+            "text": "35 · 0,2k m³"
+          },
+          {
+            "label": "Flight cases",
+            "value": 26,
+            "text": "26 · 0,4k m³"
+          },
+          {
+            "label": "Scènes et plateformes",
+            "value": 9,
+            "text": "9 · 0,6k m³"
+          }
+        ],
+        "note": "Cibles trouvées dans chaque niche, et le volume qu'elles pourraient apporter."
+      }
+    ],
+    "stat": "250 prospects"
+  },
+  {
+    "id": "yacht-markets",
+    "title": "Étude de nouveaux marchés pour un constructeur de yachts de luxe",
+    "line": "Une étude de marché sur 20 pays qui a identifié plus de 2 opportunités d'expansion pour un constructeur de yachts.",
+    "problem": "Le constructeur voulait savoir dans quels pays s'implanter ensuite, et quelle était déjà la force de ses concurrents dans chacun.",
+    "did": "J'ai travaillé sur la première partie de l'étude : la recherche de marché et de concurrence dans 20 pays. J'ai dressé le profil de chaque marché et cartographié où les marques concurrentes vendent, à partir d'environ 450 concessionnaires et points de vente. Une autre équipe a réalisé la suite.",
+    "result": "L'étude a identifié plus de 2 opportunités d'expansion.",
+    "when": "Eendigo Consulting · mai 2024",
+    "where": "Italie ; étude couvrant l'Europe, les Amériques, le Moyen-Orient, l'Afrique et l'Asie-Pacifique",
+    "seo_title": "Étude de marché sur 20 pays pour un constructeur de yachts",
+    "seo_desc": "Étude de cas : recherche de marché et de concurrence dans 20 pays, avec environ 450 points de vente concurrents cartographiés, pour un constructeur de yachts.",
+    "slides": [
+      {
+        "title": "Concessionnaires et points de vente concurrents cartographiés",
+        "kind": "bars",
+        "rows": [
+          {
+            "label": "Concurrent A",
+            "value": 121,
+            "text": ""
+          },
+          {
+            "label": "Concurrent B",
+            "value": 105,
+            "text": ""
+          },
+          {
+            "label": "Concurrent C",
+            "value": 103,
+            "text": ""
+          },
+          {
+            "label": "Concurrent D",
+            "value": 80,
+            "text": ""
+          },
+          {
+            "label": "Concurrent E",
+            "value": 42,
+            "text": ""
+          }
+        ],
+        "note": "Points de vente de cinq marques concurrentes. Noms des marques omis."
+      }
+    ]
+  },
+  {
+    "id": "hospitality-diagnostic",
+    "title": "Diagnostic commercial pour un fournisseur de l'hôtellerie",
+    "line": "Une revue à 360° de la façon dont vend un fournisseur de l'hôtellerie de luxe détenu par un fonds, sur 19 domaines.",
+    "problem": "Les actionnaires voulaient savoir comment vendaient trois sociétés du groupe, et où agir en premier.",
+    "did": "J'ai épaulé le chef de projet pour la recherche documentaire, l'analyse et les supports. L'équipe a mené 16 entretiens, 13 enquêtes et 3 ateliers, et noté chaque société sur 19 domaines commerciaux.",
+    "result": "Les conclusions ont donné lieu à quatre chantiers pour le client.",
+    "when": "Eendigo Consulting · oct. 2024 · rôle de soutien",
+    "where": "Italie",
+    "seo_title": "Diagnostic commercial à 360° sur 19 domaines",
+    "seo_desc": "Étude de cas : 16 entretiens, 13 enquêtes et 3 ateliers pour évaluer la performance commerciale de trois sociétés d'un fournisseur de l'hôtellerie de luxe.",
+    "slides": [
+      {
+        "title": "Les domaines évalués",
+        "kind": "groups",
+        "rows": [
+          {
+            "label": "Efficacité commerciale",
+            "value": 0,
+            "text": "Entonnoir, planification des comptes, temps terrain"
+          },
+          {
+            "label": "Stratégie et mise sur le marché",
+            "value": 0,
+            "text": "Où jouer, produits, canaux, marque"
+          },
+          {
+            "label": "Ventes croisées et prospection",
+            "value": 0,
+            "text": "Données clients, potentiel, comptes incontournables"
+          },
+          {
+            "label": "Prix",
+            "value": 0,
+            "text": "Fixation des prix, conditions, fuites de marge"
+          },
+          {
+            "label": "Rémunération et incitations",
+            "value": 0,
+            "text": "Système, objectifs, versements"
+          },
+          {
+            "label": "Organisation",
+            "value": 0,
+            "text": "Rôles, taille des équipes, compétences, couverture"
+          },
+          {
+            "label": "Numérique",
+            "value": 0,
+            "text": "Présence en ligne, e-commerce, CRM, données"
+          }
+        ],
+        "note": "Sept groupes couvrant les 19 domaines."
+      }
+    ]
+  },
+  {
+    "id": "merger-diagnostic",
+    "title": "Diagnostic commercial après une fusion de trois sociétés",
+    "line": "Une hausse de 8 à 12 % du chiffre d'affaires identifiée pour un groupe d'emballage aux États-Unis, en Italie et en Espagne.",
+    "problem": "Trois sociétés d'emballage en Italie, en Espagne et aux États-Unis venaient de fusionner, et le groupe devait savoir comment chacune vendait.",
+    "did": "Dans une équipe de trois, j'ai épaulé le senior associate et l'associate partner. J'ai construit les supports, l'analyse de marché et les chiffres, mené la recherche documentaire et participé aux entretiens d'un diagnostic commercial à 360°.",
+    "result": "La revue a identifié une hausse de 8 à 12 % du chiffre d'affaires. Le client a compris comment les équipes de chaque société percevaient la fusion, quel était le niveau de maturité de chaque organisation commerciale, et où se situaient les forces, les faiblesses et les synergies des trois sociétés.",
+    "when": "Eendigo Consulting · sept. – déc. 2025",
+    "where": "Groupe en Italie ; sociétés en Italie, en Espagne et aux États-Unis",
+    "seo_title": "Diagnostic commercial après une fusion : +8 à 12 %",
+    "seo_desc": "Étude de cas : un diagnostic commercial à 360° de trois sociétés d'emballage fusionnées en Italie, en Espagne et aux États-Unis, avec 8 à 12 % de hausse identifiée.",
+    "stat": "8–12 %"
+  }
+]

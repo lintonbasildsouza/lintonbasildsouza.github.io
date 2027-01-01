@@ -1,0 +1,111 @@
+{
+ "chapters": [
+  {
+   "title": "Aujourd'hui",
+   "line": "Consultant en management au sein du bureau d'un CEO, à Mumbai."
+  },
+  {
+   "title": "La stratégie en Europe",
+   "line": "Cinq ans en France : un master, quatre postes en stratégie et une nouvelle langue."
+  },
+  {
+   "title": "L'ingénierie en Inde",
+   "line": "Un diplôme d'ingénieur à Bangalore, puis deux ans comme ingénieur produit."
+  }
+ ],
+ "life": [
+  {
+   "name": "Construire des outils avec l'IA",
+   "line": "Google Apps Script, Claude Code et Codex, utilisés pour construire les outils présentés sur ce site."
+  },
+  {
+   "name": "Installé à Mumbai",
+   "line": ""
+  },
+  {
+   "name": "Départ pour la France",
+   "line": "Lille"
+  }
+ ],
+ "jobs": [
+  {
+   "role": "Consultant en management, bureau du CEO · Inde",
+   "dates": "février 2026 – aujourd'hui",
+   "points": [
+    "Contribué à la planification des comptes 2027, d'environ 20 M$, en analysant environ 55 M$ d'historique de ventes sur 5 ans, avec une analyse de Pareto et des études de marché.",
+    "Donné à l'équipe commerciale une vue unique de chaque compte en construisant un portail de connaissance client : niveaux de compte, historique des ventes, projets en cours et à venir, part du portefeuille et principaux décideurs.",
+    "Rendu visibles les renouvellements et les homologations en construisant une plateforme qui suit les homologations des clients et des entreprises EPC, les certifications requises et les dates de renouvellement dont dépendent les nouvelles commandes.",
+    "Fixé un objectif de croissance de 25 % dans le plan opérationnel annuel, en traduisant les priorités commerciales et les résultats passés en plans prospectifs.",
+    "Construit avec le directeur exécutif un dossier d'investissement en intégration amont de 3,7 M$ (faisabilité de la fabrication interne, investissements, coûts d'exploitation, gamme de produits et point mort), présenté au CEO et à la direction.",
+    "Mené l'évaluation des éditeurs et la mise en place d'un nouveau SIRH, désormais utilisé par plus de 450 salariés, et séparément d'un nouveau CRM, en reliant les besoins de l'entreprise aux processus existants.",
+    "Cartographié plus de 450 processus et 12 000 tâches dans 19 départements sur une plateforme interactive, et construit un programme numérique de formation et de certification pour 200 salariés.",
+    "Construit plus vite des plateformes de veille commerciale, des tableaux de bord de direction et des outils internes grâce à Claude Code et à des méthodes de travail assistées par l'IA."
+   ]
+  },
+  {
+   "role": "Analyste en stratégie · France",
+   "dates": "avril 2024 – janvier 2026",
+   "points": [
+    "Identifié une hausse de 8 à 12 % du chiffre d'affaires pour un groupe d'emballage aux États-Unis, en Italie et en Espagne, grâce à un diagnostic commercial à 360°.",
+    "Identifié 6 à 15 % de croissance du chiffre d'affaires en segmentant plus de 500 comptes, à partir de plus de 30 entretiens clients et d'études de marché.",
+    "Amélioré la productivité commerciale de 10 à 15 % et la fidélisation des clients de 5 % pour une société allemande d'intérim, en repensant sa planification des comptes.",
+    "Généré plus de 500 prospects qualifiés et accéléré le pipeline de 15 % en construisant une base clients et prospects.",
+    "Nourri plus de 3 initiatives stratégiques pour un client suisse de la pharmacie et un fabricant belge de céramique grâce à des études de marché.",
+    "Identifié plus de 2 opportunités d'expansion pour un constructeur de yachts grâce à une étude de marché sur 20 pays.",
+    "Assuré la gouvernance et le reporting de plus de 5 missions dans l'industrie, l'intérim, la pharmacie, l'emballage et les yachts."
+   ]
+  },
+  {
+   "role": "Stagiaire analyste en stratégie · France",
+   "dates": "juin – décembre 2023",
+   "points": [
+    "Défini le positionnement et la stratégie de canaux de 4 lancements de soins de la peau, avec 2 à 4 M$ de revenus annuels projetés.",
+    "Identifié 5 pistes de croissance omnicanale en comparant la visibilité en ligne de 2 marques de luxe et les tendances de consommation sur 2 marchés."
+   ]
+  },
+  {
+   "role": "Stagiaire en stratégie · France",
+   "dates": "janvier – juin 2022",
+   "points": [
+    "Conçu des stratégies de reprise du voyage d'affaires après le COVID, visant plus de 10 M$ de revenus retrouvés.",
+    "Réduit le temps de reporting de 30 % en construisant plus de 10 tableaux de bord sur les revenus et les réservations de plus de 250 comptes internationaux."
+   ]
+  },
+  {
+   "role": "Stagiaire consultant · France",
+   "dates": "mai – décembre 2021",
+   "points": [
+    "Contribué à réduire de 15 % le temps de traitement des commandes et de 10 % les retards, en repérant les failles des processus lors d'ateliers de migration ERP.",
+    "Coordonné les chantiers transport et entrepôt du remplacement de l'ERP d'un client logistique, livré dans les délais."
+   ]
+  },
+  {
+   "role": "Ingénieur produit · Inde",
+   "dates": "juillet 2018 – août 2020",
+   "points": [
+    "Obtenu 23 % de croissance annuelle du chiffre d'affaires en menant une transformation commerciale régionale et en réalignant la gamme de produits.",
+    "Ajouté 175 k$ de ventes en revoyant les prix des gammes d'abrasifs appliqués et de non-tissés.",
+    "Augmenté de 15 % l'adoption de 5 produits écologiques, 20 % plus efficaces, en adaptant leur lancement à l'Inde et aux Émirats arabes unis."
+   ]
+  }
+ ],
+ "education": [
+  {
+   "role": "MSc Strategy, Organization & Consulting, et Master in Management",
+   "points": [
+    "Moyenne 14,31/20. L'EDHEC figure parmi les meilleures écoles de commerce européennes du classement du FT."
+   ]
+  },
+  {
+   "role": "Bachelor of Engineering, génie mécanique",
+   "points": [
+    "CGPA 8,68/10."
+   ]
+  },
+  {
+   "place": "DELF B1, français",
+   "role": "Certificat de langue",
+   "dates": "mars 2025"
+  }
+ ]
+}

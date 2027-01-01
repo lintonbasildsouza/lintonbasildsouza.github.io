@@ -365,3 +365,240 @@ content:
         type: string
       - name: role
         type: string
+
+  # ---------- French ----------
+  # Only the words. Numbers, links, pictures and settings come from the English forms.
+  # Anything left empty here shows in English on the French pages.
+
+  - name: site_fr
+    label: "About me (French)"
+    type: file
+    path: content/fr/site.json
+    fields:
+      - name: headline
+        type: string
+      - name: tagline
+        type: string
+      - name: intro
+        type: text
+      - name: available
+        label: Open to
+        type: string
+      - name: highlights
+        label: Highlights
+        type: object
+        list: true
+        description: Same order as in English.
+        fields:
+          - name: chapter
+            type: string
+          - name: place
+            type: string
+          - name: stats
+            label: Numbers
+            type: object
+            list: true
+            fields:
+              - name: number
+                type: string
+              - name: label
+                type: string
+      - name: services
+        label: How I can help
+        type: object
+        list: true
+        description: Same order as in English.
+        fields:
+          - name: title
+            type: string
+          - name: line
+            type: string
+          - name: proof
+            label: Proof point
+            type: string
+      - name: toolkit
+        type: string
+        list: true
+      - name: markets
+        type: string
+        list: true
+        description: Same order as in English. The map uses the English names.
+
+  - name: work_fr
+    label: "Work (French)"
+    type: file
+    path: content/fr/work.json
+    list: true
+    fields:
+      - name: id
+        type: string
+        required: true
+        description: The id of the English item this translates. Do not change it.
+      - name: title
+        type: string
+      - name: line
+        label: One-line summary
+        type: string
+      - name: stat
+        label: Headline number
+        type: string
+        description: The same number, written the French way, for example 20 M$ or 25 %.
+      - name: problem
+        label: The problem
+        type: text
+      - name: did
+        label: What I did
+        type: text
+      - name: result
+        label: The result
+        type: text
+      - name: where
+        label: Countries
+        type: string
+      - name: when
+        label: Where and when
+        type: string
+      - name: seo_title
+        label: Search title
+        type: string
+        description: Under 60 characters.
+      - name: seo_desc
+        label: Search description
+        type: string
+        description: Under 155 characters.
+      - name: slides
+        label: Slides
+        type: object
+        list: true
+        description: Same charts and numbers as in English, with the words in French. Never use client names.
+        fields:
+          - name: title
+            type: string
+          - name: kind
+            type: select
+            options:
+              values: [bars, split, stats, groups]
+          - name: rows
+            type: object
+            list: true
+            fields:
+              - name: label
+                type: string
+              - name: value
+                type: number
+              - name: text
+                type: string
+          - name: note
+            type: string
+
+  - name: articles_fr
+    label: "Articles (French)"
+    type: file
+    path: content/fr/articles.json
+    list: true
+    fields:
+      - name: id
+        type: string
+        required: true
+        description: The id of the English article this translates.
+      - name: title
+        type: string
+      - name: summary
+        type: string
+      - name: seo_title
+        label: Search title
+        type: string
+      - name: body
+        type: text
+
+  - name: career_fr
+    label: "Career (French)"
+    type: file
+    path: content/fr/career.json
+    description: Keep every list in the same order as the English Career form.
+    fields:
+      - name: chapters
+        type: object
+        list: true
+        fields:
+          - name: title
+            type: string
+          - name: line
+            type: string
+      - name: jobs
+        type: object
+        list: true
+        fields:
+          - name: role
+            type: string
+          - name: dates
+            type: string
+          - name: points
+            type: string
+            list: true
+      - name: education
+        type: object
+        list: true
+        fields:
+          - name: place
+            type: string
+            description: Leave empty to keep the English name.
+          - name: role
+            type: string
+          - name: dates
+            type: string
+          - name: points
+            label: Details
+            type: string
+            list: true
+      - name: life
+        label: Life and other things
+        type: object
+        list: true
+        fields:
+          - name: name
+            type: string
+          - name: line
+            type: string
+
+  - name: industries_fr
+    label: "Industries (French)"
+    type: file
+    path: content/fr/industries.json
+    list: true
+    description: Same order as in English.
+    fields:
+      - name: name
+        type: string
+
+  - name: threads_fr
+    label: "How the work connects (French)"
+    type: file
+    path: content/fr/threads.json
+    list: true
+    description: Same order as in English. Keep names under 34 characters so they fit in the chart.
+    fields:
+      - name: name
+        type: string
+      - name: carried
+        label: What I carried forward
+        type: string
+      - name: learned
+        label: Learned at
+        type: object
+        list: true
+        fields:
+          - name: what
+            type: string
+
+  - name: quotes_fr
+    label: "Kind words (French)"
+    type: file
+    path: content/fr/quotes.json
+    list: true
+    description: Same order as in English.
+    fields:
+      - name: quote
+        type: text
+      - name: role
+        type: string

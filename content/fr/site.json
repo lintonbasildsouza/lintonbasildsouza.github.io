@@ -1,0 +1,122 @@
+{
+  "headline": "Je cartographie le fonctionnement des entreprises, puis je construis les outils qui les améliorent.",
+  "tagline": "Consultant en stratégie · Mumbai · Inde et Europe",
+  "intro": "Ingénieur devenu stratège, basé à Mumbai. Je suis consultant en management au sein du bureau d'un CEO, avec plus de cinq ans d'expérience en stratégie en Inde et en Europe. En dehors du travail : les voyages et la pratique de mon français.",
+  "available": "Ouvert aux missions de conseil et aux postes à temps plein.",
+  "services": [
+    {
+      "title": "Stratégie et planification",
+      "line": "Plans de comptes, plans opérationnels et dossiers d'investissement, construits à partir de vos propres données de ventes.",
+      "proof": "17 comptes prioritaires choisis parmi 300+"
+    },
+    {
+      "title": "Cartographie des processus",
+      "line": "Chaque processus, responsable et transmission sur une seule carte, pour que les déploiements de systèmes reposent sur une base solide.",
+      "proof": "Base des déploiements ERP, SIRH et CRM"
+    },
+    {
+      "title": "Outils internes",
+      "line": "Des tableaux de bord et des outils de suivi que votre équipe ouvre vraiment, construits sur les outils que vous payez déjà.",
+      "proof": "Déployés chez 4 clients"
+    }
+  ],
+  "highlights": [
+    {
+      "chapter": "Aujourd'hui · 2026–",
+      "place": "Bureau du CEO · Inde",
+      "stats": [
+        {
+          "number": "20 M$",
+          "label": "plan de comptes 2027, adopté"
+        },
+        {
+          "number": "450+",
+          "label": "processus cartographiés dans 19 départements"
+        },
+        {
+          "number": "15 → 3 jours",
+          "label": "pour faire la paie, avec moins de 0,5 % d'erreurs"
+        }
+      ]
+    },
+    {
+      "chapter": "Conseil · 2024–2026",
+      "place": "Eendigo · Europe",
+      "stats": [
+        {
+          "number": "29 M$",
+          "label": "de potentiel de ventes identifié pour une société d'intérim"
+        },
+        {
+          "number": "8–12 %",
+          "label": "de hausse du chiffre d'affaires identifiée après une fusion"
+        },
+        {
+          "number": "20",
+          "label": "pays dans une étude du marché des yachts"
+        }
+      ]
+    },
+    {
+      "chapter": "Stages · 2021–2023",
+      "place": "Amadeus, Infosys, D&M · France",
+      "stats": [
+        {
+          "number": "10 M$+",
+          "label": "d'objectif de revenus pour la reprise du voyage d'affaires"
+        },
+        {
+          "number": "30 %",
+          "label": "de temps de reporting en moins grâce à 10+ tableaux de bord"
+        },
+        {
+          "number": "2–4 M$",
+          "label": "de revenus annuels projetés pour 4 lancements"
+        }
+      ]
+    },
+    {
+      "chapter": "Ingénierie · 2018–2020",
+      "place": "Grindwell Norton · Inde",
+      "stats": [
+        {
+          "number": "23 %",
+          "label": "de croissance du chiffre d'affaires grâce à une transformation commerciale"
+        },
+        {
+          "number": "175 k$",
+          "label": "de ventes en plus en revoyant les prix de deux gammes"
+        }
+      ]
+    }
+  ],
+  "markets": [
+    "Inde",
+    "Émirats arabes unis",
+    "Arabie saoudite",
+    "France",
+    "Allemagne",
+    "Italie",
+    "Espagne",
+    "Suisse",
+    "Belgique",
+    "États-Unis",
+    "Mexique",
+    "Amérique latine"
+  ],
+  "toolkit": [
+    "Excel avancé",
+    "PowerPoint",
+    "Think-Cell",
+    "Power BI",
+    "Tableau",
+    "Google Apps Script",
+    "Google Sheets",
+    "Claude Code",
+    "Codex",
+    "Firebase",
+    "Notion",
+    "MS Project",
+    "Monday.com"
+  ]
+}
