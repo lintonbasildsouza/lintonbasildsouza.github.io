@@ -88,6 +88,12 @@ def alternates(path):
 
 tpl = open("index.html", encoding="utf-8").read()
 before = tpl
+# Give the style and script files a version tag that changes with their content,
+# so browsers fetch the new files after every update instead of keeping old copies.
+import hashlib
+for asset in ("site.css", "site.js", "motion.js"):
+    v = hashlib.sha1(open(f"assets/{asset}", "rb").read()).hexdigest()[:8]
+    tpl = re.sub(r'(/assets/%s)(\?v=[0-9a-f]+)?"' % re.escape(asset), lambda m: f'{m.group(1)}?v={v}"', tpl)
 tpl = fill(tpl, "siteName", name)
 tpl = fill(tpl, "headline", site.get("headline", ""))
 tpl = fill(tpl, "intro", site.get("intro", ""))
