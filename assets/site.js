@@ -5,7 +5,11 @@ const otherPath=()=>LANG==="fr"?(location.pathname.replace(/^\/fr(\/|$)/,"/")):"
   const wants=saved||((navigator.languages&&navigator.languages[0])||navigator.language||"").toLowerCase().slice(0,2);
   if(!saved&&LANG==="en"&&wants==="fr"||saved&&saved!==LANG&&(saved==="fr"||saved==="en")){location.replace(otherPath()+location.search+location.hash);return}
   const sw=document.getElementById("langSw");
-  if(sw){sw.querySelectorAll("a").forEach(a=>{if(a.getAttribute("lang")!==LANG){a.href=otherPath()+location.hash}a.addEventListener("click",()=>{try{localStorage.setItem("lang",a.getAttribute("lang"))}catch(_){}})})}})();
+  if(sw){sw.dataset.on=LANG;const to=LANG==="fr"?"en":"fr",dest=otherPath()+location.hash;
+    sw.querySelectorAll("a").forEach(a=>{if(a.getAttribute("lang")!==LANG)a.href=dest;
+      /* A toggle: a click anywhere on it slides the marker across, then opens the other language. */
+      a.addEventListener("click",e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;e.preventDefault();try{localStorage.setItem("lang",to)}catch(_){}
+        sw.dataset.on=to;setTimeout(()=>location.href=dest,matchMedia("(prefers-reduced-motion:reduce)").matches?0:180)})})}})();
 (function(){const h=location.hash,m=h.match(/^#\/work\/(.+)$/);
 if(m)location.replace(P+"/work/"+m[1]+"/");else if(h==="#all")location.replace(P+"/work/");else if(h==="#career")location.replace(P+"/career/")})();
 let PAGE=document.body.dataset.page||"home",CID=document.body.dataset.id||"";
