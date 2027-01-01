@@ -32,7 +32,7 @@ def person():
         "@context": "https://schema.org",
         "@type": "Person",
         "name": name,
-        "alternateName": [n for n in {name.replace(" D Souza", " D'Souza"), name.replace(" D Souza", " Dsouza"), name.replace(" Basil", "")} if n != name],
+        "alternateName": [n for n in dict.fromkeys([name.replace(" D Souza", " D'Souza"), name.replace(" D Souza", " Dsouza"), name.replace(" Basil", "")]) if n != name],
         "url": BASE + "/",
         "jobTitle": (now.get("role") or "").split(" · ")[0],
         "description": site.get("headline", ""),
